@@ -1,0 +1,13 @@
+{
+  "id": "exp_id1_it3__claude-sonnet-4-6",
+  "type": "code",
+  "title": "RPM Alternative Metrics: \u03c3\u2081, Frobenius, Max-Path, Leontief vs RelGNN Gain",
+  "summary": "",
+  "original_path": "/ai-inventor/aii_pipeline/runs/run__20260306_000514/3_invention_loop/iter_3/gen_art/exp_id1_it3__claude-sonnet-4-6",
+  "demo_path": "/ai-inventor/aii_pipeline/runs/run__20260306_000514/4_gen_paper_repo/exp_id1_it3__claude-sonnet-4-6",
+  "out_expected_files": {
+    "notebook": "",
+    "mini_data_file": ""
+  },
+  "notebook_path": "/ai-inventor/aii_pipeline/runs/run__20260306_000514/4_gen_paper_repo/exp_id1_it3__claude-sonnet-4-6/method_code_demo.ipynb"
+}

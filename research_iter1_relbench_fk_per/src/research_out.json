@@ -1,0 +1,1128 @@
+{
+  "title": "RelBench FK Graph Topology & Performance Data Collection",
+  "summary": "Complete FK graph topologies verified from GitHub source code for all 7 v1 and 4 v2 RelBench databases. All 30 task performance scores (AUROC/MAE/MAP) for LightGBM, HeteroGNN, and RelGNN extracted from LaTeX source tables in the RelGNN ICML 2025 paper. Key corrections: rel-stack has 11 FK edges (not 9), rel-avito has 11 (not 10), rel-trial has 15 (not 10). Per-table row counts unavailable from public sources; database-level totals collected from NeurIPS 2024 paper.",
+  "answer": "## RelBench FK Graph Topology & Performance Data — Complete Findings\n\n### 1. FK Graph Schemas (All 11 Databases)\n\nAll FK schemas were verified from RelBench GitHub source code (`relbench/datasets/*.py`), specifically the `fkey_col_to_pkey_table` dicts in each Table() definition [3]. Key findings and corrections to the planner's reconnaissance:\n\n**rel-amazon (v1):** 3 tables, 2 FK edges: `review.customer_id → customer` and `review.product_id → product`. Max join depth = 1 [3].\n\n**rel-f1 (v1):** 9 tables, 13 FK edges confirmed. Hub nodes: `results` (3 FKs) and `qualifying` (3 FKs). Bridge nodes: `standings`, `constructor_results`, `constructor_standings` (2 FKs each). Longest chain: qualifying → races → circuits (depth 2) [3].\n\n**rel-stack (v1):** 7 tables, **11 FK edges** — the planner estimated 9, but the correct count from source code is 11 [3]. `posts` has a self-referencing FK (`ParentId → posts`). Four bridge nodes: `comments`, `votes`, `postHistory`, `postLinks`. The RelGNN paper identifies rel-stack as \"the only self-loop dataset\" among the 7 v1 databases [1].\n\n**rel-trial (v1):** 15 tables, **15 FK edges** — the planner estimated 10, but verified count is 15 [3]. `outcome_analyses` has 2 FK edges (to both `studies` and `outcomes`), creating a depth-2 chain. Four junction bridge nodes connect entity tables to studies. Star schema centered on `studies` with a depth-2 extension via `outcome_analyses → outcomes → studies` [3].\n\n**rel-hm (v1):** 3 tables, 2 FK edges: `transactions.customer_id → customer` and `transactions.article_id → article`. Max join depth = 1. Structurally isomorphic to rel-amazon [3].\n\n**rel-avito (v1):** 8 tables, **11 FK edges** — the planner estimated 10, but `SearchInfo` has 3 FK edges (to UserInfo, Location, and Category), making it a hub node [3]. Max join depth = 2 via `SearchStream → SearchInfo → UserInfo` [3].\n\n**rel-event (v1):** 5 tables, 7 FK edges confirmed. `user_friends` creates a social self-reference (both FKs point to `users`). Max join depth = 2 via `event_attendees → events → users` [3].\n\n**rel-ratebeer (v2):** 13 tables, 21 FK edges. Most complex v2 schema. `availability` is a mega-hub node with 4 FK edges. Max join depth = 3 via `beer_ratings → beers → brewers → countries` [3].\n\n**rel-arxiv (v2):** 6 tables, 6 FK edges. `citations` self-references `papers` twice (homogeneous citation graph). All junction tables connect directly to root nodes (max depth = 1) [3].\n\n**rel-mimic (v2):** 6 tables, 12 FK edges. `chartevents` and `procedureevents` are hub nodes with 4 FK edges each. Max join depth = 3 via `procedureevents → icustays → admissions → patients` [3].\n\n**rel-salt (v2):** 4 tables, 6 FK edges. `salesdocumentitem` is a hub node with 5 FK edges — 4 pointing to `customer` under different business role names (SOLDTOPARTY, SHIPTOPARTY, BILLTOPARTY, PAYERPARTY). Max join depth = 2 via `salesdocumentitem → customer → address` [3].\n\n### 2. Performance Scores — All 30 Tasks (Source: RelGNN ICML 2025)\n\nThe HTML rendering of the RelGNN paper did not include table data (tables are loaded via LaTeX `\\CatchFileDef` macro from external `.tex` files). The arXiv source tarball for arXiv:2502.06784 was downloaded and raw LaTeX files were read directly [1]. All 30 scores below come from `tables/node_classification.tex`, `tables/node_regression.tex`, and `tables/link_prediction.tex` [1].\n\n**Entity Classification (AUROC %, higher is better) [1]:**\n- rel-amazon / user-churn: LightGBM=52.22, HeteroGNN=70.42, RelGNN=70.99 (+1%)\n- rel-amazon / item-churn: LightGBM=62.54, HeteroGNN=82.81, RelGNN=82.64 (0%)\n- rel-avito / user-visits: LightGBM=53.05, HeteroGNN=66.20, RelGNN=66.18 (0%)\n- rel-avito / user-clicks: LightGBM=53.60, HeteroGNN=65.90, RelGNN=68.23 (+4%)\n- rel-event / user-repeat: LightGBM=68.04, HeteroGNN=76.89, RelGNN=79.61 (+4%)\n- rel-event / user-ignore: LightGBM=79.93, HeteroGNN=81.62, RelGNN=86.18 (+6%)\n- rel-f1 / driver-dnf: LightGBM=68.56, HeteroGNN=72.62, RelGNN=75.29 (+4%)\n- rel-f1 / driver-top3: LightGBM=73.92, HeteroGNN=75.54, RelGNN=85.69 (+13%)\n- rel-hm / user-churn: LightGBM=55.21, HeteroGNN=69.88, RelGNN=70.93 (+2%)\n- rel-stack / user-engagement: LightGBM=63.39, HeteroGNN=90.59, RelGNN=90.75 (0%)\n- rel-stack / user-badge: LightGBM=63.43, HeteroGNN=88.86, RelGNN=88.98 (0%)\n- rel-trial / study-outcome: LightGBM=70.09, HeteroGNN=68.60, RelGNN=71.24 (+4%)\n\n**Entity Regression (MAE, lower is better) [1]:**\n- rel-amazon / user-ltv: LightGBM=16.783, HeteroGNN=14.313, RelGNN=14.230 (+1%)\n- rel-amazon / item-ltv: LightGBM=60.569, HeteroGNN=50.053, RelGNN=48.767 (+3%)\n- rel-avito / ad-ctr: LightGBM=0.041, HeteroGNN=0.041, RelGNN=0.037 (+10%)\n- rel-event / user-attendance: LightGBM=0.264, HeteroGNN=0.258, RelGNN=0.238 (+8%)\n- rel-f1 / driver-position: LightGBM=4.170, HeteroGNN=4.022, RelGNN=3.798 (+6%)\n- rel-hm / item-sales: LightGBM=0.076, HeteroGNN=0.056, RelGNN=0.054 (+4%)\n- rel-stack / post-votes: LightGBM=0.068, HeteroGNN=0.065, RelGNN=0.065 (0%)\n- rel-trial / study-adverse: LightGBM=44.011, HeteroGNN=44.473, RelGNN=44.461 (0%)\n- rel-trial / site-success: LightGBM=0.425, HeteroGNN=0.400, RelGNN=0.301 (+25%)\n\n**Recommendation (MAP %, higher is better) [1]:**\n- rel-amazon / user-item-purchase: LightGBM=0.16, HeteroGNN=0.74, RelGNN=0.77 (+4%)\n- rel-amazon / user-item-rate: LightGBM=0.17, HeteroGNN=0.87, RelGNN=0.92 (+6%)\n- rel-amazon / user-item-review: LightGBM=0.09, HeteroGNN=0.47, RelGNN=0.52 (+11%)\n- rel-avito / user-ad-visit: LightGBM=0.06, HeteroGNN=3.66, RelGNN=3.94 (+8%)\n- rel-hm / user-item-purchase: LightGBM=0.38, HeteroGNN=2.81, RelGNN=2.81 (0%)\n- rel-stack / user-post-comment: LightGBM=0.04, HeteroGNN=12.72, RelGNN=14.00 (+10%)\n- rel-stack / post-post-related: LightGBM=2.00, HeteroGNN=10.83, RelGNN=11.66 (+8%)\n- rel-trial / condition-sponsor-run: LightGBM=4.82, HeteroGNN=11.36, RelGNN=11.55 (+2%)\n- rel-trial / site-sponsor-run: LightGBM=8.40, HeteroGNN=19.00, RelGNN=19.14 (+1%)\n\nRelGNN achieves best performance on 27 of 30 tasks and improves over HeteroGNN by ≥4% on 17 of 30 tasks [1]. The largest single gain is `site-success` (rel-trial) at +25%, followed by `driver-top3` (rel-f1) at +13% and `user-item-review` (rel-amazon) at +11% [1].\n\n### 3. Task Registry Notes\n\nThe 30 tasks evaluated by RelGNN are: amazon(7) + avito(4) + event(3) + f1(3) + hm(3) + stack(5) + trial(5) = 30 [1]. This does NOT include `driver-circuit-compete` (rel-f1 MAP task that exists in the task registry [3]) or `review-rating` (rel-amazon MAE task [3]). These tasks exist in the codebase but were not evaluated in any of the three benchmark papers.\n\n### 4. Database-Level Row Counts\n\nFrom the RelBench NeurIPS 2024 paper Table 1 [2]: rel-amazon (3 tables, 15,000,713 rows, 15 cols), rel-avito (8 tables, 20,679,117 rows, 42 cols), rel-event (5 tables, 41,328,337 rows, 128 cols), rel-f1 (9 tables, 74,063 rows per paper / 97,606 per website [5], 67 cols), rel-hm (3 tables, 16,664,809 rows, 37 cols), rel-stack (7 tables, 4,247,264 rows, 52 cols), rel-trial (15 tables, 5,434,924 rows, 140 cols). For v2 databases [4]: rel-salt (4 tables, 4,257,145 rows), rel-arxiv (6 tables, 2,146,112 rows), rel-ratebeer (13 tables, 13,787,005 rows), rel-mimic (6 tables, 2,424,751 rows).\n\n**Critical data gap:** Per-table row counts are not available from any public web source [5]. The relbench.stanford.edu dataset pages only report aggregate totals. Per-table counts must be computed programmatically via `dataset.get_db()` from the `relbench` Python package.\n\n### 5. Topological Summary for RPM Construction\n\nFor the v1 databases, FK edge density (edges/tables) ranges from 0.67 (rel-amazon, rel-hm — simplest) to 1.57 (rel-stack) and 1.44 (rel-f1). The databases with hub nodes and multi-hop chains consistently show larger RelGNN gains [1]: rel-f1 has hub nodes (results, qualifying) and achieves +13% on driver-top3; rel-trial has a depth-2 chain (outcome_analyses → outcomes → studies) and achieves +25% on site-success; whereas rel-amazon and rel-hm (max depth 1, no hub nodes) show gains of only 0–4% [1, 3].\n\nFor v2 databases: rel-mimic has the highest FK density (12 edges / 6 tables = 2.0) with max depth 3; rel-ratebeer has the most FK edges (21) with depth 3; rel-arxiv is the simplest (6 edges, depth 1). No benchmark performance scores are available for v2 databases from RelGNN [1].",
+  "sources": [
+    {
+      "index": 1,
+      "url": "https://arxiv.org/abs/2502.06784",
+      "title": "RelGNN: Composite Message Passing for Relational Deep Learning (ICML 2025)",
+      "summary": "Primary source for all 30 task performance scores. LaTeX source tables (tables/node_classification.tex, tables/node_regression.tex, tables/link_prediction.tex) downloaded from the arXiv tarball and read directly. Yields exact LightGBM/HeteroGNN/RelGNN scores for all 30 tasks. Also source for Appendix statistics table (train/val/test rows and unique entities per task). Paper establishes bridge/hub node taxonomy and identifies rel-stack as the only self-loop dataset."
+    },
+    {
+      "index": 2,
+      "url": "https://arxiv.org/abs/2407.20060",
+      "title": "RelBench: A Benchmark for Deep Learning on Relational Databases (NeurIPS 2024)",
+      "summary": "Source for Table 1 with database-level statistics: total rows, number of tables, number of columns, and time ranges for all 7 v1 RelBench databases (rel-amazon 15M rows, rel-avito 20.7M, rel-event 41.3M, rel-f1 74K, rel-hm 16.7M, rel-stack 4.2M, rel-trial 5.4M)."
+    },
+    {
+      "index": 3,
+      "url": "https://github.com/snap-stanford/relbench",
+      "title": "RelBench GitHub Repository — relbench/datasets/*.py source files",
+      "summary": "Primary source for FK schema verification for all 11 databases. fkey_col_to_pkey_table dicts in each Table() definition provide definitive FK edge lists. Verified FK edge counts: rel-amazon=2, rel-f1=13, rel-stack=11 (corrected from planner's 9), rel-trial=15 (corrected from planner's 10), rel-hm=2, rel-avito=11 (corrected from planner's 10), rel-event=7, rel-ratebeer=21, rel-arxiv=6, rel-mimic=12, rel-salt=6."
+    },
+    {
+      "index": 4,
+      "url": "https://arxiv.org/abs/2602.12606",
+      "title": "RelBench v2: Expanding the Relational Deep Learning Benchmark",
+      "summary": "Source for v2 database statistics from Table 1: rel-salt (4 tables, 4,257,145 rows, 31 cols, 8 tasks), rel-arxiv (6 tables, 2,146,112 rows, 21 cols, 4 tasks), rel-ratebeer (13 tables, 13,787,005 rows, 221 cols, 8 tasks), rel-mimic (6 tables, 2,424,751 rows, 54 cols, 1 task)."
+    },
+    {
+      "index": 5,
+      "url": "https://relbench.stanford.edu/datasets/rel-f1/",
+      "title": "RelBench Dataset Pages (relbench.stanford.edu)",
+      "summary": "Individual dataset pages for rel-f1, rel-stack, rel-trial, rel-avito, rel-event. Provide aggregate row counts (rel-f1 shows 97,606 total rows vs 74,063 in the NeurIPS paper — discrepancy likely due to different time cutoffs), time ranges, and task descriptions. Do not provide per-table row count breakdowns."
+    }
+  ],
+  "follow_up_questions": [
+    "Can per-table row counts (needed for FK cardinality estimation in RPM construction) be obtained by running `relbench.get_dataset().get_db()` programmatically — and should this be a code executor artifact?",
+    "For the R0^rel Spearman correlation study, should MAE scores be inverted (1/MAE or negated) before computing correlation with FK topology metrics to unify 'higher is better' direction across all 30 tasks?",
+    "The 30 RelGNN-evaluated tasks exclude driver-circuit-compete (rel-f1 MAP) and review-rating (rel-amazon MAE) — should the correlation study use only these 30 tasks, or run HeteroGNN on the missing tasks to expand the dataset?"
+  ],
+  "databases": {
+    "rel-amazon": {
+      "version": "v1",
+      "domain": "E-commerce",
+      "num_tables": 3,
+      "total_rows": 15000713,
+      "num_cols": 15,
+      "time_range": "1996-06-25 to 2016-01-01",
+      "val_timestamp": "2015-01-01",
+      "test_timestamp": "2016-01-01",
+      "tables": {
+        "customer": {
+          "primary_key": "customer_id",
+          "time_col": null,
+          "fk_edges": [],
+          "approx_row_count": null
+        },
+        "product": {
+          "primary_key": "product_id",
+          "time_col": null,
+          "fk_edges": [],
+          "approx_row_count": null
+        },
+        "review": {
+          "primary_key": null,
+          "time_col": "review_time",
+          "fk_edges": [
+            {"from_col": "customer_id", "to_table": "customer"},
+            {"from_col": "product_id", "to_table": "product"}
+          ],
+          "approx_row_count": null
+        }
+      },
+      "fk_edge_count": 2,
+      "max_join_depth_from_any_table": 1,
+      "bridge_nodes": ["review"],
+      "hub_nodes": [],
+      "self_referencing_tables": [],
+      "tasks": [
+        {
+          "name": "user-churn",
+          "type": "entity_classification",
+          "metric": "AUROC",
+          "higher_is_better": true,
+          "entity_table": "customer",
+          "train_rows": 4732555,
+          "val_rows": 409792,
+          "test_rows": 351885,
+          "unique_entities": 1585983,
+          "best_score_lightgbm": 52.22,
+          "best_score_gnn_baseline": 70.42,
+          "best_score_relgnn": 70.99,
+          "relgnn_vs_hetero_gain_pct": 1,
+          "source": "relgnn_paper_table1_node_classification_tex"
+        },
+        {
+          "name": "item-churn",
+          "type": "entity_classification",
+          "metric": "AUROC",
+          "higher_is_better": true,
+          "entity_table": "product",
+          "train_rows": 2559264,
+          "val_rows": 177689,
+          "test_rows": 166842,
+          "unique_entities": 416352,
+          "best_score_lightgbm": 62.54,
+          "best_score_gnn_baseline": 82.81,
+          "best_score_relgnn": 82.64,
+          "relgnn_vs_hetero_gain_pct": 0,
+          "source": "relgnn_paper_table1_node_classification_tex"
+        },
+        {
+          "name": "user-ltv",
+          "type": "entity_regression",
+          "metric": "MAE",
+          "higher_is_better": false,
+          "entity_table": "customer",
+          "train_rows": 4732555,
+          "val_rows": 409792,
+          "test_rows": 351885,
+          "unique_entities": 1585983,
+          "best_score_lightgbm": 16.783,
+          "best_score_gnn_baseline": 14.313,
+          "best_score_relgnn": 14.230,
+          "relgnn_vs_hetero_gain_pct": 1,
+          "source": "relgnn_paper_table2_node_regression_tex"
+        },
+        {
+          "name": "item-ltv",
+          "type": "entity_regression",
+          "metric": "MAE",
+          "higher_is_better": false,
+          "entity_table": "product",
+          "train_rows": 2707679,
+          "val_rows": 166978,
+          "test_rows": 178334,
+          "unique_entities": 427537,
+          "best_score_lightgbm": 60.569,
+          "best_score_gnn_baseline": 50.053,
+          "best_score_relgnn": 48.767,
+          "relgnn_vs_hetero_gain_pct": 3,
+          "source": "relgnn_paper_table2_node_regression_tex"
+        },
+        {
+          "name": "user-item-purchase",
+          "type": "recommendation",
+          "metric": "MAP",
+          "higher_is_better": true,
+          "train_rows": 5112803,
+          "val_rows": 351876,
+          "test_rows": 393985,
+          "unique_entities": 1632909,
+          "best_score_lightgbm": 0.16,
+          "best_score_gnn_baseline": 0.74,
+          "best_score_relgnn": 0.77,
+          "relgnn_vs_hetero_gain_pct": 4,
+          "source": "relgnn_paper_table3_link_prediction_tex"
+        },
+        {
+          "name": "user-item-rate",
+          "type": "recommendation",
+          "metric": "MAP",
+          "higher_is_better": true,
+          "train_rows": 3667157,
+          "val_rows": 257939,
+          "test_rows": 292609,
+          "unique_entities": 1481360,
+          "best_score_lightgbm": 0.17,
+          "best_score_gnn_baseline": 0.87,
+          "best_score_relgnn": 0.92,
+          "relgnn_vs_hetero_gain_pct": 6,
+          "source": "relgnn_paper_table3_link_prediction_tex"
+        },
+        {
+          "name": "user-item-review",
+          "type": "recommendation",
+          "metric": "MAP",
+          "higher_is_better": true,
+          "train_rows": 2324177,
+          "val_rows": 116970,
+          "test_rows": 127021,
+          "unique_entities": 894136,
+          "best_score_lightgbm": 0.09,
+          "best_score_gnn_baseline": 0.47,
+          "best_score_relgnn": 0.52,
+          "relgnn_vs_hetero_gain_pct": 11,
+          "source": "relgnn_paper_table3_link_prediction_tex"
+        }
+      ]
+    },
+    "rel-f1": {
+      "version": "v1",
+      "domain": "Sports",
+      "num_tables": 9,
+      "total_rows_neurips_paper": 74063,
+      "total_rows_website": 97606,
+      "num_cols": 67,
+      "time_range": "1950-05-13 to 2010-01-01",
+      "val_timestamp": "2005-01-01",
+      "test_timestamp": "2010-01-01",
+      "tables": {
+        "circuits": {
+          "primary_key": "circuitId",
+          "time_col": null,
+          "fk_edges": [],
+          "approx_row_count": null
+        },
+        "drivers": {
+          "primary_key": "driverId",
+          "time_col": null,
+          "fk_edges": [],
+          "approx_row_count": null
+        },
+        "constructors": {
+          "primary_key": "constructorId",
+          "time_col": null,
+          "fk_edges": [],
+          "approx_row_count": null
+        },
+        "races": {
+          "primary_key": "raceId",
+          "time_col": "date",
+          "fk_edges": [
+            {"from_col": "circuitId", "to_table": "circuits"}
+          ],
+          "approx_row_count": null
+        },
+        "results": {
+          "primary_key": "resultId",
+          "time_col": "date",
+          "fk_edges": [
+            {"from_col": "raceId", "to_table": "races"},
+            {"from_col": "driverId", "to_table": "drivers"},
+            {"from_col": "constructorId", "to_table": "constructors"}
+          ],
+          "approx_row_count": null
+        },
+        "standings": {
+          "primary_key": "driverStandingsId",
+          "time_col": "date",
+          "fk_edges": [
+            {"from_col": "raceId", "to_table": "races"},
+            {"from_col": "driverId", "to_table": "drivers"}
+          ],
+          "approx_row_count": null
+        },
+        "constructor_results": {
+          "primary_key": "constructorResultsId",
+          "time_col": "date",
+          "fk_edges": [
+            {"from_col": "raceId", "to_table": "races"},
+            {"from_col": "constructorId", "to_table": "constructors"}
+          ],
+          "approx_row_count": null
+        },
+        "constructor_standings": {
+          "primary_key": "constructorStandingsId",
+          "time_col": "date",
+          "fk_edges": [
+            {"from_col": "raceId", "to_table": "races"},
+            {"from_col": "constructorId", "to_table": "constructors"}
+          ],
+          "approx_row_count": null
+        },
+        "qualifying": {
+          "primary_key": "qualifyId",
+          "time_col": "date",
+          "fk_edges": [
+            {"from_col": "raceId", "to_table": "races"},
+            {"from_col": "driverId", "to_table": "drivers"},
+            {"from_col": "constructorId", "to_table": "constructors"}
+          ],
+          "approx_row_count": null
+        }
+      },
+      "fk_edge_count": 13,
+      "max_join_depth_from_any_table": 2,
+      "bridge_nodes": ["standings", "constructor_results", "constructor_standings"],
+      "hub_nodes": ["results", "qualifying"],
+      "self_referencing_tables": [],
+      "tasks": [
+        {
+          "name": "driver-dnf",
+          "type": "entity_classification",
+          "metric": "AUROC",
+          "higher_is_better": true,
+          "entity_table": "drivers",
+          "train_rows": 11411,
+          "val_rows": 566,
+          "test_rows": 702,
+          "unique_entities": 821,
+          "best_score_lightgbm": 68.56,
+          "best_score_gnn_baseline": 72.62,
+          "best_score_relgnn": 75.29,
+          "relgnn_vs_hetero_gain_pct": 4,
+          "source": "relgnn_paper_table1_node_classification_tex"
+        },
+        {
+          "name": "driver-top3",
+          "type": "entity_classification",
+          "metric": "AUROC",
+          "higher_is_better": true,
+          "entity_table": "drivers",
+          "train_rows": 1353,
+          "val_rows": 588,
+          "test_rows": 726,
+          "unique_entities": 134,
+          "best_score_lightgbm": 73.92,
+          "best_score_gnn_baseline": 75.54,
+          "best_score_relgnn": 85.69,
+          "relgnn_vs_hetero_gain_pct": 13,
+          "source": "relgnn_paper_table1_node_classification_tex"
+        },
+        {
+          "name": "driver-position",
+          "type": "entity_regression",
+          "metric": "MAE",
+          "higher_is_better": false,
+          "entity_table": "drivers",
+          "train_rows": 7453,
+          "val_rows": 499,
+          "test_rows": 760,
+          "unique_entities": 826,
+          "best_score_lightgbm": 4.170,
+          "best_score_gnn_baseline": 4.022,
+          "best_score_relgnn": 3.798,
+          "relgnn_vs_hetero_gain_pct": 6,
+          "source": "relgnn_paper_table2_node_regression_tex"
+        }
+      ],
+      "tasks_in_registry_not_evaluated": ["driver-circuit-compete"]
+    },
+    "rel-stack": {
+      "version": "v1",
+      "domain": "Social/Q&A",
+      "num_tables": 7,
+      "total_rows": 4247264,
+      "num_cols": 52,
+      "time_range": "2009-02-02 to 2021-01-01",
+      "val_timestamp": "2019-01-01",
+      "test_timestamp": "2021-01-01",
+      "tables": {
+        "users": {
+          "primary_key": "Id",
+          "time_col": "CreationDate",
+          "fk_edges": [],
+          "approx_row_count": null
+        },
+        "posts": {
+          "primary_key": "Id",
+          "time_col": "CreationDate",
+          "fk_edges": [
+            {"from_col": "OwnerUserId", "to_table": "users"},
+            {"from_col": "ParentId", "to_table": "posts"}
+          ],
+          "approx_row_count": null
+        },
+        "comments": {
+          "primary_key": "Id",
+          "time_col": "CreationDate",
+          "fk_edges": [
+            {"from_col": "UserId", "to_table": "users"},
+            {"from_col": "PostId", "to_table": "posts"}
+          ],
+          "approx_row_count": null
+        },
+        "votes": {
+          "primary_key": "Id",
+          "time_col": "CreationDate",
+          "fk_edges": [
+            {"from_col": "PostId", "to_table": "posts"},
+            {"from_col": "UserId", "to_table": "users"}
+          ],
+          "approx_row_count": null
+        },
+        "postHistory": {
+          "primary_key": "Id",
+          "time_col": "CreationDate",
+          "fk_edges": [
+            {"from_col": "PostId", "to_table": "posts"},
+            {"from_col": "UserId", "to_table": "users"}
+          ],
+          "approx_row_count": null
+        },
+        "badges": {
+          "primary_key": "Id",
+          "time_col": "Date",
+          "fk_edges": [
+            {"from_col": "UserId", "to_table": "users"}
+          ],
+          "approx_row_count": null
+        },
+        "postLinks": {
+          "primary_key": "Id",
+          "time_col": "CreationDate",
+          "fk_edges": [
+            {"from_col": "PostId", "to_table": "posts"},
+            {"from_col": "RelatedPostId", "to_table": "posts"}
+          ],
+          "approx_row_count": null
+        }
+      },
+      "fk_edge_count": 11,
+      "planner_estimate_fk_edges": 9,
+      "max_join_depth_from_any_table": 2,
+      "bridge_nodes": ["comments", "votes", "postHistory", "postLinks"],
+      "hub_nodes": [],
+      "self_referencing_tables": ["posts"],
+      "tasks": [
+        {
+          "name": "user-engagement",
+          "type": "entity_classification",
+          "metric": "AUROC",
+          "higher_is_better": true,
+          "entity_table": "users",
+          "train_rows": 1360850,
+          "val_rows": 85838,
+          "test_rows": 88137,
+          "unique_entities": 88137,
+          "best_score_lightgbm": 63.39,
+          "best_score_gnn_baseline": 90.59,
+          "best_score_relgnn": 90.75,
+          "relgnn_vs_hetero_gain_pct": 0,
+          "source": "relgnn_paper_table1_node_classification_tex"
+        },
+        {
+          "name": "user-badge",
+          "type": "entity_classification",
+          "metric": "AUROC",
+          "higher_is_better": true,
+          "entity_table": "users",
+          "train_rows": 3386276,
+          "val_rows": 247398,
+          "test_rows": 255360,
+          "unique_entities": 255360,
+          "best_score_lightgbm": 63.43,
+          "best_score_gnn_baseline": 88.86,
+          "best_score_relgnn": 88.98,
+          "relgnn_vs_hetero_gain_pct": 0,
+          "source": "relgnn_paper_table1_node_classification_tex"
+        },
+        {
+          "name": "post-votes",
+          "type": "entity_regression",
+          "metric": "MAE",
+          "higher_is_better": false,
+          "entity_table": "posts",
+          "train_rows": 2453921,
+          "val_rows": 156216,
+          "test_rows": 160903,
+          "unique_entities": 160903,
+          "best_score_lightgbm": 0.068,
+          "best_score_gnn_baseline": 0.065,
+          "best_score_relgnn": 0.065,
+          "relgnn_vs_hetero_gain_pct": 0,
+          "source": "relgnn_paper_table2_node_regression_tex"
+        },
+        {
+          "name": "user-post-comment",
+          "type": "recommendation",
+          "metric": "MAP",
+          "higher_is_better": true,
+          "train_rows": 21239,
+          "val_rows": 825,
+          "test_rows": 758,
+          "unique_entities": 11453,
+          "best_score_lightgbm": 0.04,
+          "best_score_gnn_baseline": 12.72,
+          "best_score_relgnn": 14.00,
+          "relgnn_vs_hetero_gain_pct": 10,
+          "source": "relgnn_paper_table3_link_prediction_tex"
+        },
+        {
+          "name": "post-post-related",
+          "type": "recommendation",
+          "metric": "MAP",
+          "higher_is_better": true,
+          "train_rows": 5855,
+          "val_rows": 226,
+          "test_rows": 258,
+          "unique_entities": 5924,
+          "best_score_lightgbm": 2.00,
+          "best_score_gnn_baseline": 10.83,
+          "best_score_relgnn": 11.66,
+          "relgnn_vs_hetero_gain_pct": 8,
+          "source": "relgnn_paper_table3_link_prediction_tex"
+        }
+      ]
+    },
+    "rel-trial": {
+      "version": "v1",
+      "domain": "Medical/Clinical Trials",
+      "num_tables": 15,
+      "total_rows": 5434924,
+      "num_cols": 140,
+      "time_range": "2000-01-01 to 2021-01-01",
+      "val_timestamp": "2020-01-01",
+      "test_timestamp": "2021-01-01",
+      "tables": {
+        "studies": {
+          "primary_key": "nct_id",
+          "time_col": "start_date",
+          "fk_edges": [],
+          "approx_row_count": null
+        },
+        "outcomes": {
+          "primary_key": "id",
+          "time_col": "date",
+          "fk_edges": [{"from_col": "nct_id", "to_table": "studies"}],
+          "approx_row_count": null
+        },
+        "outcome_analyses": {
+          "primary_key": "id",
+          "time_col": "date",
+          "fk_edges": [
+            {"from_col": "nct_id", "to_table": "studies"},
+            {"from_col": "outcome_id", "to_table": "outcomes"}
+          ],
+          "approx_row_count": null
+        },
+        "drop_withdrawals": {
+          "primary_key": "id",
+          "time_col": "date",
+          "fk_edges": [{"from_col": "nct_id", "to_table": "studies"}],
+          "approx_row_count": null
+        },
+        "reported_event_totals": {
+          "primary_key": "id",
+          "time_col": "date",
+          "fk_edges": [{"from_col": "nct_id", "to_table": "studies"}],
+          "approx_row_count": null
+        },
+        "designs": {
+          "primary_key": "id",
+          "time_col": "date",
+          "fk_edges": [{"from_col": "nct_id", "to_table": "studies"}],
+          "approx_row_count": null
+        },
+        "eligibilities": {
+          "primary_key": "id",
+          "time_col": "date",
+          "fk_edges": [{"from_col": "nct_id", "to_table": "studies"}],
+          "approx_row_count": null
+        },
+        "interventions": {
+          "primary_key": "intervention_id",
+          "time_col": null,
+          "fk_edges": [],
+          "approx_row_count": null
+        },
+        "conditions": {
+          "primary_key": "condition_id",
+          "time_col": null,
+          "fk_edges": [],
+          "approx_row_count": null
+        },
+        "facilities": {
+          "primary_key": "facility_id",
+          "time_col": null,
+          "fk_edges": [],
+          "approx_row_count": null
+        },
+        "sponsors": {
+          "primary_key": "sponsor_id",
+          "time_col": null,
+          "fk_edges": [],
+          "approx_row_count": null
+        },
+        "interventions_studies": {
+          "primary_key": "id",
+          "time_col": "date",
+          "fk_edges": [
+            {"from_col": "nct_id", "to_table": "studies"},
+            {"from_col": "intervention_id", "to_table": "interventions"}
+          ],
+          "approx_row_count": null
+        },
+        "conditions_studies": {
+          "primary_key": "id",
+          "time_col": "date",
+          "fk_edges": [
+            {"from_col": "nct_id", "to_table": "studies"},
+            {"from_col": "condition_id", "to_table": "conditions"}
+          ],
+          "approx_row_count": null
+        },
+        "facilities_studies": {
+          "primary_key": "id",
+          "time_col": "date",
+          "fk_edges": [
+            {"from_col": "nct_id", "to_table": "studies"},
+            {"from_col": "facility_id", "to_table": "facilities"}
+          ],
+          "approx_row_count": null
+        },
+        "sponsors_studies": {
+          "primary_key": "id",
+          "time_col": "date",
+          "fk_edges": [
+            {"from_col": "nct_id", "to_table": "studies"},
+            {"from_col": "sponsor_id", "to_table": "sponsors"}
+          ],
+          "approx_row_count": null
+        }
+      },
+      "fk_edge_count": 15,
+      "planner_estimate_fk_edges": 10,
+      "max_join_depth_from_any_table": 2,
+      "bridge_nodes": ["interventions_studies", "conditions_studies", "facilities_studies", "sponsors_studies"],
+      "hub_nodes": [],
+      "self_referencing_tables": [],
+      "tasks": [
+        {
+          "name": "study-outcome",
+          "type": "entity_classification",
+          "metric": "AUROC",
+          "higher_is_better": true,
+          "entity_table": "studies",
+          "train_rows": 11994,
+          "val_rows": 960,
+          "test_rows": 825,
+          "unique_entities": 13779,
+          "best_score_lightgbm": 70.09,
+          "best_score_gnn_baseline": 68.60,
+          "best_score_relgnn": 71.24,
+          "relgnn_vs_hetero_gain_pct": 4,
+          "source": "relgnn_paper_table1_node_classification_tex"
+        },
+        {
+          "name": "study-adverse",
+          "type": "entity_regression",
+          "metric": "MAE",
+          "higher_is_better": false,
+          "entity_table": "studies",
+          "train_rows": 43335,
+          "val_rows": 3596,
+          "test_rows": 3098,
+          "unique_entities": 50029,
+          "best_score_lightgbm": 44.011,
+          "best_score_gnn_baseline": 44.473,
+          "best_score_relgnn": 44.461,
+          "relgnn_vs_hetero_gain_pct": 0,
+          "source": "relgnn_paper_table2_node_regression_tex"
+        },
+        {
+          "name": "site-success",
+          "type": "entity_regression",
+          "metric": "MAE",
+          "higher_is_better": false,
+          "entity_table": "facilities",
+          "latex_cmd": "facilitySuccess",
+          "train_rows": 151407,
+          "val_rows": 19740,
+          "test_rows": 22617,
+          "unique_entities": 129542,
+          "best_score_lightgbm": 0.425,
+          "best_score_gnn_baseline": 0.400,
+          "best_score_relgnn": 0.301,
+          "relgnn_vs_hetero_gain_pct": 25,
+          "source": "relgnn_paper_table2_node_regression_tex"
+        },
+        {
+          "name": "condition-sponsor-run",
+          "type": "recommendation",
+          "metric": "MAP",
+          "higher_is_better": true,
+          "latex_cmd": "sponsorConditionRec",
+          "train_rows": 36934,
+          "val_rows": 2081,
+          "test_rows": 2057,
+          "unique_entities": 3956,
+          "best_score_lightgbm": 4.82,
+          "best_score_gnn_baseline": 11.36,
+          "best_score_relgnn": 11.55,
+          "relgnn_vs_hetero_gain_pct": 2,
+          "source": "relgnn_paper_table3_link_prediction_tex"
+        },
+        {
+          "name": "site-sponsor-run",
+          "type": "recommendation",
+          "metric": "MAP",
+          "higher_is_better": true,
+          "latex_cmd": "sponsorFacilityRec",
+          "train_rows": 669310,
+          "val_rows": 37003,
+          "test_rows": 27428,
+          "unique_entities": 445513,
+          "best_score_lightgbm": 8.40,
+          "best_score_gnn_baseline": 19.00,
+          "best_score_relgnn": 19.14,
+          "relgnn_vs_hetero_gain_pct": 1,
+          "source": "relgnn_paper_table3_link_prediction_tex"
+        }
+      ]
+    },
+    "rel-hm": {
+      "version": "v1",
+      "domain": "E-commerce (H&M)",
+      "num_tables": 3,
+      "total_rows": 16664809,
+      "num_cols": 37,
+      "time_range": "2018-09-20 to 2020-09-14",
+      "val_timestamp": "2020-09-07",
+      "test_timestamp": "2020-09-14",
+      "tables": {
+        "article": {
+          "primary_key": "article_id",
+          "time_col": null,
+          "fk_edges": [],
+          "approx_row_count": null
+        },
+        "customer": {
+          "primary_key": "customer_id",
+          "time_col": null,
+          "fk_edges": [],
+          "approx_row_count": null
+        },
+        "transactions": {
+          "primary_key": null,
+          "time_col": "t_dat",
+          "fk_edges": [
+            {"from_col": "customer_id", "to_table": "customer"},
+            {"from_col": "article_id", "to_table": "article"}
+          ],
+          "approx_row_count": null
+        }
+      },
+      "fk_edge_count": 2,
+      "max_join_depth_from_any_table": 1,
+      "bridge_nodes": ["transactions"],
+      "hub_nodes": [],
+      "self_referencing_tables": [],
+      "tasks": [
+        {
+          "name": "user-churn",
+          "type": "entity_classification",
+          "metric": "AUROC",
+          "higher_is_better": true,
+          "entity_table": "customer",
+          "train_rows": 3871410,
+          "val_rows": 76556,
+          "test_rows": 74575,
+          "unique_entities": 1002984,
+          "best_score_lightgbm": 55.21,
+          "best_score_gnn_baseline": 69.88,
+          "best_score_relgnn": 70.93,
+          "relgnn_vs_hetero_gain_pct": 2,
+          "source": "relgnn_paper_table1_node_classification_tex"
+        },
+        {
+          "name": "item-sales",
+          "type": "entity_regression",
+          "metric": "MAE",
+          "higher_is_better": false,
+          "entity_table": "article",
+          "train_rows": 5488184,
+          "val_rows": 105542,
+          "test_rows": 105542,
+          "unique_entities": 105542,
+          "best_score_lightgbm": 0.076,
+          "best_score_gnn_baseline": 0.056,
+          "best_score_relgnn": 0.054,
+          "relgnn_vs_hetero_gain_pct": 4,
+          "source": "relgnn_paper_table2_node_regression_tex"
+        },
+        {
+          "name": "user-item-purchase",
+          "type": "recommendation",
+          "metric": "MAP",
+          "higher_is_better": true,
+          "train_rows": 3878451,
+          "val_rows": 74575,
+          "test_rows": 67144,
+          "unique_entities": 1004046,
+          "best_score_lightgbm": 0.38,
+          "best_score_gnn_baseline": 2.81,
+          "best_score_relgnn": 2.81,
+          "relgnn_vs_hetero_gain_pct": 0,
+          "source": "relgnn_paper_table3_link_prediction_tex"
+        }
+      ]
+    },
+    "rel-avito": {
+      "version": "v1",
+      "domain": "E-commerce/Marketplace",
+      "num_tables": 8,
+      "total_rows": 20679117,
+      "num_cols": 42,
+      "time_range": "2015-04-25 to 2015-05-14",
+      "val_timestamp": "2015-05-09",
+      "test_timestamp": "2015-05-14",
+      "tables": {
+        "UserInfo": {
+          "primary_key": "UserID",
+          "time_col": null,
+          "fk_edges": [],
+          "approx_row_count": null
+        },
+        "Location": {
+          "primary_key": "LocationID",
+          "time_col": null,
+          "fk_edges": [],
+          "approx_row_count": null
+        },
+        "Category": {
+          "primary_key": "CategoryID",
+          "time_col": null,
+          "fk_edges": [],
+          "approx_row_count": null
+        },
+        "AdsInfo": {
+          "primary_key": "AdID",
+          "time_col": null,
+          "fk_edges": [
+            {"from_col": "LocationID", "to_table": "Location"},
+            {"from_col": "CategoryID", "to_table": "Category"}
+          ],
+          "approx_row_count": null
+        },
+        "SearchInfo": {
+          "primary_key": "SearchID",
+          "time_col": "SearchDate",
+          "fk_edges": [
+            {"from_col": "UserID", "to_table": "UserInfo"},
+            {"from_col": "LocationID", "to_table": "Location"},
+            {"from_col": "CategoryID", "to_table": "Category"}
+          ],
+          "approx_row_count": null
+        },
+        "PhoneRequestsStream": {
+          "primary_key": null,
+          "time_col": "PhoneRequestDate",
+          "fk_edges": [
+            {"from_col": "UserID", "to_table": "UserInfo"},
+            {"from_col": "AdID", "to_table": "AdsInfo"}
+          ],
+          "approx_row_count": null
+        },
+        "VisitStream": {
+          "primary_key": null,
+          "time_col": "ViewDate",
+          "fk_edges": [
+            {"from_col": "UserID", "to_table": "UserInfo"},
+            {"from_col": "AdID", "to_table": "AdsInfo"}
+          ],
+          "approx_row_count": null
+        },
+        "SearchStream": {
+          "primary_key": null,
+          "time_col": "SearchDate",
+          "fk_edges": [
+            {"from_col": "SearchID", "to_table": "SearchInfo"},
+            {"from_col": "AdID", "to_table": "AdsInfo"}
+          ],
+          "approx_row_count": null
+        }
+      },
+      "fk_edge_count": 11,
+      "planner_estimate_fk_edges": 10,
+      "max_join_depth_from_any_table": 2,
+      "bridge_nodes": ["AdsInfo", "PhoneRequestsStream", "VisitStream", "SearchStream"],
+      "hub_nodes": ["SearchInfo"],
+      "self_referencing_tables": [],
+      "tasks": [
+        {
+          "name": "user-visits",
+          "type": "entity_classification",
+          "metric": "AUROC",
+          "higher_is_better": true,
+          "entity_table": "UserInfo",
+          "train_rows": 86619,
+          "val_rows": 29979,
+          "test_rows": 36129,
+          "unique_entities": 63405,
+          "best_score_lightgbm": 53.05,
+          "best_score_gnn_baseline": 66.20,
+          "best_score_relgnn": 66.18,
+          "relgnn_vs_hetero_gain_pct": 0,
+          "source": "relgnn_paper_table1_node_classification_tex"
+        },
+        {
+          "name": "user-clicks",
+          "type": "entity_classification",
+          "metric": "AUROC",
+          "higher_is_better": true,
+          "entity_table": "UserInfo",
+          "train_rows": 59454,
+          "val_rows": 21183,
+          "test_rows": 47996,
+          "unique_entities": 66449,
+          "best_score_lightgbm": 53.60,
+          "best_score_gnn_baseline": 65.90,
+          "best_score_relgnn": 68.23,
+          "relgnn_vs_hetero_gain_pct": 4,
+          "source": "relgnn_paper_table1_node_classification_tex"
+        },
+        {
+          "name": "ad-ctr",
+          "type": "entity_regression",
+          "metric": "MAE",
+          "higher_is_better": false,
+          "entity_table": "AdsInfo",
+          "train_rows": 5100,
+          "val_rows": 1766,
+          "test_rows": 1816,
+          "unique_entities": 4997,
+          "best_score_lightgbm": 0.041,
+          "best_score_gnn_baseline": 0.041,
+          "best_score_relgnn": 0.037,
+          "relgnn_vs_hetero_gain_pct": 10,
+          "source": "relgnn_paper_table2_node_regression_tex"
+        },
+        {
+          "name": "user-ad-visit",
+          "type": "recommendation",
+          "metric": "MAP",
+          "higher_is_better": true,
+          "train_rows": 86616,
+          "val_rows": 29979,
+          "test_rows": 36129,
+          "unique_entities": 63402,
+          "best_score_lightgbm": 0.06,
+          "best_score_gnn_baseline": 3.66,
+          "best_score_relgnn": 3.94,
+          "relgnn_vs_hetero_gain_pct": 8,
+          "source": "relgnn_paper_table3_link_prediction_tex"
+        }
+      ]
+    },
+    "rel-event": {
+      "version": "v1",
+      "domain": "Social",
+      "num_tables": 5,
+      "total_rows": 41328337,
+      "num_cols": 128,
+      "time_range": "1912-01-01 to 2012-11-29",
+      "val_timestamp": "2012-11-21",
+      "test_timestamp": "2012-11-29",
+      "tables": {
+        "users": {
+          "primary_key": "user_id",
+          "time_col": "joinedAt",
+          "fk_edges": [],
+          "approx_row_count": null
+        },
+        "events": {
+          "primary_key": "event_id",
+          "time_col": "start_time",
+          "fk_edges": [
+            {"from_col": "user_id", "to_table": "users"}
+          ],
+          "approx_row_count": null
+        },
+        "event_attendees": {
+          "primary_key": null,
+          "time_col": "start_time",
+          "fk_edges": [
+            {"from_col": "event", "to_table": "events"},
+            {"from_col": "user_id", "to_table": "users"}
+          ],
+          "approx_row_count": null
+        },
+        "event_interest": {
+          "primary_key": null,
+          "time_col": "timestamp",
+          "fk_edges": [
+            {"from_col": "event", "to_table": "events"},
+            {"from_col": "user", "to_table": "users"}
+          ],
+          "approx_row_count": null
+        },
+        "user_friends": {
+          "primary_key": null,
+          "time_col": null,
+          "fk_edges": [
+            {"from_col": "user", "to_table": "users"},
+            {"from_col": "friend", "to_table": "users"}
+          ],
+          "approx_row_count": null
+        }
+      },
+      "fk_edge_count": 7,
+      "max_join_depth_from_any_table": 2,
+      "bridge_nodes": ["event_attendees", "event_interest", "user_friends"],
+      "hub_nodes": [],
+      "self_referencing_tables": [],
+      "tasks": [
+        {
+          "name": "user-repeat",
+          "type": "entity_classification",
+          "metric": "AUROC",
+          "higher_is_better": true,
+          "entity_table": "users",
+          "train_rows": 3842,
+          "val_rows": 268,
+          "test_rows": 246,
+          "unique_entities": 1514,
+          "best_score_lightgbm": 68.04,
+          "best_score_gnn_baseline": 76.89,
+          "best_score_relgnn": 79.61,
+          "relgnn_vs_hetero_gain_pct": 4,
+          "source": "relgnn_paper_table1_node_classification_tex"
+        },
+        {
+          "name": "user-ignore",
+          "type": "entity_classification",
+          "metric": "AUROC",
+          "higher_is_better": true,
+          "entity_table": "users",
+          "train_rows": 19239,
+          "val_rows": 4185,
+          "test_rows": 4010,
+          "unique_entities": 9799,
+          "best_score_lightgbm": 79.93,
+          "best_score_gnn_baseline": 81.62,
+          "best_score_relgnn": 86.18,
+          "relgnn_vs_hetero_gain_pct": 6,
+          "source": "relgnn_paper_table1_node_classification_tex"
+        },
+        {
+          "name": "user-attendance",
+          "type": "entity_regression",
+          "metric": "MAE",
+          "higher_is_better": false,
+          "entity_table": "users",
+          "train_rows": 19261,
+          "val_rows": 2014,
+          "test_rows": 2006,
+          "unique_entities": 9694,
+          "best_score_lightgbm": 0.264,
+          "best_score_gnn_baseline": 0.258,
+          "best_score_relgnn": 0.238,
+          "relgnn_vs_hetero_gain_pct": 8,
+          "source": "relgnn_paper_table2_node_regression_tex"
+        }
+      ]
+    },
+    "rel-ratebeer": {
+      "version": "v2",
+      "domain": "Consumer/Reviews",
+      "num_tables": 13,
+      "total_rows": 13787005,
+      "num_cols": 221,
+      "tables": {
+        "beers": {"primary_key": "beer_id", "fk_edges": [{"from_col": "brewer_id", "to_table": "brewers"}, {"from_col": "style_id", "to_table": "beer_styles"}], "approx_row_count": null},
+        "brewers": {"primary_key": "brewer_id", "fk_edges": [{"from_col": "country_id", "to_table": "countries"}, {"from_col": "state_id", "to_table": "states"}, {"from_col": "type_id", "to_table": "place_types"}], "approx_row_count": null},
+        "beer_styles": {"primary_key": "style_id", "fk_edges": [], "approx_row_count": null},
+        "countries": {"primary_key": "country_id", "fk_edges": [], "approx_row_count": null},
+        "users": {"primary_key": "user_id", "fk_edges": [], "approx_row_count": null},
+        "beer_ratings": {"primary_key": "rating_id", "fk_edges": [{"from_col": "user_id", "to_table": "users"}, {"from_col": "beer_id", "to_table": "beers"}, {"from_col": "availability_id", "to_table": "availability"}], "approx_row_count": null},
+        "availability": {"primary_key": "avail_id", "fk_edges": [{"from_col": "beer_id", "to_table": "beers"}, {"from_col": "place_id", "to_table": "places"}, {"from_col": "country_id", "to_table": "countries"}, {"from_col": "user_id", "to_table": "users"}], "approx_row_count": null},
+        "beer_upcs": {"primary_key": null, "fk_edges": [{"from_col": "beer_id", "to_table": "beers"}], "approx_row_count": null},
+        "favorites": {"primary_key": "favorite_id", "fk_edges": [{"from_col": "user_id", "to_table": "users"}, {"from_col": "beer_id", "to_table": "beers"}], "approx_row_count": null},
+        "places": {"primary_key": "place_id", "fk_edges": [{"from_col": "state_id", "to_table": "states"}, {"from_col": "type_id", "to_table": "place_types"}, {"from_col": "country_id", "to_table": "countries"}], "approx_row_count": null},
+        "place_ratings": {"primary_key": "rating_id", "fk_edges": [{"from_col": "place_id", "to_table": "places"}, {"from_col": "user_id", "to_table": "users"}], "approx_row_count": null},
+        "place_types": {"primary_key": "type_id", "fk_edges": [], "approx_row_count": null},
+        "states": {"primary_key": "state_id", "fk_edges": [{"from_col": "country_id", "to_table": "countries"}], "approx_row_count": null}
+      },
+      "fk_edge_count": 21,
+      "max_join_depth_from_any_table": 3,
+      "bridge_nodes": ["favorites", "place_ratings", "beer_upcs"],
+      "hub_nodes": ["beer_ratings", "availability", "brewers", "places"]
+    },
+    "rel-arxiv": {
+      "version": "v2",
+      "domain": "Academic",
+      "num_tables": 6,
+      "total_rows": 2146112,
+      "num_cols": 21,
+      "tables": {
+        "papers": {"primary_key": "Paper_ID", "fk_edges": [], "approx_row_count": null},
+        "categories": {"primary_key": "Category_ID", "fk_edges": [], "approx_row_count": null},
+        "authors": {"primary_key": "Author_ID", "fk_edges": [], "approx_row_count": null},
+        "citations": {"primary_key": null, "fk_edges": [{"from_col": "Paper_ID", "to_table": "papers"}, {"from_col": "References_Paper_ID", "to_table": "papers"}], "approx_row_count": null},
+        "paperCategories": {"primary_key": null, "fk_edges": [{"from_col": "Paper_ID", "to_table": "papers"}, {"from_col": "Category_ID", "to_table": "categories"}], "approx_row_count": null},
+        "paperAuthors": {"primary_key": null, "fk_edges": [{"from_col": "Paper_ID", "to_table": "papers"}, {"from_col": "Author_ID", "to_table": "authors"}], "approx_row_count": null}
+      },
+      "fk_edge_count": 6,
+      "max_join_depth_from_any_table": 1,
+      "bridge_nodes": ["citations", "paperCategories", "paperAuthors"],
+      "hub_nodes": [],
+      "self_referencing_tables": ["citations"]
+    },
+    "rel-mimic": {
+      "version": "v2",
+      "domain": "Medical/ICU",
+      "num_tables": 6,
+      "total_rows": 2424751,
+      "num_cols": 54,
+      "tables": {
+        "patients": {"primary_key": "subject_id", "fk_edges": [], "approx_row_count": null},
+        "d_items": {"primary_key": "itemid", "fk_edges": [], "approx_row_count": null},
+        "admissions": {"primary_key": "hadm_id", "fk_edges": [{"from_col": "subject_id", "to_table": "patients"}], "approx_row_count": null},
+        "icustays": {"primary_key": "stay_id", "fk_edges": [{"from_col": "hadm_id", "to_table": "admissions"}, {"from_col": "subject_id", "to_table": "patients"}], "approx_row_count": null},
+        "procedureevents": {"primary_key": "orderid", "fk_edges": [{"from_col": "hadm_id", "to_table": "admissions"}, {"from_col": "itemid", "to_table": "d_items"}, {"from_col": "stay_id", "to_table": "icustays"}, {"from_col": "subject_id", "to_table": "patients"}], "approx_row_count": null},
+        "chartevents": {"primary_key": null, "fk_edges": [{"from_col": "hadm_id", "to_table": "admissions"}, {"from_col": "itemid", "to_table": "d_items"}, {"from_col": "stay_id", "to_table": "icustays"}, {"from_col": "subject_id", "to_table": "patients"}], "approx_row_count": null}
+      },
+      "fk_edge_count": 12,
+      "max_join_depth_from_any_table": 3,
+      "bridge_nodes": ["icustays"],
+      "hub_nodes": ["procedureevents", "chartevents"]
+    },
+    "rel-salt": {
+      "version": "v2",
+      "domain": "Enterprise/SAP",
+      "num_tables": 4,
+      "total_rows": 4257145,
+      "num_cols": 31,
+      "tables": {
+        "address": {"primary_key": "ADDRESSID", "fk_edges": [], "approx_row_count": null},
+        "customer": {"primary_key": "CUSTOMER", "fk_edges": [{"from_col": "ADDRESSID", "to_table": "address"}], "approx_row_count": null},
+        "salesdocument": {"primary_key": "SALESDOCUMENT", "fk_edges": [], "approx_row_count": null},
+        "salesdocumentitem": {"primary_key": "ID", "fk_edges": [{"from_col": "SALESDOCUMENT", "to_table": "salesdocument"}, {"from_col": "SOLDTOPARTY", "to_table": "customer"}, {"from_col": "SHIPTOPARTY", "to_table": "customer"}, {"from_col": "BILLTOPARTY", "to_table": "customer"}, {"from_col": "PAYERPARTY", "to_table": "customer"}], "approx_row_count": null}
+      },
+      "fk_edge_count": 6,
+      "max_join_depth_from_any_table": 2,
+      "bridge_nodes": [],
+      "hub_nodes": ["salesdocumentitem"]
+    }
+  },
+  "data_gaps": {
+    "per_table_row_counts": "Not available from public web sources. Must be computed via relbench Python package: dataset.get_db() returns Table objects with .df attribute.",
+    "fk_cardinality_per_edge": "Cannot be computed without per-table row counts. Requires relbench data loading.",
+    "tasks_without_relgnn_scores": ["driver-circuit-compete (rel-f1)", "review-rating (rel-amazon)", "badges-class (rel-stack)"],
+    "rel_f1_row_count_discrepancy": "NeurIPS 2024 paper Table 1 shows 74,063 rows; relbench.stanford.edu shows 97,606. Likely due to different time cutoffs or dataset version updates."
+  }
+}

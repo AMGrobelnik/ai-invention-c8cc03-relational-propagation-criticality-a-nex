@@ -1,0 +1,911 @@
+{
+  "description": "Mini demo data for RPM Alternative Metrics experiment. Contains FK edges, table entropies, and RelGNN gains for 10 RelBench databases.",
+  "correlation_dbs": [
+    "rel-amazon",
+    "rel-f1",
+    "rel-stack",
+    "rel-trial",
+    "rel-hm",
+    "rel-avito",
+    "rel-event"
+  ],
+  "schema_only_dbs": [
+    "rel-ratebeer",
+    "rel-arxiv",
+    "rel-salt"
+  ],
+  "databases": {
+    "rel-amazon": {
+      "fk_edges": [
+        {
+          "src": "customer",
+          "dst": "review",
+          "cardinality": 1.404518
+        },
+        {
+          "src": "product",
+          "dst": "review",
+          "cardinality": 2.720363
+        }
+      ],
+      "table_entropies": {
+        "customer": 0.932922,
+        "review": 0.856905,
+        "product": 0.682027
+      },
+      "relgnn_gain": 0.03456112465527359,
+      "hub_nodes": [],
+      "bridge_nodes": [
+        "review"
+      ],
+      "task_details": [
+        {
+          "name": "user-churn",
+          "metric": "AUROC",
+          "higher_is_better": true,
+          "hetero_score": 70.42,
+          "relgnn_score": 70.99,
+          "rel_gain": 0.008094291394490104
+        },
+        {
+          "name": "item-churn",
+          "metric": "AUROC",
+          "higher_is_better": true,
+          "hetero_score": 82.81,
+          "relgnn_score": 82.64,
+          "rel_gain": -0.002052892162782293
+        },
+        {
+          "name": "user-ltv",
+          "metric": "MAE",
+          "higher_is_better": false,
+          "hetero_score": 14.313,
+          "relgnn_score": 14.23,
+          "rel_gain": 0.005798924055054858
+        },
+        {
+          "name": "item-ltv",
+          "metric": "MAE",
+          "higher_is_better": false,
+          "hetero_score": 50.053,
+          "relgnn_score": 48.767,
+          "rel_gain": 0.02569276566839139
+        },
+        {
+          "name": "user-item-purchase",
+          "metric": "MAP",
+          "higher_is_better": true,
+          "hetero_score": 0.74,
+          "relgnn_score": 0.77,
+          "rel_gain": 0.04054054054054058
+        },
+        {
+          "name": "user-item-rate",
+          "metric": "MAP",
+          "higher_is_better": true,
+          "hetero_score": 0.87,
+          "relgnn_score": 0.92,
+          "rel_gain": 0.05747126436781615
+        },
+        {
+          "name": "user-item-review",
+          "metric": "MAP",
+          "higher_is_better": true,
+          "hetero_score": 0.47,
+          "relgnn_score": 0.52,
+          "rel_gain": 0.10638297872340435
+        }
+      ]
+    },
+    "rel-f1": {
+      "fk_edges": [
+        {
+          "src": "circuits",
+          "dst": "races",
+          "cardinality": 14.298701
+        },
+        {
+          "src": "races",
+          "dst": "constructor_standings",
+          "cardinality": 12.707887
+        },
+        {
+          "src": "constructors",
+          "dst": "constructor_standings",
+          "cardinality": 82.081761
+        },
+        {
+          "src": "races",
+          "dst": "standings",
+          "cardinality": 31.277727
+        },
+        {
+          "src": "drivers",
+          "dst": "standings",
+          "cardinality": 40.145882
+        },
+        {
+          "src": "races",
+          "dst": "constructor_results",
+          "cardinality": 11.955253
+        },
+        {
+          "src": "constructors",
+          "dst": "constructor_results",
+          "cardinality": 70.228571
+        },
+        {
+          "src": "races",
+          "dst": "qualifying",
+          "cardinality": 21.336957
+        },
+        {
+          "src": "drivers",
+          "dst": "qualifying",
+          "cardinality": 58.422619
+        },
+        {
+          "src": "constructors",
+          "dst": "qualifying",
+          "cardinality": 213.369565
+        },
+        {
+          "src": "races",
+          "dst": "results",
+          "cardinality": 23.904675
+        },
+        {
+          "src": "drivers",
+          "dst": "results",
+          "cardinality": 30.431739
+        },
+        {
+          "src": "constructors",
+          "dst": "results",
+          "cardinality": 124.190476
+        }
+      ],
+      "table_entropies": {
+        "circuits": 0.858048,
+        "races": 0.804949,
+        "constructor_standings": 0.504095,
+        "constructors": 0.876649,
+        "standings": 0.389671,
+        "drivers": 0.803804,
+        "constructor_results": 0.390794,
+        "qualifying": 0.822675,
+        "results": 0.705466
+      },
+      "relgnn_gain": 0.0756087715078708,
+      "hub_nodes": [
+        "results",
+        "qualifying"
+      ],
+      "bridge_nodes": [
+        "standings",
+        "constructor_results",
+        "constructor_standings"
+      ],
+      "task_details": [
+        {
+          "name": "driver-dnf",
+          "metric": "AUROC",
+          "higher_is_better": true,
+          "hetero_score": 72.62,
+          "relgnn_score": 75.29,
+          "rel_gain": 0.036766730928118996
+        },
+        {
+          "name": "driver-top3",
+          "metric": "AUROC",
+          "higher_is_better": true,
+          "hetero_score": 75.54,
+          "relgnn_score": 85.69,
+          "rel_gain": 0.1343658988615302
+        },
+        {
+          "name": "driver-position",
+          "metric": "MAE",
+          "higher_is_better": false,
+          "hetero_score": 4.022,
+          "relgnn_score": 3.798,
+          "rel_gain": 0.05569368473396325
+        }
+      ]
+    },
+    "rel-stack": {
+      "fk_edges": [
+        {
+          "src": "users",
+          "dst": "comments",
+          "cardinality": 8.841832
+        },
+        {
+          "src": "posts",
+          "dst": "comments",
+          "cardinality": 2.459407
+        },
+        {
+          "src": "users",
+          "dst": "badges",
+          "cardinality": 3.034238
+        },
+        {
+          "src": "posts",
+          "dst": "postLinks",
+          "cardinality": 2.405432
+        },
+        {
+          "src": "posts",
+          "dst": "postHistory",
+          "cardinality": 1.831455
+        },
+        {
+          "src": "users",
+          "dst": "postHistory",
+          "cardinality": 5.657891
+        },
+        {
+          "src": "posts",
+          "dst": "votes",
+          "cardinality": 2.269915
+        },
+        {
+          "src": "users",
+          "dst": "votes",
+          "cardinality": 1.503858
+        },
+        {
+          "src": "users",
+          "dst": "posts",
+          "cardinality": 3.862235
+        },
+        {
+          "src": "posts",
+          "dst": "posts",
+          "cardinality": 1.439395
+        }
+      ],
+      "table_entropies": {
+        "users": 0.7681,
+        "comments": 0.84268,
+        "posts": 0.924012,
+        "badges": 0.35625,
+        "postLinks": 0.0,
+        "postHistory": 0.782485,
+        "votes": 0.0
+      },
+      "relgnn_gain": 0.03607690698112892,
+      "hub_nodes": [],
+      "bridge_nodes": [
+        "comments",
+        "votes",
+        "postHistory",
+        "postLinks"
+      ],
+      "task_details": [
+        {
+          "name": "user-engagement",
+          "metric": "AUROC",
+          "higher_is_better": true,
+          "hetero_score": 90.59,
+          "relgnn_score": 90.75,
+          "rel_gain": 0.0017661993597526944
+        },
+        {
+          "name": "user-badge",
+          "metric": "AUROC",
+          "higher_is_better": true,
+          "hetero_score": 88.86,
+          "relgnn_score": 88.98,
+          "rel_gain": 0.0013504388926401593
+        },
+        {
+          "name": "post-votes",
+          "metric": "MAE",
+          "higher_is_better": false,
+          "hetero_score": 0.065,
+          "relgnn_score": 0.065,
+          "rel_gain": 0.0
+        },
+        {
+          "name": "user-post-comment",
+          "metric": "MAP",
+          "higher_is_better": true,
+          "hetero_score": 12.72,
+          "relgnn_score": 14.0,
+          "rel_gain": 0.10062893081761001
+        },
+        {
+          "name": "post-post-related",
+          "metric": "MAP",
+          "higher_is_better": true,
+          "hetero_score": 10.83,
+          "relgnn_score": 11.66,
+          "rel_gain": 0.07663896583564174
+        }
+      ]
+    },
+    "rel-trial": {
+      "fk_edges": [
+        {
+          "src": "studies",
+          "dst": "designs",
+          "cardinality": 1.0
+        },
+        {
+          "src": "studies",
+          "dst": "eligibilities",
+          "cardinality": 1.0
+        },
+        {
+          "src": "studies",
+          "dst": "drop_withdrawals",
+          "cardinality": 12.156039
+        },
+        {
+          "src": "studies",
+          "dst": "conditions_studies",
+          "cardinality": 1.994084
+        },
+        {
+          "src": "conditions",
+          "dst": "conditions_studies",
+          "cardinality": 110.884218
+        },
+        {
+          "src": "studies",
+          "dst": "outcomes",
+          "cardinality": 8.008835
+        },
+        {
+          "src": "studies",
+          "dst": "reported_event_totals",
+          "cardinality": 7.33244
+        },
+        {
+          "src": "studies",
+          "dst": "facilities_studies",
+          "cardinality": 4.738573
+        },
+        {
+          "src": "facilities",
+          "dst": "facilities_studies",
+          "cardinality": 3.046793
+        },
+        {
+          "src": "studies",
+          "dst": "sponsors_studies",
+          "cardinality": 1.555916
+        },
+        {
+          "src": "sponsors",
+          "dst": "sponsors_studies",
+          "cardinality": 7.982833
+        },
+        {
+          "src": "studies",
+          "dst": "outcome_analyses",
+          "cardinality": 12.428313
+        },
+        {
+          "src": "outcomes",
+          "dst": "outcome_analyses",
+          "cardinality": 2.397226
+        },
+        {
+          "src": "studies",
+          "dst": "interventions_studies",
+          "cardinality": 1.893095
+        },
+        {
+          "src": "interventions",
+          "dst": "interventions_studies",
+          "cardinality": 51.917389
+        }
+      ],
+      "table_entropies": {
+        "studies": 0.605301,
+        "designs": 0.489669,
+        "eligibilities": 0.672715,
+        "drop_withdrawals": 0.32027,
+        "conditions_studies": 0.0,
+        "conditions": 1.0,
+        "outcomes": 0.784746,
+        "reported_event_totals": 0.505354,
+        "facilities_studies": 0.0,
+        "facilities": 0.806678,
+        "sponsors_studies": 0.94047,
+        "sponsors": 0.782858,
+        "outcome_analyses": 0.427438,
+        "interventions_studies": 0.0,
+        "interventions": 1.0
+      },
+      "relgnn_gain": 0.06206951296325426,
+      "hub_nodes": [],
+      "bridge_nodes": [
+        "interventions_studies",
+        "conditions_studies",
+        "facilities_studies",
+        "sponsors_studies"
+      ],
+      "task_details": [
+        {
+          "name": "study-outcome",
+          "metric": "AUROC",
+          "higher_is_better": true,
+          "hetero_score": 68.6,
+          "relgnn_score": 71.24,
+          "rel_gain": 0.03848396501457727
+        },
+        {
+          "name": "study-adverse",
+          "metric": "MAE",
+          "higher_is_better": false,
+          "hetero_score": 44.473,
+          "relgnn_score": 44.461,
+          "rel_gain": 0.00026982663638613213
+        },
+        {
+          "name": "site-success",
+          "metric": "MAE",
+          "higher_is_better": false,
+          "hetero_score": 0.4,
+          "relgnn_score": 0.301,
+          "rel_gain": 0.24750000000000008
+        },
+        {
+          "name": "condition-sponsor-run",
+          "metric": "MAP",
+          "higher_is_better": true,
+          "hetero_score": 11.36,
+          "relgnn_score": 11.55,
+          "rel_gain": 0.01672535211267617
+        },
+        {
+          "name": "site-sponsor-run",
+          "metric": "MAP",
+          "higher_is_better": true,
+          "hetero_score": 19.0,
+          "relgnn_score": 19.14,
+          "rel_gain": 0.007368421052631609
+        }
+      ]
+    },
+    "rel-hm": {
+      "fk_edges": [
+        {
+          "src": "customer",
+          "dst": "transactions",
+          "cardinality": 1.632744
+        },
+        {
+          "src": "article",
+          "dst": "transactions",
+          "cardinality": 12.051968
+        }
+      ],
+      "table_entropies": {
+        "customer": 0.429413,
+        "transactions": 0.403415,
+        "article": 0.773129
+      },
+      "relgnn_gain": 0.01691334805244371,
+      "hub_nodes": [],
+      "bridge_nodes": [
+        "transactions"
+      ],
+      "task_details": [
+        {
+          "name": "user-churn",
+          "metric": "AUROC",
+          "higher_is_better": true,
+          "hetero_score": 69.88,
+          "relgnn_score": 70.93,
+          "rel_gain": 0.015025758443045384
+        },
+        {
+          "name": "item-sales",
+          "metric": "MAE",
+          "higher_is_better": false,
+          "hetero_score": 0.056,
+          "relgnn_score": 0.054,
+          "rel_gain": 0.03571428571428575
+        },
+        {
+          "name": "user-item-purchase",
+          "metric": "MAP",
+          "higher_is_better": true,
+          "hetero_score": 2.81,
+          "relgnn_score": 2.81,
+          "rel_gain": 0.0
+        }
+      ]
+    },
+    "rel-avito": {
+      "fk_edges": [
+        {
+          "src": "UserInfo",
+          "dst": "PhoneRequestsStream",
+          "cardinality": 8.044498
+        },
+        {
+          "src": "AdsInfo",
+          "dst": "PhoneRequestsStream",
+          "cardinality": 1.17973
+        },
+        {
+          "src": "UserInfo",
+          "dst": "VisitStream",
+          "cardinality": 9.274932
+        },
+        {
+          "src": "AdsInfo",
+          "dst": "VisitStream",
+          "cardinality": 1.081843
+        },
+        {
+          "src": "SearchInfo",
+          "dst": "SearchStream",
+          "cardinality": 1.089947
+        },
+        {
+          "src": "AdsInfo",
+          "dst": "SearchStream",
+          "cardinality": 2.04494
+        },
+        {
+          "src": "UserInfo",
+          "dst": "SearchInfo",
+          "cardinality": 8.221064
+        },
+        {
+          "src": "Location",
+          "dst": "SearchInfo",
+          "cardinality": 325.945241
+        },
+        {
+          "src": "Category",
+          "dst": "SearchInfo",
+          "cardinality": 12820.512821
+        },
+        {
+          "src": "Location",
+          "dst": "AdsInfo",
+          "cardinality": 202.51037
+        },
+        {
+          "src": "Category",
+          "dst": "AdsInfo",
+          "cardinality": 9615.346154
+        }
+      ],
+      "table_entropies": {
+        "UserInfo": 0.529547,
+        "PhoneRequestsStream": 0.0,
+        "AdsInfo": 0.339806,
+        "VisitStream": 0.0,
+        "SearchInfo": 0.893676,
+        "SearchStream": 0.509469,
+        "Location": 0.103223,
+        "Category": 0.78416
+      },
+      "relgnn_gain": 0.052279548489259586,
+      "hub_nodes": [
+        "SearchInfo"
+      ],
+      "bridge_nodes": [
+        "AdsInfo",
+        "PhoneRequestsStream",
+        "VisitStream",
+        "SearchStream"
+      ],
+      "task_details": [
+        {
+          "name": "user-visits",
+          "metric": "AUROC",
+          "higher_is_better": true,
+          "hetero_score": 66.2,
+          "relgnn_score": 66.18,
+          "rel_gain": -0.0003021148036253175
+        },
+        {
+          "name": "user-clicks",
+          "metric": "AUROC",
+          "higher_is_better": true,
+          "hetero_score": 65.9,
+          "relgnn_score": 68.23,
+          "rel_gain": 0.03535660091047038
+        },
+        {
+          "name": "ad-ctr",
+          "metric": "MAE",
+          "higher_is_better": false,
+          "hetero_score": 0.041,
+          "relgnn_score": 0.037,
+          "rel_gain": 0.09756097560975618
+        },
+        {
+          "name": "user-ad-visit",
+          "metric": "MAP",
+          "higher_is_better": true,
+          "hetero_score": 3.66,
+          "relgnn_score": 3.94,
+          "rel_gain": 0.0765027322404371
+        }
+      ]
+    },
+    "rel-event": {
+      "fk_edges": [
+        {
+          "src": "events",
+          "dst": "event_interest",
+          "cardinality": 1.740674
+        },
+        {
+          "src": "users",
+          "dst": "event_interest",
+          "cardinality": 7.570305
+        },
+        {
+          "src": "users",
+          "dst": "user_friends",
+          "cardinality": 7.911222
+        },
+        {
+          "src": "events",
+          "dst": "event_attendees",
+          "cardinality": 24.194539
+        },
+        {
+          "src": "users",
+          "dst": "event_attendees",
+          "cardinality": 1.834868
+        },
+        {
+          "src": "users",
+          "dst": "events",
+          "cardinality": 1.317568
+        }
+      ],
+      "table_entropies": {
+        "events": 0.20269,
+        "event_interest": 0.434527,
+        "users": 0.632549,
+        "user_friends": 0.999943,
+        "event_attendees": 0.722527
+      },
+      "relgnn_gain": 0.056254416942694146,
+      "hub_nodes": [],
+      "bridge_nodes": [
+        "event_attendees",
+        "event_interest",
+        "user_friends"
+      ],
+      "task_details": [
+        {
+          "name": "user-repeat",
+          "metric": "AUROC",
+          "higher_is_better": true,
+          "hetero_score": 76.89,
+          "relgnn_score": 79.61,
+          "rel_gain": 0.03537521134087656
+        },
+        {
+          "name": "user-ignore",
+          "metric": "AUROC",
+          "higher_is_better": true,
+          "hetero_score": 81.62,
+          "relgnn_score": 86.18,
+          "rel_gain": 0.05586865964224457
+        },
+        {
+          "name": "user-attendance",
+          "metric": "MAE",
+          "higher_is_better": false,
+          "hetero_score": 0.258,
+          "relgnn_score": 0.238,
+          "rel_gain": 0.07751937984496131
+        }
+      ]
+    },
+    "rel-ratebeer": {
+      "fk_edges": [
+        {
+          "src": "countries",
+          "dst": "states",
+          "cardinality": 23.0
+        },
+        {
+          "src": "beers",
+          "dst": "availability",
+          "cardinality": 1.557038
+        },
+        {
+          "src": "places",
+          "dst": "availability",
+          "cardinality": 10.795236
+        },
+        {
+          "src": "countries",
+          "dst": "availability",
+          "cardinality": 1057.873874
+        },
+        {
+          "src": "users",
+          "dst": "availability",
+          "cardinality": 114.419512
+        },
+        {
+          "src": "beers",
+          "dst": "beer_upcs",
+          "cardinality": 1.198475
+        },
+        {
+          "src": "places",
+          "dst": "place_ratings",
+          "cardinality": 5.560055
+        },
+        {
+          "src": "users",
+          "dst": "place_ratings",
+          "cardinality": 13.682405
+        },
+        {
+          "src": "countries",
+          "dst": "brewers",
+          "cardinality": 218.393013
+        },
+        {
+          "src": "states",
+          "dst": "brewers",
+          "cardinality": 81.720588
+        },
+        {
+          "src": "place_types",
+          "dst": "brewers",
+          "cardinality": 5495.625
+        },
+        {
+          "src": "users",
+          "dst": "favorites",
+          "cardinality": 7.315722
+        },
+        {
+          "src": "beers",
+          "dst": "favorites",
+          "cardinality": 3.29034
+        },
+        {
+          "src": "brewers",
+          "dst": "beers",
+          "cardinality": 11.99012
+        },
+        {
+          "src": "beer_styles",
+          "dst": "beers",
+          "cardinality": 3401.360544
+        },
+        {
+          "src": "users",
+          "dst": "beer_ratings",
+          "cardinality": 12.26001
+        },
+        {
+          "src": "beers",
+          "dst": "beer_ratings",
+          "cardinality": 2.521175
+        },
+        {
+          "src": "availability",
+          "dst": "beer_ratings",
+          "cardinality": 1.0
+        },
+        {
+          "src": "states",
+          "dst": "places",
+          "cardinality": 147.617496
+        },
+        {
+          "src": "place_types",
+          "dst": "places",
+          "cardinality": 10757.0
+        },
+        {
+          "src": "countries",
+          "dst": "places",
+          "cardinality": 419.804878
+        }
+      ],
+      "table_entropies": {
+        "countries": 0.90286,
+        "states": 0.700289,
+        "beers": 0.528234,
+        "availability": 0.432352,
+        "places": 0.639981,
+        "users": 0.625821,
+        "beer_upcs": 0.997429,
+        "place_ratings": 0.824435,
+        "brewers": 0.715554,
+        "place_types": 1.0,
+        "favorites": 0.0,
+        "beer_styles": 0.678299,
+        "beer_ratings": 0.658463
+      },
+      "relgnn_gain": null,
+      "hub_nodes": [],
+      "bridge_nodes": [],
+      "task_details": []
+    },
+    "rel-arxiv": {
+      "fk_edges": [
+        {
+          "src": "papers",
+          "dst": "paperAuthors",
+          "cardinality": 3.486094
+        },
+        {
+          "src": "authors",
+          "dst": "paperAuthors",
+          "cardinality": 3.827107
+        },
+        {
+          "src": "papers",
+          "dst": "citations",
+          "cardinality": 3.899124
+        },
+        {
+          "src": "papers",
+          "dst": "paperCategories",
+          "cardinality": 1.408416
+        },
+        {
+          "src": "categories",
+          "dst": "paperCategories",
+          "cardinality": 2981.942308
+        }
+      ],
+      "table_entropies": {
+        "papers": 1.0,
+        "paperAuthors": 0.0,
+        "authors": 0.999101,
+        "citations": 0.0,
+        "paperCategories": 0.0,
+        "categories": 0.994342
+      },
+      "relgnn_gain": null,
+      "hub_nodes": [],
+      "bridge_nodes": [],
+      "task_details": []
+    },
+    "rel-salt": {
+      "fk_edges": [
+        {
+          "src": "salesdocument",
+          "dst": "salesdocumentitem",
+          "cardinality": 2.392436
+        },
+        {
+          "src": "customer",
+          "dst": "salesdocumentitem",
+          "cardinality": 41.213134
+        },
+        {
+          "src": "address",
+          "dst": "customer",
+          "cardinality": 1.0
+        }
+      ],
+      "table_entropies": {
+        "salesdocument": 0.386363,
+        "salesdocumentitem": 0.569543,
+        "customer": 0.0,
+        "address": 0.415883
+      },
+      "relgnn_gain": null,
+      "hub_nodes": [],
+      "bridge_nodes": [],
+      "task_details": []
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "exp_id2_it2__claude-sonnet-4-6",
+  "type": "code",
+  "title": "CNMP vs. HeteroGraphSAGE Baseline on Subcritical RelBench Databases",
+  "summary": "Demonstrates Criticality-Normalized Message Passing (CNMP) vs. HeteroGraphSAGE baseline on subcritical RelBench databases. The notebook: (1) runs the RPM computation algorithm live on a synthetic 5-table FK graph using numpy (Leontief power series for nilpotent DBs, CNMP weights = 1/v_j), (2) shows precomputed R\u2080^rel rankings for all 10 RelBench databases (9/10 nilpotent DAGs, only rel-stack supercritical at R\u2080=1.20), (3) defines CNMP and baseline model architectures (gracefully skips if torch unavailable), (4) loads precomputed training results (20 epochs \u00d7 2 models \u00d7 2 databases on RTX A4500), and (5) visualizes AUROC comparison (+1.12% rel-f1, +1.50% rel-trial), CNMP weight distributions, and R\u2080^rel for all databases. Uses mini_demo_data.json loaded via GitHub URL with local fallback. Runtime: ~77s.",
+  "original_path": "/ai-inventor/aii_pipeline/runs/run__20260306_000514/3_invention_loop/iter_2/gen_art/exp_id2_it2__claude-sonnet-4-6",
+  "demo_path": "/ai-inventor/aii_pipeline/runs/run__20260306_000514/4_gen_paper_repo/exp_id2_it2__claude-sonnet-4-6",
+  "out_expected_files": {
+    "notebook": "code_demo.ipynb",
+    "mini_data_file": "mini_demo_data.json"
+  },
+  "notebook_path": "/ai-inventor/aii_pipeline/runs/run__20260306_000514/4_gen_paper_repo/exp_id2_it2__claude-sonnet-4-6/method_code_demo.ipynb"
+}

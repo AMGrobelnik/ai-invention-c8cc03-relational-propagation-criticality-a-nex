@@ -1,0 +1,37 @@
+{
+  "rel-f1": {
+    "tables": [
+      "races",
+      "drivers",
+      "constructor_standings"
+    ],
+    "fk_edges": [
+      {
+        "src": "circuits",
+        "dst": "races",
+        "avg_cardinality": 14.2987012987013
+      },
+      {
+        "src": "races",
+        "dst": "constructor_standings",
+        "avg_cardinality": 12.7078870496592
+      },
+      {
+        "src": "constructors",
+        "dst": "constructor_standings",
+        "avg_cardinality": 82.08176100628931
+      }
+    ],
+    "table_entropy": {
+      "races": 0.8049489790556421,
+      "drivers": 0.8038037405979942,
+      "constructor_standings": 0.5040945184409492
+    },
+    "metadata": {
+      "n_tables": 9,
+      "n_fk_edges": 13,
+      "entropy_sample_size": 50000,
+      "cardinality_sample_size": 500000
+    }
+  }
+}

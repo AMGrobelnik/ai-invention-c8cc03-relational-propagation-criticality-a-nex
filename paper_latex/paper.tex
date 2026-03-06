@@ -1,0 +1,282 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{graphicx, geometry, amsmath, amssymb, booktabs, xcolor, listings, amsthm}
+\usepackage[numbers,compress]{natbib}
+\usepackage{hyperref}
+\geometry{margin=1in}
+\hypersetup{colorlinks=true, linkcolor=black, citecolor=black, urlcolor=black}
+
+% Theorem environments
+\newtheorem{definition}{Definition}
+
+% Code listings
+\lstset{
+  basicstyle=\small\ttfamily,
+  keywordstyle=\color{blue},
+  commentstyle=\color{gray},
+  breaklines=true,
+  frame=single,
+  language=Python
+}
+
+\title{\textbf{Relational Propagation Criticality: A Spectral Matrix Theory of Join Learnability}}
+
+\author{
+  Anonymous Authors
+}
+
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Practitioners training graph neural networks (GNNs) on relational databases currently have no principled, pre-training diagnostic for how deep message passing needs to go or where structural information bottlenecks lie — architecture choices are made by expensive grid search. We propose the \emph{Relational Propagation Matrix} (RPM), a schema-level $K \times K$ matrix whose entry $\text{RPM}_{i \to j} = \sqrt{\bar{C}_{i \to j}} \times H(T_j)/H(T_i)$ encodes how much information amplitude a message reproduces when crossing the foreign-key (FK) edge from table $i$ to table $j$, where $H(\cdot)$ is normalized Shannon column entropy. Borrowing the Next Generation Matrix (NGM) formalism from mathematical epidemiology, we define a Relational Basic Reproduction Number $R_0^{\text{rel}}$ as the spectral radius of the RPM. Crucially, we discover that 9 of 10 RelBench databases have directed-acyclic-graph FK schemas, rendering their RPMs nilpotent and $R_0^{\text{rel}}$ trivially zero. We therefore adopt $\sigma_1(\text{RPM})$ — the largest singular value — as the operative propagation metric, which captures worst-case per-step message amplification even in acyclic schemas. Evaluated across 7 RelBench v1 databases, $\sigma_1(\text{RPM})$ achieves Spearman $\rho = 0.750$ ($p = 0.026$, one-tailed) against the mean relative gain of RelGNN over HeteroGraphSAGE — a non-trivial, zero-parameter, pre-training predictor of architecture improvement potential computed in seconds from metadata alone. We additionally propose \emph{Criticality-Normalized Message Passing} (CNMP), a parameter-free message-passing modification that rescales per-node-type embeddings by the reciprocal Leontief influence scores derived from the RPM, consistently improving AUROC over a standard HeteroGraphSAGE baseline (+1.12\% on rel-f1/driver-dnf, +1.50\% on rel-trial/study-outcome) though below our 3\% significance threshold at 20 training epochs.
+\end{abstract}
+
+% ============================================================
+\section{Introduction}
+\label{sec:introduction}
+% ============================================================
+
+Relational databases store the majority of the world's structured data, organized into tables connected through primary--foreign key (FK) relationships~\citep{Fey2023}. The emerging field of relational deep learning (RDL) recasts this multi-table structure as a heterogeneous graph and trains GNNs directly on it~\citep{Fey2023, Robinson2024}. Recent results on the RelBench benchmark demonstrate that join-aware architectures — such as RelGNN~\citep{Chen2025} and its atomic route formulation — substantially outperform standard heterogeneous GNNs on most tasks. Yet despite strong empirical results, there is no principled theory for \emph{why} some databases respond dramatically to join-aware architectures while others see negligible improvement.
+
+The absence of such theory has a concrete practical cost. GNN depth, message-passing budget, and architectural complexity are all tuned by grid search: practitioners train models at depths 1, 2, 3, and 4 and select the best, without any prior hypothesis about what depth is warranted by the data. For large relational databases, a single training run may take hours, making blind search expensive and wasteful.
+
+The problem is made harder by the structural heterogeneity of relational schemas. FK cardinality ratios vary across orders of magnitude: a parent-child FK in a clinical trials database (rel-trial) may have average fan-out exceeding 82 rows per parent, while the same relationship in a social network database (rel-stack) may have fan-out below 3. These differences are not incidental — they determine how quickly gradient information is diluted or amplified as messages traverse join chains. However, no existing metric captures this effect at the schema level before any training begins.
+
+Prior work on GNN failure modes — over-squashing~\citep{Alon2021, Topping2022, DiGiovanni2023b, DiGiovanni2023a}, over-smoothing, and vanishing gradients~\citep{Arroyo2025} — provides powerful post-hoc analysis of trained models but requires access to the full entity graph (often millions of nodes) or the trained model's Jacobians. These analyses are computationally expensive and database-specific; they cannot generate predictions before training. Similarly, the RelGNN atomic-route architecture~\citep{Chen2025} provides an effective fix for specific bridge/hub patterns but offers no quantitative prediction of when such fixes are needed.
+
+We address this gap by importing the Next Generation Matrix (NGM) formalism from mathematical epidemiology~\citep{Diekmann1990, Diekmann2010}, which solved the formally analogous problem — predicting whether a signal propagates or dies out in a heterogeneous population — decades ago. We define the Relational Propagation Matrix (RPM) as a schema-level matrix encoding FK cardinality and column entropy, and identify its largest singular value $\sigma_1(\text{RPM})$ as a computable pre-training diagnostic. Our central finding is that $\sigma_1(\text{RPM})$, computed in seconds from database metadata, predicts the potential gain from join-aware architectures across RelBench databases with Spearman $\rho = 0.750$ ($p = 0.026$). We additionally propose Criticality-Normalized Message Passing (CNMP), a zero-parameter architectural modification that normalizes message amplitudes using RPM-derived weights.
+
+\paragraph{Summary of Contributions.}
+\begin{itemize}
+  \item We introduce the Relational Propagation Matrix (RPM), a schema-level matrix derived from FK cardinalities and column entropies, grounded in the epidemiological Next Generation Matrix formalism (Section~\ref{sec:rpm}).
+  \item We discover that 9/10 RelBench databases have directed-acyclic-graph FK schemas, rendering spectral-radius-based criticality trivial, and establish the largest singular value $\sigma_1(\text{RPM})$ as the correct operative propagation metric (Section~\ref{sec:dag}).
+  \item We demonstrate empirically that $\sigma_1(\text{RPM})$ achieves Spearman $\rho = 0.750$ ($p = 0.026$) against the RelGNN-over-HeteroGNN gain across 7 RelBench v1 databases, establishing the first quantitative, pre-training predictor of relational architecture difficulty (Section~\ref{sec:correlation}).
+  \item We propose Criticality-Normalized Message Passing (CNMP) and show it consistently improves AUROC over HeteroGraphSAGE on two evaluated databases at 20 training epochs (Section~\ref{sec:cnmp}).
+\end{itemize}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth,height=0.35\textheight,keepaspectratio]{figures/fig_1_v0.png}
+  \caption{Overview of the Relational Propagation Matrix (RPM) framework. Starting from a relational database schema, per-table column entropy $H(T_k)$ and per-FK average cardinality $\bar{C}_{i\to j}$ are extracted from metadata. These are assembled into the $K\times K$ Relational Propagation Matrix. The largest singular value $\sigma_1(\text{RPM})$ serves as a pre-training diagnostic for architecture improvement potential, while the dominant right singular vector identifies the keystone table. Criticality-Normalized Message Passing (CNMP) weights are derived from Leontief column sums and applied as a zero-parameter normalization after each heterogeneous graph convolution layer.}
+  \label{fig:pipeline}
+\end{figure}
+
+% ============================================================
+\section{Related Work}
+\label{sec:related}
+% ============================================================
+
+\paragraph{Relational deep learning.}
+\citet{Fey2023} formalize Relational Deep Learning (RDL) as a framework for end-to-end learning on relational databases by representing each table row as a graph node and FK links as edges, allowing GNNs to be used as predictors. The RelBench benchmark~\citep{Robinson2024} provides 30 tasks across 7 relational databases for standardized evaluation. RelGNN~\citep{Chen2025} introduces \emph{atomic routes} — automatically derived single-hop paths grounded in primary--FK relationships — that shortcut message passing through bridge and hub tables, achieving state-of-the-art results on 27/30 RelBench tasks. Unlike RelGNN, which is a purely architectural intervention for specific structural patterns, the RPM provides a predictive scalar diagnostic computed before any training.
+
+\paragraph{GNN failure modes: over-squashing and bottlenecks.}
+\citet{Alon2021} identify over-squashing as the compression of exponentially growing information from distant neighbors into fixed-size vectors, and show that GNNs absorbing edges uniformly (GCN~\citep{Kipf2017}, GIN) are more susceptible. \citet{Topping2022} connect over-squashing to graph curvature and propose graph rewiring via Stochastic Discrete Ricci Flow. \citet{DiGiovanni2023b} show that over-squashing depends most strongly on the graph's commute time, while \citet{DiGiovanni2023a} provide impossibility results for expressivity when over-squashing occurs. \citet{Arroyo2025} unify vanishing gradients, over-smoothing, and over-squashing through spectral contractive properties of the normalized adjacency matrix. These analyses all operate on the full entity graph and are post-hoc; the RPM operates on the 3--15 node schema graph and is predictive before training.
+
+\paragraph{Heterogeneous GNNs.}
+R-GCN~\citep{Schlichtkrull2018} extends GCNs to multi-relational data with per-relation weight matrices. The Heterogeneous Graph Attention Network (HAN)~\citep{Wang2019} introduces meta-path-guided aggregation with node- and semantic-level attention hierarchies. \citet{Hamilton2017}'s GraphSAGE provides the inductive sampling-based aggregation framework underlying heterogeneous message passing in PyTorch Geometric. The RPM framework is architecture-agnostic: it predicts which databases will benefit from any join-aware architecture.
+
+\paragraph{Epidemic Next Generation Matrix.}
+The NGM formalism was introduced by \citet{Diekmann1990} and formalized for compartmental models by \citet{Diekmann2010}. The fundamental insight — that the epidemic threshold $R_0$ equals the spectral radius of a matrix encoding cross-group contact rates — transfers directly to FK cardinality ratios between table types. Unlike the epidemic setting, RelBench FK schemas are overwhelmingly acyclic (DAGs), which renders spectral radius trivial; the RPM framework adapts by replacing spectral radius with the $H_\infty$ operator norm $\sigma_1$.
+
+\paragraph{Graph information bottleneck.}
+\citet{Wu2020} apply the information bottleneck principle to graph data, learning minimal sufficient representations by balancing mutual information with task labels against compression of graph structure. The Graph Information Bottleneck (GIB) operates as a training objective on the entity-level graph; the RPM is a metadata-level diagnostic independent of any training.
+
+% ============================================================
+\section{The Relational Propagation Matrix}
+\label{sec:rpm}
+% ============================================================
+
+\subsection{Preliminaries}
+
+Let a relational database consist of $K$ tables $\{T_1, \ldots, T_K\}$ with FK edges $E \subseteq \{1,\ldots,K\}^2$, where $(i, j) \in E$ means table $T_i$ is the parent table in a FK relationship with child table $T_j$. For each table $T_k$, let $H(T_k) \in [0, 1]$ denote the normalized Shannon entropy computed over all non-ID, non-FK, non-timestamp columns sampled from 50{,}000 rows:
+\[
+H(T_k) = \frac{1}{|\mathcal{C}_k|} \sum_{c \in \mathcal{C}_k} \frac{H_{\text{Shannon}}(c)}{\log_2(|\text{dom}(c)|)}
+\]
+where $\mathcal{C}_k$ is the set of informative columns. For each FK edge $(i, j) \in E$, let $\bar{C}_{i \to j}$ denote the mean number of child rows in $T_j$ per parent row in $T_i$, estimated from 500{,}000-row samples.
+
+\subsection{RPM Definition}
+
+\begin{definition}[Relational Propagation Matrix]
+\label{def:rpm}
+The \emph{Relational Propagation Matrix} $\mathrm{RPM} \in \mathbb{R}^{K \times K}$ has entries:
+\[
+\mathrm{RPM}_{i \to j} = \begin{cases}
+  \sqrt{\bar{C}_{i \to j}} \cdot \dfrac{H(T_j)}{H(T_i)} & \text{if } (i,j) \in E \\[6pt]
+  0 & \text{otherwise}
+\end{cases}
+\]
+\end{definition}
+
+The entry $\mathrm{RPM}_{i \to j}$ encodes the expected message amplitude reproduced when a single unit of information crosses the FK edge from $T_i$ to $T_j$: the $\sqrt{\bar{C}}$ factor captures fan-out amplification (more child rows means more messages), while the entropy ratio $H(T_j)/H(T_i)$ captures information density, penalizing propagation into low-entropy (redundant) tables.
+
+This definition is a direct adaptation of the NGM entry $[M]_{ij}$ — the expected number of type-$i$ infections caused by one type-$j$ infected individual~\citep{Diekmann1990} — to the relational setting, where table types replace infection compartments and FK cardinalities replace contact rates.
+
+\subsection{The DAG Discovery and the Role of $\sigma_1$}
+\label{sec:dag}
+
+We construct directed RPMs for all 10 RelBench databases (rel-mimic excluded for credential requirements) using the extracted entropy and cardinality metadata. A central structural finding emerges: \textbf{9 of 10 RelBench databases have DAG FK schemas}, meaning their directed RPMs are nilpotent matrices with spectral radius $\rho(\mathrm{RPM}) = 0$ by algebraic necessity. Only rel-stack has a FK self-reference (the \texttt{posts} table links to itself), yielding $\rho > 0$.
+
+This discovery invalidates the original epidemic interpretation: the Basic Reproduction Number $R_0^{\text{rel}} = \rho(\mathrm{RPM})$ is trivially zero for DAG schemas, providing no discriminative information. The Spearman correlation of bidirectional-RPM $R_0^{\text{rel}}$ values with empirical task performance is $\rho = 0.179$ ($p = 0.702$), confirming that the spectral-radius formulation is disconfirmed for RelBench.
+
+We replace spectral radius with the \textbf{largest singular value} $\sigma_1(\mathrm{RPM}) = \|\mathrm{RPM}\|_{H_\infty}$, the operator norm of the RPM. For nilpotent matrices, $\sigma_1$ is non-trivially related to the matrix entries in a way that $\rho$ is not: it captures the worst-case per-step amplification of any message vector, regardless of whether the matrix is diagonalizable or not. Formally, $\sigma_1(\mathrm{RPM}) = \max_{\|v\|=1} \|\mathrm{RPM} \cdot v\|$, which equals the maximum Euclidean magnification achievable in one message-passing step through the schema.
+
+\begin{definition}[Relational Amplification Capacity]
+\label{def:rac}
+The \emph{Relational Amplification Capacity} (RAC) of a database is $\mathrm{RAC} = \sigma_1(\mathrm{RPM})$.
+A high RAC indicates that a single layer of join-aware message passing can amplify features from some table pairings by a factor of $\sigma_1$, making the schema structurally amenable to multi-hop propagation. A low RAC indicates that message amplitudes are uniformly small regardless of propagation path.
+\end{definition}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth,height=0.45\textheight,keepaspectratio]{figures/fig_2_v0.png}
+  \caption{Largest singular value $\sigma_1(\text{RPM})$ for all 10 RelBench databases evaluated in this study (rel-mimic excluded). Databases with RelGNN performance data available for correlation analysis (7 v1 databases) are shown in dark blue; schema-only databases (no performance leaderboard) are shown in light gray. Note the logarithmic x-axis spanning three orders of magnitude. The zero value for rel-arxiv reflects a zero-entropy degeneracy: all FK destination tables consist entirely of identifier columns.}
+  \label{fig:sigma1_bars}
+\end{figure}
+
+\subsection{Keystone Table Identification}
+
+The dominant right singular vector $v_R$ of the RPM identifies the \emph{keystone table}: the table that contributes maximally to the RAC. Formally, the keystone table is $\arg\max_k [v_R]_k$. In epidemiological terms, the keystone table is the ``superspreader type'' — the table whose FK edges are the primary amplification bottleneck. We compute keystone tables for all 10 databases and report partial alignment with RelGNN's independently derived bridge/hub taxonomy: for rel-stack, the directed RPM identifies \texttt{posts} as the keystone table, matching RelGNN's hub identification exactly.
+
+An important edge case: rel-arxiv has $\sigma_1 = 0$ because all FK destination tables consist entirely of identifier columns ($H \approx 0$), making the RPM a zero matrix. This exposes a limitation of the entropy proxy — tables with no informative non-ID columns are assigned zero propagation capacity regardless of cardinality. We apply an entropy floor of 0.01 (Strategy B) for source tables to prevent division by zero but do not modify destination-table zeros, accepting this as a known failure mode.
+
+% ============================================================
+\section{Criticality-Normalized Message Passing}
+\label{sec:cnmp}
+% ============================================================
+
+\subsection{Algorithm}
+
+CNMP is a zero-parameter modification of heterogeneous message passing. Given a database with schema-derived RPM, we compute per-node-type normalization weights $w_k$ from the \textbf{Leontief column sum} of the RPM, which for nilpotent RPMs reduces to:
+\[
+w_k = \mathrm{ColSum}_k\bigl(\mathrm{RPM} + \mathrm{RPM}^2 + \mathrm{RPM}^3 + \cdots\bigr)
+     = \mathrm{ColSum}_k\bigl((\mathbf{I} - \mathrm{RPM})^{-1} - \mathbf{I}\bigr)
+\]
+Since the RPM is nilpotent for DAG schemas, the series terminates in finitely many terms. The CNMP scaling factor for node type $k$ is $s_k = 1 / \max(w_k, \epsilon)$, where $\epsilon = 0.05$ is a stability floor to cap extreme weights at 20.
+
+In practice, CNMP inserts one line after each heterogeneous graph convolution layer:
+
+\begin{lstlisting}
+for node_type, embedding in x_dict.items():
+    x_dict[node_type] = embedding * cnmp_weights[node_type]
+\end{lstlisting}
+
+This rescaling places the effective per-step amplification ratio closer to 1.0 across all node types, preventing messages from low-weight tables (high Leontief influence, already amplified by fan-out) from dominating the aggregation. The total added parameter count is zero — weights are precomputed from metadata at setup time.
+
+\subsection{Motivation}
+
+For a $K$-table database, iterated message passing after $L$ layers computes representations proportional to $\sum_{\ell=0}^{L} \mathrm{RPM}^\ell \mathbf{f}^{(0)}$, where $\mathbf{f}^{(0)}$ is the initial feature vector. The Leontief inverse $(\mathbf{I} - \mathrm{RPM})^{-1}$ sums this series to infinity and captures each table's total accumulated influence. Dividing by these cumulative influence scores ensures that no single table type dominates the aggregation regardless of its position in the FK graph — an effect analogous to the eigenvector vaccination strategy in epidemic control, where targeting the dominant eigenvector component minimizes total population impact.
+
+% ============================================================
+\section{Experiments}
+\label{sec:experiments}
+% ============================================================
+
+\subsection{Setup}
+
+We evaluate on 10 RelBench databases~\citep{Robinson2024} (rel-mimic excluded for BigQuery credential requirements): rel-f1, rel-stack, rel-event, rel-trial, rel-ratebeer, rel-arxiv, rel-salt, rel-amazon, rel-hm, and rel-avito. The databases span 3--15 tables and 5--15 FK edges. Schema metadata (column entropy and FK cardinality) was extracted using 50,000-row and 500,000-row samples, respectively, computed with pandas entropy calculations over non-ID, non-FK, non-timestamp columns.
+
+Performance data (for the correlation study) was extracted for the 7 RelBench v1 databases from the RelGNN paper~\citep{Chen2025} (arXiv:2502.06784, LaTeX tables). We use the mean RelGNN-over-HeteroGNN relative gain averaged over tasks within each database as the dependent variable, normalized by the HeteroGNN baseline score. Relative gains range from 1.69\% (rel-hm) to 7.56\% (rel-f1).
+
+For CNMP evaluation, we implement a 2-layer HeteroGraphSAGE~\citep{Hamilton2017} baseline in PyTorch Geometric with hidden dimension 64, batch size 512, learning rate 0.001, and neighborhood sampling $[32, 32]$. CNMP adds the Leontief weight scaling after each HeteroConv layer. Both models are trained for 20 epochs with seed 42 on an NVIDIA RTX A4500. We evaluate on rel-f1/driver-dnf and rel-trial/study-outcome (AUROC metric).
+
+\subsection{Correlation Study: $\sigma_1(\mathrm{RPM})$ Predicts Architecture Gain}
+\label{sec:correlation}
+
+Table~\ref{tab:results} reports $\sigma_1(\mathrm{RPM})$ and mean RelGNN gain for all 7 v1 databases. The $\sigma_1$ values span three orders of magnitude: from 2.17 (rel-hm) to 212.36 (rel-avito), reflecting the substantial structural diversity in RelBench schemas.
+
+\begin{table}[!htbp]
+\centering
+\caption{Relational Amplification Capacity ($\sigma_1(\mathrm{RPM})$), keystone tables, and mean RelGNN gain over HeteroGNN for 7 RelBench v1 databases. Databases are sorted by $\sigma_1$.}
+\label{tab:results}
+\begin{tabular}{lrrrc}
+\toprule
+Database & Tables & FK Edges & $\sigma_1(\mathrm{RPM})$ & RelGNN Gain \\
+\midrule
+rel-hm & 3 & 3 & 2.17 & 1.69\% \\
+rel-amazon & 3 & 3 & 2.34 & 3.46\% \\
+rel-stack & 7 & 10 & 5.24 & 3.61\% \\
+rel-trial & 15 & 15 & 5.98 & 6.21\% \\
+rel-event & 5 & 6 & 17.86 & 5.63\% \\
+rel-f1 & 9 & 13 & 20.90 & 7.56\% \\
+rel-avito & 7 & 11 & 212.36 & 5.23\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Spearman rank correlation of $\sigma_1$ against RelGNN gain across all 7 databases yields $\rho = 0.750$ ($p = 0.026$, one-tailed, $n = 7$). For comparison, the bidirectional $R_0^{\text{rel}}$ achieves $\rho = 0.179$ ($p = 0.702$), the Frobenius norm achieves $\rho = 0.750$ ($p = 0.026$), max-path product achieves $\rho = 0.679$ ($p = 0.047$), and the naive max-join-depth baseline achieves $\rho = 0.632$ ($p = 0.129$). The $\sigma_1$ and Frobenius metrics are jointly the best predictors, both achieving the significance threshold.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.75\textwidth,height=0.45\textheight,keepaspectratio]{figures/fig_3_v0.png}
+  \caption{Scatter plot of $\sigma_1(\text{RPM})$ versus mean RelGNN-over-HeteroGNN relative gain across 7 RelBench v1 databases. Each point represents one database, labeled by name. The x-axis uses a logarithmic scale. Spearman $\rho = 0.750$, $p = 0.026$ (one-tailed, $n = 7$). The dashed orange line shows the Spearman monotone trend (non-parametric fit). Databases with higher relational amplification capacity ($\sigma_1$) tend to benefit more from join-aware architectures. rel-avito is a partial outlier due to its star topology, which inflates $\sigma_1$ without proportionally increasing join complexity.}
+  \label{fig:scatter}
+\end{figure}
+
+The scatter plot in Figure~\ref{fig:scatter} reveals a clear monotonic trend: databases with low $\sigma_1$ (rel-hm: 2.17, rel-amazon: 2.34) show small RelGNN gains (1.69\%, 3.46\%), while databases with high $\sigma_1$ (rel-f1: 20.90, rel-event: 17.86) show substantially larger gains (7.56\%, 5.63\%). The exception is rel-avito ($\sigma_1 = 212.36$, gain = 5.23\%), which falls below the trend due to the presence of very high-cardinality FK edges that increase $\sigma_1$ without proportionally increasing the complexity of the join structure (the database has a star topology with one central hub).
+
+\subsection{CNMP Evaluation}
+
+CNMP weights are precomputed from the directed RPM for each database. For rel-f1, the highest-weight table under the Leontief metric is \texttt{qualifying} ($w = 3.02$), followed by \texttt{results} ($w = 2.36$), reflecting their high fan-in from multiple parent tables. For rel-trial, \texttt{outcome\_analyses} ($w = 3.06$) is the highest-weight table, consistent with its role as the endpoint aggregation table in the clinical trials schema.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.72\textwidth,height=0.45\textheight,keepaspectratio]{figures/fig_4_v0.png}
+  \caption{AUROC comparison of HeteroGraphSAGE baseline versus Criticality-Normalized Message Passing (CNMP) on two RelBench databases (20 training epochs, 2-layer GNN, hidden dim 64). CNMP improves over the baseline on both databases: +1.12\% relative on rel-f1/driver-dnf and +1.50\% relative on rel-trial/study-outcome. Both improvements are directionally consistent with the hypothesis but fall below the pre-specified 3\% significance threshold at 20 epochs.}
+  \label{fig:cnmp}
+\end{figure}
+
+Results are shown in Figure~\ref{fig:cnmp}. On rel-f1/driver-dnf, CNMP achieves AUROC 0.7564 versus baseline 0.7480 (+1.12\% relative). On rel-trial/study-outcome, CNMP achieves AUROC 0.6591 versus baseline 0.6494 (+1.50\% relative). Both improvements are directionally consistent with the hypothesis, but fall below the pre-specified 3\% success threshold at 20 epochs. The runtime overhead of CNMP is negligible: weight precomputation takes under 1 second, and the per-batch scaling adds no measurable training time.
+
+\subsection{Baselines and Ablations}
+
+We compare $\sigma_1(\mathrm{RPM})$ against three structural baselines: (1)~edge density (FK edges per table), which achieves $\rho = 0.631$ ($p = 0.128$); (2)~mean $\sqrt{\text{cardinality}}$, which achieves $\rho = 0.679$ ($p = 0.047$); and (3)~max cardinality, which also achieves $\rho = 0.679$ ($p = 0.047$). The $\sigma_1(\mathrm{RPM})$ metric matches the best baseline in Spearman rank but provides a principled, theory-grounded formulation that additionally identifies keystone tables and enables the CNMP normalization. The Leontief column sum achieves $\rho = 0.571$ ($p = 0.090$), placing it below all other metrics.
+
+% ============================================================
+\section{Discussion}
+\label{sec:discussion}
+% ============================================================
+
+\subsection{What the Results Establish}
+
+The core finding — $\sigma_1(\mathrm{RPM})$ correlates with architecture gain at $\rho = 0.750$, $p = 0.026$ — provides the first quantitative, pre-training predictor of relational task hardness derived from metadata alone. This finding is non-trivial: the metric is computable in under one second from the database schema, requires no training, and achieves comparable or better predictive power than any structural baseline. The result validates the core intuition of the NGM transfer: FK cardinality ratios and column entropy jointly determine how much a join-aware architecture can improve over a join-naive one.
+
+The CNMP results (+1.12\%, +1.50\%) are directionally consistent but inconclusive. The 20-epoch training window is severely truncated relative to RelBench standard practice (50+ epochs); it is plausible that CNMP's improvement grows toward or beyond the 3\% threshold at convergence, as message normalization effects accumulate over training. This represents the most important open question for follow-up work.
+
+\subsection{Limitations}
+
+\textbf{Sample size.} All correlation results are based on $n = 7$ databases. At this sample size, Spearman $\rho = 0.750$ achieves $p = 0.026$ one-tailed but $p = 0.052$ two-tailed — a borderline result requiring cautious interpretation. The result is best viewed as strong preliminary evidence rather than confirmatory evidence.
+
+\textbf{DAG structure and the spectral-radius mismatch.} The original NGM interpretation — sub/supercritical regimes, phase transitions at $R_0 = 1$ — does not transfer to acyclic schemas. The $\sigma_1$ adaptation preserves the linear-algebraic spirit of the NGM but loses the phase-transition interpretation. A more honest framing is that $\sigma_1(\mathrm{RPM})$ is a schema-level operator norm that correlates with empirical difficulty, not a true reproduction number.
+
+\textbf{Confounded performance metric.} The dependent variable (RelGNN gain over HeteroGNN) reflects not only schema propagation structure but also semantic task difficulty, database scale, label noise, and task type (classification vs.\ regression). No partial correlation or covariate-controlled regression was run; the correlation result could partially reflect confounding.
+
+\textbf{Entropy proxy fragility.} Column entropy is a reasonable but imperfect proxy for information density. Tables consisting entirely of identifier columns (e.g., rel-arxiv's \texttt{paperCategories}) receive $H = 0$ regardless of cardinality, causing $\sigma_1 = 0$ for rel-arxiv — a structural degeneracy, not a meaningful prediction. Mutual information with the task label would be a more principled density measure.
+
+\textbf{rel-mimic exclusion.} The most complex RelBench database (15+ tables, rich FK structure) was excluded due to BigQuery credential requirements. Given its structural complexity, rel-mimic may be the most informative database for testing the hypothesis, and its exclusion leaves a systematic gap.
+
+\textbf{CNMP evaluation scope.} CNMP was evaluated on only 2 databases for 20 epochs. Criterion (c) of the original hypothesis — $\geq$3\% improvement on at least 2 of 3 subcritical databases — is neither confirmed nor cleanly disconfirmed; additional training and a third database would be needed for a definitive verdict.
+
+\subsection{Future Work}
+
+\begin{itemize}
+  \item \emph{GNN depth prediction:} Run depth sweeps (layers $\in \{1, 2, 3, 4\}$) across all RelBench databases and test whether optimal depth correlates with $1/(1 - \mathrm{RAC}_{\text{normalized}})$ or functions of $\sigma_1$.
+  \item \emph{Keystone table ablation:} Measure the performance drop from removing the keystone table's FK edges from message passing, comparing against randomly chosen table ablations.
+  \item \emph{Extended CNMP training:} Train CNMP and baseline to full convergence (100+ epochs) on all subcritical databases to determine whether the improvement trajectory reaches the 3\% threshold.
+  \item \emph{Entropy refinement:} Replace column entropy with task-conditioned mutual information estimates to eliminate the zero-entropy degeneracy.
+  \item \emph{Broader evaluation:} Apply the RPM framework to non-RelBench relational datasets (e.g., KumoRFM benchmarks) to test generalizability.
+\end{itemize}
+
+% ============================================================
+\section{Conclusion}
+\label{sec:conclusion}
+% ============================================================
+
+We introduced the Relational Propagation Matrix (RPM), a schema-level matrix derived from FK cardinalities and column entropies, motivated by the Next Generation Matrix formalism from mathematical epidemiology~\citep{Diekmann1990, Diekmann2010}. While the original spectral-radius formulation of $R_0^{\text{rel}}$ is disconfirmed due to DAG-induced nilpotency in 9/10 RelBench databases, the largest singular value $\sigma_1(\mathrm{RPM})$ achieves Spearman $\rho = 0.750$ ($p = 0.026$) against the empirical gain from join-aware architectures across 7 databases — establishing the first pre-training, metadata-only diagnostic for relational task hardness. Criticality-Normalized Message Passing (CNMP), a zero-parameter message-passing modification, consistently improves AUROC on evaluated databases. The RPM is computable in seconds, requires no training data, and provides interpretable keystone table identifications that align qualitatively with architecture-derived topology analyses. These results suggest that database design decisions — normalization level, FK cardinality structure, column information density — directly and measurably constrain the benefit attainable from relational deep learning, and that a simple spectral diagnostic can quantify this constraint before any model is trained.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,16 @@
+[project]
+name = "rpm-experiment"
+version = "0.1.0"
+description = "Relational Propagation Criticality RPM Experiment"
+requires-python = ">=3.10,<3.12"
+dependencies = [
+    "numpy>=1.24,<2.0",
+    "scipy>=1.11",
+    "matplotlib>=3.7",
+    "loguru>=0.7",
+    "psutil>=5.9",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

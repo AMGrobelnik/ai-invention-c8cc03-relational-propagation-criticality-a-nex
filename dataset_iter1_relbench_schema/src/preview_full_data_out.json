@@ -1,0 +1,179 @@
+{
+  "metadata": {
+    "source": "relbench",
+    "description": "RelBench schema metadata for RPM construction. Each example is either a FK edge (output=avg_cardinality) or a table entry (output=H(table) entropy). 10/11 databases processed; rel-mimic requires BigQu...",
+    "n_databases": 11,
+    "n_successful": 10,
+    "total_examples": 161
+  },
+  "datasets": [
+    {
+      "dataset": "rel-f1",
+      "examples": [
+        {
+          "input": "{\"src_table\": \"circuits\", \"dst_table\": \"races\", \"src_entropy\": 0.858048, \"dst_entropy\": 0.804949, \"src_out_degree\": 1, \"src_in_degree\": 0, \"dst_out_degree\": 5, \"dst_in_degree\": 1, \"n_tables\": 9, \"n_fk...",
+          "output": "14.298701",
+          "metadata_row_index": 0,
+          "metadata_example_type": "fk_edge",
+          "metadata_src": "circuits",
+          "metadata_dst": "races",
+          "metadata_edge_index": 0,
+          "metadata_task_type": "regression",
+          "metadata_feature_names": [
+            "src_entropy",
+            "dst_entropy",
+            "src_out_degree"
+          ],
+          "metadata_n_tables": 9,
+          "metadata_n_fk_edges": 13
+        },
+        {
+          "input": "{\"src_table\": \"races\", \"dst_table\": \"constructor_standings\", \"src_entropy\": 0.804949, \"dst_entropy\": 0.504095, \"src_out_degree\": 5, \"src_in_degree\": 1, \"dst_out_degree\": 0, \"dst_in_degree\": 2, \"n_tabl...",
+          "output": "12.707887",
+          "metadata_row_index": 1,
+          "metadata_example_type": "fk_edge",
+          "metadata_src": "races",
+          "metadata_dst": "constructor_standings",
+          "metadata_edge_index": 1,
+          "metadata_task_type": "regression",
+          "metadata_feature_names": [
+            "src_entropy",
+            "dst_entropy",
+            "src_out_degree"
+          ],
+          "metadata_n_tables": 9,
+          "metadata_n_fk_edges": 13
+        },
+        {
+          "input": "{\"src_table\": \"constructors\", \"dst_table\": \"constructor_standings\", \"src_entropy\": 0.876649, \"dst_entropy\": 0.504095, \"src_out_degree\": 4, \"src_in_degree\": 0, \"dst_out_degree\": 0, \"dst_in_degree\": 2, ...",
+          "output": "82.081761",
+          "metadata_row_index": 2,
+          "metadata_example_type": "fk_edge",
+          "metadata_src": "constructors",
+          "metadata_dst": "constructor_standings",
+          "metadata_edge_index": 2,
+          "metadata_task_type": "regression",
+          "metadata_feature_names": [
+            "src_entropy",
+            "dst_entropy",
+            "src_out_degree"
+          ],
+          "metadata_n_tables": 9,
+          "metadata_n_fk_edges": 13
+        }
+      ]
+    },
+    {
+      "dataset": "rel-stack",
+      "examples": [
+        {
+          "input": "{\"src_table\": \"users\", \"dst_table\": \"comments\", \"src_entropy\": 0.7681, \"dst_entropy\": 0.84268, \"src_out_degree\": 5, \"src_in_degree\": 0, \"dst_out_degree\": 0, \"dst_in_degree\": 2, \"n_tables\": 7, \"n_fk_ed...",
+          "output": "8.841832",
+          "metadata_row_index": 0,
+          "metadata_example_type": "fk_edge",
+          "metadata_src": "users",
+          "metadata_dst": "comments",
+          "metadata_edge_index": 0,
+          "metadata_task_type": "regression",
+          "metadata_feature_names": [
+            "src_entropy",
+            "dst_entropy",
+            "src_out_degree"
+          ],
+          "metadata_n_tables": 7,
+          "metadata_n_fk_edges": 10
+        },
+        {
+          "input": "{\"src_table\": \"posts\", \"dst_table\": \"comments\", \"src_entropy\": 0.924012, \"dst_entropy\": 0.84268, \"src_out_degree\": 5, \"src_in_degree\": 2, \"dst_out_degree\": 0, \"dst_in_degree\": 2, \"n_tables\": 7, \"n_fk_...",
+          "output": "2.459407",
+          "metadata_row_index": 1,
+          "metadata_example_type": "fk_edge",
+          "metadata_src": "posts",
+          "metadata_dst": "comments",
+          "metadata_edge_index": 1,
+          "metadata_task_type": "regression",
+          "metadata_feature_names": [
+            "src_entropy",
+            "dst_entropy",
+            "src_out_degree"
+          ],
+          "metadata_n_tables": 7,
+          "metadata_n_fk_edges": 10
+        },
+        {
+          "input": "{\"src_table\": \"users\", \"dst_table\": \"badges\", \"src_entropy\": 0.7681, \"dst_entropy\": 0.35625, \"src_out_degree\": 5, \"src_in_degree\": 0, \"dst_out_degree\": 0, \"dst_in_degree\": 1, \"n_tables\": 7, \"n_fk_edge...",
+          "output": "3.034238",
+          "metadata_row_index": 2,
+          "metadata_example_type": "fk_edge",
+          "metadata_src": "users",
+          "metadata_dst": "badges",
+          "metadata_edge_index": 2,
+          "metadata_task_type": "regression",
+          "metadata_feature_names": [
+            "src_entropy",
+            "dst_entropy",
+            "src_out_degree"
+          ],
+          "metadata_n_tables": 7,
+          "metadata_n_fk_edges": 10
+        }
+      ]
+    },
+    {
+      "dataset": "rel-event",
+      "examples": [
+        {
+          "input": "{\"src_table\": \"events\", \"dst_table\": \"event_interest\", \"src_entropy\": 0.20269, \"dst_entropy\": 0.434527, \"src_out_degree\": 2, \"src_in_degree\": 1, \"dst_out_degree\": 0, \"dst_in_degree\": 2, \"n_tables\": 5,...",
+          "output": "1.740674",
+          "metadata_row_index": 0,
+          "metadata_example_type": "fk_edge",
+          "metadata_src": "events",
+          "metadata_dst": "event_interest",
+          "metadata_edge_index": 0,
+          "metadata_task_type": "regression",
+          "metadata_feature_names": [
+            "src_entropy",
+            "dst_entropy",
+            "src_out_degree"
+          ],
+          "metadata_n_tables": 5,
+          "metadata_n_fk_edges": 6
+        },
+        {
+          "input": "{\"src_table\": \"users\", \"dst_table\": \"event_interest\", \"src_entropy\": 0.632549, \"dst_entropy\": 0.434527, \"src_out_degree\": 4, \"src_in_degree\": 0, \"dst_out_degree\": 0, \"dst_in_degree\": 2, \"n_tables\": 5,...",
+          "output": "7.570305",
+          "metadata_row_index": 1,
+          "metadata_example_type": "fk_edge",
+          "metadata_src": "users",
+          "metadata_dst": "event_interest",
+          "metadata_edge_index": 1,
+          "metadata_task_type": "regression",
+          "metadata_feature_names": [
+            "src_entropy",
+            "dst_entropy",
+            "src_out_degree"
+          ],
+          "metadata_n_tables": 5,
+          "metadata_n_fk_edges": 6
+        },
+        {
+          "input": "{\"src_table\": \"users\", \"dst_table\": \"user_friends\", \"src_entropy\": 0.632549, \"dst_entropy\": 0.999943, \"src_out_degree\": 4, \"src_in_degree\": 0, \"dst_out_degree\": 0, \"dst_in_degree\": 1, \"n_tables\": 5, \"...",
+          "output": "7.911222",
+          "metadata_row_index": 2,
+          "metadata_example_type": "fk_edge",
+          "metadata_src": "users",
+          "metadata_dst": "user_friends",
+          "metadata_edge_index": 2,
+          "metadata_task_type": "regression",
+          "metadata_feature_names": [
+            "src_entropy",
+            "dst_entropy",
+            "src_out_degree"
+          ],
+          "metadata_n_tables": 5,
+          "metadata_n_fk_edges": 6
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "eval_id3_it3__claude-sonnet-4-6",
+  "type": "code",
+  "title": "Final Verdict: Relational Propagation Criticality \u2014 Synthesis, Reframing & Paper-Ready Figures",
+  "summary": "",
+  "original_path": "/ai-inventor/aii_pipeline/runs/run__20260306_000514/3_invention_loop/iter_3/gen_art/eval_id3_it3__claude-sonnet-4-6",
+  "demo_path": "/ai-inventor/aii_pipeline/runs/run__20260306_000514/4_gen_paper_repo/eval_id3_it3__claude-sonnet-4-6",
+  "out_expected_files": {
+    "notebook": "",
+    "mini_data_file": ""
+  },
+  "notebook_path": "/ai-inventor/aii_pipeline/runs/run__20260306_000514/4_gen_paper_repo/eval_id3_it3__claude-sonnet-4-6/eval_code_demo.ipynb"
+}

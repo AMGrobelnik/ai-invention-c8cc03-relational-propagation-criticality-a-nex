@@ -1,0 +1,1182 @@
+{
+  "exp1_meta": {
+    "correlation_analysis": {
+      "databases_ordered": [
+        "rel-amazon",
+        "rel-f1",
+        "rel-stack",
+        "rel-trial",
+        "rel-hm",
+        "rel-avito",
+        "rel-event"
+      ],
+      "r0_vector": [
+        2.0309803051728497,
+        25.313473698961605,
+        6.724055659189418,
+        10.711397235587082,
+        3.6992853363859366,
+        151.56511274837027,
+        6.298459181223223
+      ],
+      "r0_baseline_vector": [
+        0.0,
+        0.0,
+        1.1997478901836003,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normalized_perf_vector": [
+        -0.7611142672905267,
+        0.3492156688910944,
+        1.04452181253288,
+        0.1195154206462092,
+        -0.2949769672219491,
+        -0.618455274889657,
+        0.6062395665631438
+      ],
+      "max_join_depth_vector": [
+        1,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2
+      ],
+      "n_samples": 7,
+      "spearman_r0_vs_perf": {
+        "rho": 0.1785714285714286,
+        "p_value": 0.7016579425162727
+      },
+      "spearman_r0_baseline_vs_perf": {
+        "rho": 0.6123724356957946,
+        "p_value": 0.14381080871160382
+      },
+      "spearman_maxdepth_vs_perf": {
+        "rho": 0.6324555320336758,
+        "p_value": 0.12746400815811626
+      },
+      "significance_note": "n=7: |rho|>=0.786 required for p<0.05 two-tailed. |rho|>=0.5 treated as directional support (PARTIAL).",
+      "criterion_a_verdict": "DISCONFIRM",
+      "r0_advantage_over_baseline": -0.433801007124366
+    },
+    "rpm_analysis_summary": {
+      "r0_values": {
+        "rel-f1": 25.313473698961605,
+        "rel-stack": 6.724055659189418,
+        "rel-event": 6.298459181223223,
+        "rel-trial": 10.711397235587082,
+        "rel-ratebeer": 131.32739699244763,
+        "rel-arxiv": 54.620089905407575,
+        "rel-salt": 6.674718719687245,
+        "rel-amazon": 2.0309803051728497,
+        "rel-hm": 3.6992853363859366,
+        "rel-avito": 151.56511274837027
+      },
+      "r0_baseline_values": {
+        "rel-f1": 0.0,
+        "rel-stack": 1.1997478901836003,
+        "rel-event": 0.0,
+        "rel-trial": 0.0,
+        "rel-ratebeer": 0.0,
+        "rel-arxiv": 0.0,
+        "rel-salt": 0.0,
+        "rel-amazon": 0.0,
+        "rel-hm": 0.0,
+        "rel-avito": 0.0
+      },
+      "criticality_labels": {
+        "rel-f1": "supercritical",
+        "rel-stack": "supercritical",
+        "rel-event": "supercritical",
+        "rel-trial": "supercritical",
+        "rel-ratebeer": "supercritical",
+        "rel-arxiv": "supercritical",
+        "rel-salt": "supercritical",
+        "rel-amazon": "supercritical",
+        "rel-hm": "supercritical",
+        "rel-avito": "supercritical"
+      },
+      "subcritical_databases": [],
+      "supercritical_databases": [
+        "rel-f1",
+        "rel-stack",
+        "rel-event",
+        "rel-trial",
+        "rel-ratebeer",
+        "rel-arxiv",
+        "rel-salt",
+        "rel-amazon",
+        "rel-hm",
+        "rel-avito"
+      ],
+      "keystone_tables": {
+        "rel-f1": "constructors",
+        "rel-stack": "posts",
+        "rel-event": "event_attendees",
+        "rel-trial": "conditions",
+        "rel-ratebeer": "place_types",
+        "rel-arxiv": "categories",
+        "rel-salt": "salesdocumentitem",
+        "rel-amazon": "review",
+        "rel-hm": "article",
+        "rel-avito": "Category"
+      }
+    }
+  },
+  "exp1_datasets": [
+    {
+      "dataset": "rel-f1",
+      "examples": [
+        {
+          "input": "{\"src_table\": \"circuits\", \"dst_table\": \"races\", \"src_entropy\": 0.858048, \"dst_entropy\": 0.804949, \"src_out_degree\": 1, \"src_in_degree\": 0, \"dst_out_degree\": 5, \"dst_in_degree\": 1, \"n_tables\": 9, \"n_fk_edges\": 13, \"log_avg_cardinality\": 2.727768}",
+          "output": "14.298701",
+          "predict_our_method": "3.547358",
+          "predict_baseline": "3.781362",
+          "metadata_row_index": 0,
+          "metadata_example_type": "fk_edge",
+          "metadata_src": "circuits",
+          "metadata_dst": "races",
+          "metadata_edge_index": 0,
+          "metadata_task_type": "regression",
+          "metadata_feature_names": [
+            "src_entropy",
+            "dst_entropy",
+            "src_out_degree",
+            "src_in_degree",
+            "dst_out_degree",
+            "dst_in_degree",
+            "n_tables",
+            "n_fk_edges",
+            "log_avg_cardinality"
+          ],
+          "metadata_n_tables": 9,
+          "metadata_n_fk_edges": 13
+        },
+        {
+          "input": "{\"src_table\": \"races\", \"dst_table\": \"constructor_standings\", \"src_entropy\": 0.804949, \"dst_entropy\": 0.504095, \"src_out_degree\": 5, \"src_in_degree\": 1, \"dst_out_degree\": 0, \"dst_in_degree\": 2, \"n_tables\": 9, \"n_fk_edges\": 13, \"log_avg_cardinality\": 2.617971}",
+          "output": "12.707887",
+          "predict_our_method": "2.232445",
+          "predict_baseline": "3.564812",
+          "metadata_row_index": 1,
+          "metadata_example_type": "fk_edge",
+          "metadata_src": "races",
+          "metadata_dst": "constructor_standings",
+          "metadata_edge_index": 1,
+          "metadata_task_type": "regression",
+          "metadata_feature_names": [
+            "src_entropy",
+            "dst_entropy",
+            "src_out_degree",
+            "src_in_degree",
+            "dst_out_degree",
+            "dst_in_degree",
+            "n_tables",
+            "n_fk_edges",
+            "log_avg_cardinality"
+          ],
+          "metadata_n_tables": 9,
+          "metadata_n_fk_edges": 13
+        },
+        {
+          "input": "{\"src_table\": \"constructors\", \"dst_table\": \"constructor_standings\", \"src_entropy\": 0.876649, \"dst_entropy\": 0.504095, \"src_out_degree\": 4, \"src_in_degree\": 0, \"dst_out_degree\": 0, \"dst_in_degree\": 2, \"n_tables\": 9, \"n_fk_edges\": 13, \"log_avg_cardinality\": 4.419825}",
+          "output": "82.081761",
+          "predict_our_method": "5.209667",
+          "predict_baseline": "9.059899",
+          "metadata_row_index": 2,
+          "metadata_example_type": "fk_edge",
+          "metadata_src": "constructors",
+          "metadata_dst": "constructor_standings",
+          "metadata_edge_index": 2,
+          "metadata_task_type": "regression",
+          "metadata_feature_names": [
+            "src_entropy",
+            "dst_entropy",
+            "src_out_degree",
+            "src_in_degree",
+            "dst_out_degree",
+            "dst_in_degree",
+            "n_tables",
+            "n_fk_edges",
+            "log_avg_cardinality"
+          ],
+          "metadata_n_tables": 9,
+          "metadata_n_fk_edges": 13
+        }
+      ]
+    },
+    {
+      "dataset": "rel-stack",
+      "examples": [
+        {
+          "input": "{\"src_table\": \"users\", \"dst_table\": \"comments\", \"src_entropy\": 0.7681, \"dst_entropy\": 0.84268, \"src_out_degree\": 5, \"src_in_degree\": 0, \"dst_out_degree\": 0, \"dst_in_degree\": 2, \"n_tables\": 7, \"n_fk_edges\": 10, \"log_avg_cardinality\": 2.286642}",
+          "output": "8.841832",
+          "predict_our_method": "3.262241",
+          "predict_baseline": "2.973522",
+          "metadata_row_index": 0,
+          "metadata_example_type": "fk_edge",
+          "metadata_src": "users",
+          "metadata_dst": "comments",
+          "metadata_edge_index": 0,
+          "metadata_task_type": "regression",
+          "metadata_feature_names": [
+            "src_entropy",
+            "dst_entropy",
+            "src_out_degree",
+            "src_in_degree",
+            "dst_out_degree",
+            "dst_in_degree",
+            "n_tables",
+            "n_fk_edges",
+            "log_avg_cardinality"
+          ],
+          "metadata_n_tables": 7,
+          "metadata_n_fk_edges": 10
+        },
+        {
+          "input": "{\"src_table\": \"posts\", \"dst_table\": \"comments\", \"src_entropy\": 0.924012, \"dst_entropy\": 0.84268, \"src_out_degree\": 5, \"src_in_degree\": 2, \"dst_out_degree\": 0, \"dst_in_degree\": 2, \"n_tables\": 7, \"n_fk_edges\": 10, \"log_avg_cardinality\": 1.241097}",
+          "output": "2.459407",
+          "predict_our_method": "1.430212",
+          "predict_baseline": "1.56825",
+          "metadata_row_index": 1,
+          "metadata_example_type": "fk_edge",
+          "metadata_src": "posts",
+          "metadata_dst": "comments",
+          "metadata_edge_index": 1,
+          "metadata_task_type": "regression",
+          "metadata_feature_names": [
+            "src_entropy",
+            "dst_entropy",
+            "src_out_degree",
+            "src_in_degree",
+            "dst_out_degree",
+            "dst_in_degree",
+            "n_tables",
+            "n_fk_edges",
+            "log_avg_cardinality"
+          ],
+          "metadata_n_tables": 7,
+          "metadata_n_fk_edges": 10
+        },
+        {
+          "input": "{\"src_table\": \"users\", \"dst_table\": \"badges\", \"src_entropy\": 0.7681, \"dst_entropy\": 0.35625, \"src_out_degree\": 5, \"src_in_degree\": 0, \"dst_out_degree\": 0, \"dst_in_degree\": 1, \"n_tables\": 7, \"n_fk_edges\": 10, \"log_avg_cardinality\": 1.394818}",
+          "output": "3.034238",
+          "predict_our_method": "0.807908",
+          "predict_baseline": "1.741906",
+          "metadata_row_index": 2,
+          "metadata_example_type": "fk_edge",
+          "metadata_src": "users",
+          "metadata_dst": "badges",
+          "metadata_edge_index": 2,
+          "metadata_task_type": "regression",
+          "metadata_feature_names": [
+            "src_entropy",
+            "dst_entropy",
+            "src_out_degree",
+            "src_in_degree",
+            "dst_out_degree",
+            "dst_in_degree",
+            "n_tables",
+            "n_fk_edges",
+            "log_avg_cardinality"
+          ],
+          "metadata_n_tables": 7,
+          "metadata_n_fk_edges": 10
+        }
+      ]
+    },
+    {
+      "dataset": "rel-event",
+      "examples": [
+        {
+          "input": "{\"src_table\": \"events\", \"dst_table\": \"event_interest\", \"src_entropy\": 0.20269, \"dst_entropy\": 0.434527, \"src_out_degree\": 2, \"src_in_degree\": 1, \"dst_out_degree\": 0, \"dst_in_degree\": 2, \"n_tables\": 5, \"n_fk_edges\": 6, \"log_avg_cardinality\": 1.008204}",
+          "output": "1.740674",
+          "predict_our_method": "2.828415",
+          "predict_baseline": "1.319346",
+          "metadata_row_index": 0,
+          "metadata_example_type": "fk_edge",
+          "metadata_src": "events",
+          "metadata_dst": "event_interest",
+          "metadata_edge_index": 0,
+          "metadata_task_type": "regression",
+          "metadata_feature_names": [
+            "src_entropy",
+            "dst_entropy",
+            "src_out_degree",
+            "src_in_degree",
+            "dst_out_degree",
+            "dst_in_degree",
+            "n_tables",
+            "n_fk_edges",
+            "log_avg_cardinality"
+          ],
+          "metadata_n_tables": 5,
+          "metadata_n_fk_edges": 6
+        },
+        {
+          "input": "{\"src_table\": \"users\", \"dst_table\": \"event_interest\", \"src_entropy\": 0.632549, \"dst_entropy\": 0.434527, \"src_out_degree\": 4, \"src_in_degree\": 0, \"dst_out_degree\": 0, \"dst_in_degree\": 2, \"n_tables\": 5, \"n_fk_edges\": 6, \"log_avg_cardinality\": 2.148303}",
+          "output": "7.570305",
+          "predict_our_method": "1.890076",
+          "predict_baseline": "2.751419",
+          "metadata_row_index": 1,
+          "metadata_example_type": "fk_edge",
+          "metadata_src": "users",
+          "metadata_dst": "event_interest",
+          "metadata_edge_index": 1,
+          "metadata_task_type": "regression",
+          "metadata_feature_names": [
+            "src_entropy",
+            "dst_entropy",
+            "src_out_degree",
+            "src_in_degree",
+            "dst_out_degree",
+            "dst_in_degree",
+            "n_tables",
+            "n_fk_edges",
+            "log_avg_cardinality"
+          ],
+          "metadata_n_tables": 5,
+          "metadata_n_fk_edges": 6
+        },
+        {
+          "input": "{\"src_table\": \"users\", \"dst_table\": \"user_friends\", \"src_entropy\": 0.632549, \"dst_entropy\": 0.999943, \"src_out_degree\": 4, \"src_in_degree\": 0, \"dst_out_degree\": 0, \"dst_in_degree\": 1, \"n_tables\": 5, \"n_fk_edges\": 6, \"log_avg_cardinality\": 2.187311}",
+          "output": "7.911222",
+          "predict_our_method": "4.446342",
+          "predict_baseline": "2.812689",
+          "metadata_row_index": 2,
+          "metadata_example_type": "fk_edge",
+          "metadata_src": "users",
+          "metadata_dst": "user_friends",
+          "metadata_edge_index": 2,
+          "metadata_task_type": "regression",
+          "metadata_feature_names": [
+            "src_entropy",
+            "dst_entropy",
+            "src_out_degree",
+            "src_in_degree",
+            "dst_out_degree",
+            "dst_in_degree",
+            "n_tables",
+            "n_fk_edges",
+            "log_avg_cardinality"
+          ],
+          "metadata_n_tables": 5,
+          "metadata_n_fk_edges": 6
+        }
+      ]
+    },
+    {
+      "dataset": "rel-trial",
+      "examples": [
+        {
+          "input": "{\"src_table\": \"studies\", \"dst_table\": \"designs\", \"src_entropy\": 0.605301, \"dst_entropy\": 0.489669, \"src_out_degree\": 10, \"src_in_degree\": 0, \"dst_out_degree\": 0, \"dst_in_degree\": 1, \"n_tables\": 15, \"n_fk_edges\": 15, \"log_avg_cardinality\": 0.693147}",
+          "output": "1.000000",
+          "predict_our_method": "0.808968",
+          "predict_baseline": "1.0",
+          "metadata_row_index": 0,
+          "metadata_example_type": "fk_edge",
+          "metadata_src": "studies",
+          "metadata_dst": "designs",
+          "metadata_edge_index": 0,
+          "metadata_task_type": "regression",
+          "metadata_feature_names": [
+            "src_entropy",
+            "dst_entropy",
+            "src_out_degree",
+            "src_in_degree",
+            "dst_out_degree",
+            "dst_in_degree",
+            "n_tables",
+            "n_fk_edges",
+            "log_avg_cardinality"
+          ],
+          "metadata_n_tables": 15,
+          "metadata_n_fk_edges": 15
+        },
+        {
+          "input": "{\"src_table\": \"studies\", \"dst_table\": \"eligibilities\", \"src_entropy\": 0.605301, \"dst_entropy\": 0.672715, \"src_out_degree\": 10, \"src_in_degree\": 0, \"dst_out_degree\": 0, \"dst_in_degree\": 1, \"n_tables\": 15, \"n_fk_edges\": 15, \"log_avg_cardinality\": 0.693147}",
+          "output": "1.000000",
+          "predict_our_method": "1.111373",
+          "predict_baseline": "1.0",
+          "metadata_row_index": 1,
+          "metadata_example_type": "fk_edge",
+          "metadata_src": "studies",
+          "metadata_dst": "eligibilities",
+          "metadata_edge_index": 1,
+          "metadata_task_type": "regression",
+          "metadata_feature_names": [
+            "src_entropy",
+            "dst_entropy",
+            "src_out_degree",
+            "src_in_degree",
+            "dst_out_degree",
+            "dst_in_degree",
+            "n_tables",
+            "n_fk_edges",
+            "log_avg_cardinality"
+          ],
+          "metadata_n_tables": 15,
+          "metadata_n_fk_edges": 15
+        },
+        {
+          "input": "{\"src_table\": \"studies\", \"dst_table\": \"drop_withdrawals\", \"src_entropy\": 0.605301, \"dst_entropy\": 0.32027, \"src_out_degree\": 10, \"src_in_degree\": 0, \"dst_out_degree\": 0, \"dst_in_degree\": 1, \"n_tables\": 15, \"n_fk_edges\": 15, \"log_avg_cardinality\": 2.576881}",
+          "output": "12.156039",
+          "predict_our_method": "1.844764",
+          "predict_baseline": "3.486551",
+          "metadata_row_index": 2,
+          "metadata_example_type": "fk_edge",
+          "metadata_src": "studies",
+          "metadata_dst": "drop_withdrawals",
+          "metadata_edge_index": 2,
+          "metadata_task_type": "regression",
+          "metadata_feature_names": [
+            "src_entropy",
+            "dst_entropy",
+            "src_out_degree",
+            "src_in_degree",
+            "dst_out_degree",
+            "dst_in_degree",
+            "n_tables",
+            "n_fk_edges",
+            "log_avg_cardinality"
+          ],
+          "metadata_n_tables": 15,
+          "metadata_n_fk_edges": 15
+        }
+      ]
+    },
+    {
+      "dataset": "rel-ratebeer",
+      "examples": [
+        {
+          "input": "{\"src_table\": \"countries\", \"dst_table\": \"states\", \"src_entropy\": 0.90286, \"dst_entropy\": 0.700289, \"src_out_degree\": 4, \"src_in_degree\": 0, \"dst_out_degree\": 2, \"dst_in_degree\": 1, \"n_tables\": 13, \"n_fk_edges\": 21, \"log_avg_cardinality\": 3.178054}",
+          "output": "23.000000",
+          "predict_our_method": "3.71981",
+          "predict_baseline": "4.795832",
+          "metadata_row_index": 0,
+          "metadata_example_type": "fk_edge",
+          "metadata_src": "countries",
+          "metadata_dst": "states",
+          "metadata_edge_index": 0,
+          "metadata_task_type": "regression",
+          "metadata_feature_names": [
+            "src_entropy",
+            "dst_entropy",
+            "src_out_degree",
+            "src_in_degree",
+            "dst_out_degree",
+            "dst_in_degree",
+            "n_tables",
+            "n_fk_edges",
+            "log_avg_cardinality"
+          ],
+          "metadata_n_tables": 13,
+          "metadata_n_fk_edges": 21
+        },
+        {
+          "input": "{\"src_table\": \"beers\", \"dst_table\": \"availability\", \"src_entropy\": 0.528234, \"dst_entropy\": 0.432352, \"src_out_degree\": 4, \"src_in_degree\": 2, \"dst_out_degree\": 1, \"dst_in_degree\": 4, \"n_tables\": 13, \"n_fk_edges\": 21, \"log_avg_cardinality\": 0.938849}",
+          "output": "1.557038",
+          "predict_our_method": "1.021317",
+          "predict_baseline": "1.247813",
+          "metadata_row_index": 1,
+          "metadata_example_type": "fk_edge",
+          "metadata_src": "beers",
+          "metadata_dst": "availability",
+          "metadata_edge_index": 1,
+          "metadata_task_type": "regression",
+          "metadata_feature_names": [
+            "src_entropy",
+            "dst_entropy",
+            "src_out_degree",
+            "src_in_degree",
+            "dst_out_degree",
+            "dst_in_degree",
+            "n_tables",
+            "n_fk_edges",
+            "log_avg_cardinality"
+          ],
+          "metadata_n_tables": 13,
+          "metadata_n_fk_edges": 21
+        },
+        {
+          "input": "{\"src_table\": \"places\", \"dst_table\": \"availability\", \"src_entropy\": 0.639981, \"dst_entropy\": 0.432352, \"src_out_degree\": 2, \"src_in_degree\": 3, \"dst_out_degree\": 1, \"dst_in_degree\": 4, \"n_tables\": 13, \"n_fk_edges\": 21, \"log_avg_cardinality\": 2.467696}",
+          "output": "10.795236",
+          "predict_our_method": "2.21966",
+          "predict_baseline": "3.28561",
+          "metadata_row_index": 2,
+          "metadata_example_type": "fk_edge",
+          "metadata_src": "places",
+          "metadata_dst": "availability",
+          "metadata_edge_index": 2,
+          "metadata_task_type": "regression",
+          "metadata_feature_names": [
+            "src_entropy",
+            "dst_entropy",
+            "src_out_degree",
+            "src_in_degree",
+            "dst_out_degree",
+            "dst_in_degree",
+            "n_tables",
+            "n_fk_edges",
+            "log_avg_cardinality"
+          ],
+          "metadata_n_tables": 13,
+          "metadata_n_fk_edges": 21
+        }
+      ]
+    },
+    {
+      "dataset": "rel-arxiv",
+      "examples": [
+        {
+          "input": "{\"src_table\": \"papers\", \"dst_table\": \"paperAuthors\", \"src_entropy\": 1.0, \"dst_entropy\": 0.0, \"src_out_degree\": 3, \"src_in_degree\": 0, \"dst_out_degree\": 0, \"dst_in_degree\": 2, \"n_tables\": 6, \"n_fk_edges\": 5, \"log_avg_cardinality\": 1.500982}",
+          "output": "3.486094",
+          "predict_our_method": "2e-06",
+          "predict_baseline": "1.867108",
+          "metadata_row_index": 0,
+          "metadata_example_type": "fk_edge",
+          "metadata_src": "papers",
+          "metadata_dst": "paperAuthors",
+          "metadata_edge_index": 0,
+          "metadata_task_type": "regression",
+          "metadata_feature_names": [
+            "src_entropy",
+            "dst_entropy",
+            "src_out_degree",
+            "src_in_degree",
+            "dst_out_degree",
+            "dst_in_degree",
+            "n_tables",
+            "n_fk_edges",
+            "log_avg_cardinality"
+          ],
+          "metadata_n_tables": 6,
+          "metadata_n_fk_edges": 5
+        },
+        {
+          "input": "{\"src_table\": \"authors\", \"dst_table\": \"paperAuthors\", \"src_entropy\": 0.999101, \"dst_entropy\": 0.0, \"src_out_degree\": 1, \"src_in_degree\": 0, \"dst_out_degree\": 0, \"dst_in_degree\": 2, \"n_tables\": 6, \"n_fk_edges\": 5, \"log_avg_cardinality\": 1.574247}",
+          "output": "3.827107",
+          "predict_our_method": "2e-06",
+          "predict_baseline": "1.956299",
+          "metadata_row_index": 1,
+          "metadata_example_type": "fk_edge",
+          "metadata_src": "authors",
+          "metadata_dst": "paperAuthors",
+          "metadata_edge_index": 1,
+          "metadata_task_type": "regression",
+          "metadata_feature_names": [
+            "src_entropy",
+            "dst_entropy",
+            "src_out_degree",
+            "src_in_degree",
+            "dst_out_degree",
+            "dst_in_degree",
+            "n_tables",
+            "n_fk_edges",
+            "log_avg_cardinality"
+          ],
+          "metadata_n_tables": 6,
+          "metadata_n_fk_edges": 5
+        },
+        {
+          "input": "{\"src_table\": \"papers\", \"dst_table\": \"citations\", \"src_entropy\": 1.0, \"dst_entropy\": 0.0, \"src_out_degree\": 3, \"src_in_degree\": 0, \"dst_out_degree\": 0, \"dst_in_degree\": 1, \"n_tables\": 6, \"n_fk_edges\": 5, \"log_avg_cardinality\": 1.589056}",
+          "output": "3.899124",
+          "predict_our_method": "2e-06",
+          "predict_baseline": "1.97462",
+          "metadata_row_index": 2,
+          "metadata_example_type": "fk_edge",
+          "metadata_src": "papers",
+          "metadata_dst": "citations",
+          "metadata_edge_index": 2,
+          "metadata_task_type": "regression",
+          "metadata_feature_names": [
+            "src_entropy",
+            "dst_entropy",
+            "src_out_degree",
+            "src_in_degree",
+            "dst_out_degree",
+            "dst_in_degree",
+            "n_tables",
+            "n_fk_edges",
+            "log_avg_cardinality"
+          ],
+          "metadata_n_tables": 6,
+          "metadata_n_fk_edges": 5
+        }
+      ]
+    },
+    {
+      "dataset": "rel-salt",
+      "examples": [
+        {
+          "input": "{\"src_table\": \"salesdocument\", \"dst_table\": \"salesdocumentitem\", \"src_entropy\": 0.386363, \"dst_entropy\": 0.569543, \"src_out_degree\": 1, \"src_in_degree\": 0, \"dst_out_degree\": 0, \"dst_in_degree\": 2, \"n_tables\": 4, \"n_fk_edges\": 3, \"log_avg_cardinality\": 1.221548}",
+          "output": "2.392436",
+          "predict_our_method": "2.280086",
+          "predict_baseline": "1.54675",
+          "metadata_row_index": 0,
+          "metadata_example_type": "fk_edge",
+          "metadata_src": "salesdocument",
+          "metadata_dst": "salesdocumentitem",
+          "metadata_edge_index": 0,
+          "metadata_task_type": "regression",
+          "metadata_feature_names": [
+            "src_entropy",
+            "dst_entropy",
+            "src_out_degree",
+            "src_in_degree",
+            "dst_out_degree",
+            "dst_in_degree",
+            "n_tables",
+            "n_fk_edges",
+            "log_avg_cardinality"
+          ],
+          "metadata_n_tables": 4,
+          "metadata_n_fk_edges": 3
+        },
+        {
+          "input": "{\"src_table\": \"customer\", \"dst_table\": \"salesdocumentitem\", \"src_entropy\": 0.0, \"dst_entropy\": 0.569543, \"src_out_degree\": 1, \"src_in_degree\": 1, \"dst_out_degree\": 0, \"dst_in_degree\": 2, \"n_tables\": 4, \"n_fk_edges\": 3, \"log_avg_cardinality\": 3.742731}",
+          "output": "41.213134",
+          "predict_our_method": "3656321.187392",
+          "predict_baseline": "6.419746",
+          "metadata_row_index": 1,
+          "metadata_example_type": "fk_edge",
+          "metadata_src": "customer",
+          "metadata_dst": "salesdocumentitem",
+          "metadata_edge_index": 1,
+          "metadata_task_type": "regression",
+          "metadata_feature_names": [
+            "src_entropy",
+            "dst_entropy",
+            "src_out_degree",
+            "src_in_degree",
+            "dst_out_degree",
+            "dst_in_degree",
+            "n_tables",
+            "n_fk_edges",
+            "log_avg_cardinality"
+          ],
+          "metadata_n_tables": 4,
+          "metadata_n_fk_edges": 3
+        },
+        {
+          "input": "{\"src_table\": \"address\", \"dst_table\": \"customer\", \"src_entropy\": 0.415883, \"dst_entropy\": 0.0, \"src_out_degree\": 1, \"src_in_degree\": 0, \"dst_out_degree\": 1, \"dst_in_degree\": 1, \"n_tables\": 4, \"n_fk_edges\": 3, \"log_avg_cardinality\": 0.693147}",
+          "output": "1.000000",
+          "predict_our_method": "2e-06",
+          "predict_baseline": "1.0",
+          "metadata_row_index": 2,
+          "metadata_example_type": "fk_edge",
+          "metadata_src": "address",
+          "metadata_dst": "customer",
+          "metadata_edge_index": 2,
+          "metadata_task_type": "regression",
+          "metadata_feature_names": [
+            "src_entropy",
+            "dst_entropy",
+            "src_out_degree",
+            "src_in_degree",
+            "dst_out_degree",
+            "dst_in_degree",
+            "n_tables",
+            "n_fk_edges",
+            "log_avg_cardinality"
+          ],
+          "metadata_n_tables": 4,
+          "metadata_n_fk_edges": 3
+        }
+      ]
+    },
+    {
+      "dataset": "rel-amazon",
+      "examples": [
+        {
+          "input": "{\"src_table\": \"customer\", \"dst_table\": \"review\", \"src_entropy\": 0.932922, \"dst_entropy\": 0.856905, \"src_out_degree\": 1, \"src_in_degree\": 0, \"dst_out_degree\": 0, \"dst_in_degree\": 2, \"n_tables\": 3, \"n_fk_edges\": 2, \"log_avg_cardinality\": 0.877349}",
+          "output": "1.404518",
+          "predict_our_method": "1.088557",
+          "predict_baseline": "1.185124",
+          "metadata_row_index": 0,
+          "metadata_example_type": "fk_edge",
+          "metadata_src": "customer",
+          "metadata_dst": "review",
+          "metadata_edge_index": 0,
+          "metadata_task_type": "regression",
+          "metadata_feature_names": [
+            "src_entropy",
+            "dst_entropy",
+            "src_out_degree",
+            "src_in_degree",
+            "dst_out_degree",
+            "dst_in_degree",
+            "n_tables",
+            "n_fk_edges",
+            "log_avg_cardinality"
+          ],
+          "metadata_n_tables": 3,
+          "metadata_n_fk_edges": 2
+        },
+        {
+          "input": "{\"src_table\": \"product\", \"dst_table\": \"review\", \"src_entropy\": 0.682027, \"dst_entropy\": 0.856905, \"src_out_degree\": 1, \"src_in_degree\": 0, \"dst_out_degree\": 0, \"dst_in_degree\": 2, \"n_tables\": 3, \"n_fk_edges\": 2, \"log_avg_cardinality\": 1.313821}",
+          "output": "2.720363",
+          "predict_our_method": "2.072261",
+          "predict_baseline": "1.649352",
+          "metadata_row_index": 1,
+          "metadata_example_type": "fk_edge",
+          "metadata_src": "product",
+          "metadata_dst": "review",
+          "metadata_edge_index": 1,
+          "metadata_task_type": "regression",
+          "metadata_feature_names": [
+            "src_entropy",
+            "dst_entropy",
+            "src_out_degree",
+            "src_in_degree",
+            "dst_out_degree",
+            "dst_in_degree",
+            "n_tables",
+            "n_fk_edges",
+            "log_avg_cardinality"
+          ],
+          "metadata_n_tables": 3,
+          "metadata_n_fk_edges": 2
+        },
+        {
+          "input": "{\"table_name\": \"review\", \"out_degree\": 0, \"in_degree\": 2, \"n_tables\": 3, \"n_fk_edges\": 2, \"degree_ratio\": 0.0}",
+          "output": "0.856905",
+          "predict_our_method": "0.438279",
+          "predict_baseline": "0.823951",
+          "metadata_row_index": 2,
+          "metadata_example_type": "table_entropy",
+          "metadata_table_name": "review",
+          "metadata_table_index": 0,
+          "metadata_task_type": "regression",
+          "metadata_feature_names": [
+            "table_entropy",
+            "out_degree",
+            "in_degree",
+            "n_tables",
+            "n_fk_edges",
+            "degree_ratio"
+          ],
+          "metadata_n_tables": 3,
+          "metadata_n_fk_edges": 2
+        }
+      ]
+    },
+    {
+      "dataset": "rel-hm",
+      "examples": [
+        {
+          "input": "{\"src_table\": \"customer\", \"dst_table\": \"transactions\", \"src_entropy\": 0.429413, \"dst_entropy\": 0.403415, \"src_out_degree\": 1, \"src_in_degree\": 0, \"dst_out_degree\": 0, \"dst_in_degree\": 2, \"n_tables\": 3, \"n_fk_edges\": 2, \"log_avg_cardinality\": 0.968027}",
+          "output": "1.632744",
+          "predict_our_method": "1.200427",
+          "predict_baseline": "1.277789",
+          "metadata_row_index": 0,
+          "metadata_example_type": "fk_edge",
+          "metadata_src": "customer",
+          "metadata_dst": "transactions",
+          "metadata_edge_index": 0,
+          "metadata_task_type": "regression",
+          "metadata_feature_names": [
+            "src_entropy",
+            "dst_entropy",
+            "src_out_degree",
+            "src_in_degree",
+            "dst_out_degree",
+            "dst_in_degree",
+            "n_tables",
+            "n_fk_edges",
+            "log_avg_cardinality"
+          ],
+          "metadata_n_tables": 3,
+          "metadata_n_fk_edges": 2
+        },
+        {
+          "input": "{\"src_table\": \"article\", \"dst_table\": \"transactions\", \"src_entropy\": 0.773129, \"dst_entropy\": 0.403415, \"src_out_degree\": 1, \"src_in_degree\": 0, \"dst_out_degree\": 0, \"dst_in_degree\": 2, \"n_tables\": 3, \"n_fk_edges\": 2, \"log_avg_cardinality\": 2.568939}",
+          "output": "12.051968",
+          "predict_our_method": "1.811461",
+          "predict_baseline": "3.471594",
+          "metadata_row_index": 1,
+          "metadata_example_type": "fk_edge",
+          "metadata_src": "article",
+          "metadata_dst": "transactions",
+          "metadata_edge_index": 1,
+          "metadata_task_type": "regression",
+          "metadata_feature_names": [
+            "src_entropy",
+            "dst_entropy",
+            "src_out_degree",
+            "src_in_degree",
+            "dst_out_degree",
+            "dst_in_degree",
+            "n_tables",
+            "n_fk_edges",
+            "log_avg_cardinality"
+          ],
+          "metadata_n_tables": 3,
+          "metadata_n_fk_edges": 2
+        },
+        {
+          "input": "{\"table_name\": \"article\", \"out_degree\": 1, \"in_degree\": 0, \"n_tables\": 3, \"n_fk_edges\": 2, \"degree_ratio\": 1.0}",
+          "output": "0.773129",
+          "predict_our_method": "0.568036",
+          "predict_baseline": "0.535319",
+          "metadata_row_index": 2,
+          "metadata_example_type": "table_entropy",
+          "metadata_table_name": "article",
+          "metadata_table_index": 0,
+          "metadata_task_type": "regression",
+          "metadata_feature_names": [
+            "table_entropy",
+            "out_degree",
+            "in_degree",
+            "n_tables",
+            "n_fk_edges",
+            "degree_ratio"
+          ],
+          "metadata_n_tables": 3,
+          "metadata_n_fk_edges": 2
+        }
+      ]
+    },
+    {
+      "dataset": "rel-avito",
+      "examples": [
+        {
+          "input": "{\"src_table\": \"UserInfo\", \"dst_table\": \"PhoneRequestsStream\", \"src_entropy\": 0.529547, \"dst_entropy\": 0.0, \"src_out_degree\": 3, \"src_in_degree\": 0, \"dst_out_degree\": 0, \"dst_in_degree\": 2, \"n_tables\": 8, \"n_fk_edges\": 11, \"log_avg_cardinality\": 2.202157}",
+          "output": "8.044498",
+          "predict_our_method": "5e-06",
+          "predict_baseline": "2.836282",
+          "metadata_row_index": 0,
+          "metadata_example_type": "fk_edge",
+          "metadata_src": "UserInfo",
+          "metadata_dst": "PhoneRequestsStream",
+          "metadata_edge_index": 0,
+          "metadata_task_type": "regression",
+          "metadata_feature_names": [
+            "src_entropy",
+            "dst_entropy",
+            "src_out_degree",
+            "src_in_degree",
+            "dst_out_degree",
+            "dst_in_degree",
+            "n_tables",
+            "n_fk_edges",
+            "log_avg_cardinality"
+          ],
+          "metadata_n_tables": 8,
+          "metadata_n_fk_edges": 11
+        },
+        {
+          "input": "{\"src_table\": \"AdsInfo\", \"dst_table\": \"PhoneRequestsStream\", \"src_entropy\": 0.339806, \"dst_entropy\": 0.0, \"src_out_degree\": 3, \"src_in_degree\": 2, \"dst_out_degree\": 0, \"dst_in_degree\": 2, \"n_tables\": 8, \"n_fk_edges\": 11, \"log_avg_cardinality\": 0.779201}",
+          "output": "1.179730",
+          "predict_our_method": "3e-06",
+          "predict_baseline": "1.086154",
+          "metadata_row_index": 1,
+          "metadata_example_type": "fk_edge",
+          "metadata_src": "AdsInfo",
+          "metadata_dst": "PhoneRequestsStream",
+          "metadata_edge_index": 1,
+          "metadata_task_type": "regression",
+          "metadata_feature_names": [
+            "src_entropy",
+            "dst_entropy",
+            "src_out_degree",
+            "src_in_degree",
+            "dst_out_degree",
+            "dst_in_degree",
+            "n_tables",
+            "n_fk_edges",
+            "log_avg_cardinality"
+          ],
+          "metadata_n_tables": 8,
+          "metadata_n_fk_edges": 11
+        },
+        {
+          "input": "{\"src_table\": \"UserInfo\", \"dst_table\": \"VisitStream\", \"src_entropy\": 0.529547, \"dst_entropy\": 0.0, \"src_out_degree\": 3, \"src_in_degree\": 0, \"dst_out_degree\": 0, \"dst_in_degree\": 2, \"n_tables\": 8, \"n_fk_edges\": 11, \"log_avg_cardinality\": 2.329707}",
+          "output": "9.274932",
+          "predict_our_method": "6e-06",
+          "predict_baseline": "3.045477",
+          "metadata_row_index": 2,
+          "metadata_example_type": "fk_edge",
+          "metadata_src": "UserInfo",
+          "metadata_dst": "VisitStream",
+          "metadata_edge_index": 2,
+          "metadata_task_type": "regression",
+          "metadata_feature_names": [
+            "src_entropy",
+            "dst_entropy",
+            "src_out_degree",
+            "src_in_degree",
+            "dst_out_degree",
+            "dst_in_degree",
+            "n_tables",
+            "n_fk_edges",
+            "log_avg_cardinality"
+          ],
+          "metadata_n_tables": 8,
+          "metadata_n_fk_edges": 11
+        }
+      ]
+    }
+  ],
+  "exp2_meta": {
+    "hyperparameters": {
+      "hidden_dim": 64,
+      "num_layers": 2,
+      "epochs": 20,
+      "lr": 0.001,
+      "batch_size": 512,
+      "num_neighbors": [
+        32,
+        32
+      ],
+      "seed": 42
+    },
+    "rpm_analysis": {
+      "all_databases_ranked": [
+        {
+          "database": "rel-f1",
+          "R0_rel": 0.0,
+          "regime": "subcritical",
+          "keystone_table": "qualifying"
+        },
+        {
+          "database": "rel-event",
+          "R0_rel": 0.0,
+          "regime": "subcritical",
+          "keystone_table": "event_attendees"
+        },
+        {
+          "database": "rel-trial",
+          "R0_rel": 0.0,
+          "regime": "subcritical",
+          "keystone_table": "outcome_analyses"
+        },
+        {
+          "database": "rel-ratebeer",
+          "R0_rel": 0.0,
+          "regime": "subcritical",
+          "keystone_table": "beer_ratings"
+        },
+        {
+          "database": "rel-arxiv",
+          "R0_rel": 0.0,
+          "regime": "subcritical",
+          "keystone_table": "paperCategories"
+        },
+        {
+          "database": "rel-salt",
+          "R0_rel": 0.0,
+          "regime": "subcritical",
+          "keystone_table": "salesdocumentitem"
+        },
+        {
+          "database": "rel-amazon",
+          "R0_rel": 0.0,
+          "regime": "subcritical",
+          "keystone_table": "review"
+        },
+        {
+          "database": "rel-hm",
+          "R0_rel": 0.0,
+          "regime": "subcritical",
+          "keystone_table": "transactions"
+        },
+        {
+          "database": "rel-avito",
+          "R0_rel": 0.0,
+          "regime": "subcritical",
+          "keystone_table": "SearchStream"
+        },
+        {
+          "database": "rel-stack",
+          "R0_rel": 1.199748,
+          "regime": "supercritical",
+          "keystone_table": "comments"
+        }
+      ],
+      "selected_databases": [
+        "rel-f1",
+        "rel-ratebeer",
+        "rel-trial"
+      ],
+      "note": "9/10 databases have R0_rel=0 (DAG FK structure \u2192 nilpotent RPM). CNMP weights derived from Leontief inverse column sums for these. rel-stack has R0_rel>0 due to FK cycles."
+    },
+    "per_database_rpm": {
+      "rel-f1": {
+        "R0_rel": 0.0,
+        "tables": [
+          "circuits",
+          "constructor_results",
+          "constructor_standings",
+          "constructors",
+          "drivers",
+          "qualifying",
+          "races",
+          "results",
+          "standings"
+        ],
+        "eigenvector": {
+          "circuits": 0.068726,
+          "constructor_results": 0.850086,
+          "constructor_standings": 1.124458,
+          "constructors": 0.068726,
+          "drivers": 0.068726,
+          "qualifying": 3.023849,
+          "races": 0.312523,
+          "results": 2.356963,
+          "standings": 1.125942
+        },
+        "keystone_table": "qualifying",
+        "cnmp_weights": {
+          "circuits": 14.5505,
+          "constructor_results": 1.1764,
+          "constructor_standings": 0.8893,
+          "constructors": 14.5505,
+          "drivers": 14.5505,
+          "qualifying": 0.3307,
+          "races": 3.1998,
+          "results": 0.4243,
+          "standings": 0.8881
+        },
+        "is_degenerate": true
+      },
+      "rel-ratebeer": {
+        "R0_rel": 0.0,
+        "tables": [
+          "availability",
+          "beer_ratings",
+          "beer_styles",
+          "beer_upcs",
+          "beers",
+          "brewers",
+          "countries",
+          "favorites",
+          "place_ratings",
+          "place_types",
+          "places",
+          "states",
+          "users"
+        ],
+        "eigenvector": {
+          "availability": 2.144609,
+          "beer_ratings": 5.393955,
+          "beer_styles": 0.003274,
+          "beer_upcs": 2.209472,
+          "beers": 1.06727,
+          "brewers": 0.358063,
+          "countries": 0.003274,
+          "favorites": 0.003278,
+          "place_ratings": 1.35504,
+          "place_types": 0.003274,
+          "places": 0.43976,
+          "states": 0.015454,
+          "users": 0.003274
+        },
+        "keystone_table": "beer_ratings",
+        "cnmp_weights": {
+          "availability": 0.4663,
+          "beer_ratings": 0.1854,
+          "beer_styles": 20.0,
+          "beer_upcs": 0.4526,
+          "beers": 0.937,
+          "brewers": 2.7928,
+          "countries": 20.0,
+          "favorites": 20.0,
+          "place_ratings": 0.738,
+          "place_types": 20.0,
+          "places": 2.274,
+          "states": 20.0,
+          "users": 20.0
+        },
+        "is_degenerate": true
+      },
+      "rel-trial": {
+        "R0_rel": 0.0,
+        "tables": [
+          "conditions",
+          "conditions_studies",
+          "designs",
+          "drop_withdrawals",
+          "eligibilities",
+          "facilities",
+          "facilities_studies",
+          "interventions",
+          "interventions_studies",
+          "outcome_analyses",
+          "outcomes",
+          "reported_event_totals",
+          "sponsors",
+          "sponsors_studies",
+          "studies"
+        ],
+        "eigenvector": {
+          "conditions": 0.411477,
+          "conditions_studies": 0.411482,
+          "designs": 0.744348,
+          "drop_withdrawals": 1.170555,
+          "eligibilities": 0.868781,
+          "facilities": 0.411477,
+          "facilities_studies": 0.411479,
+          "interventions": 0.411477,
+          "interventions_studies": 0.411481,
+          "outcome_analyses": 3.05602,
+          "outcomes": 1.921167,
+          "reported_event_totals": 1.341715,
+          "sponsors": 0.411477,
+          "sponsors_studies": 2.605587,
+          "studies": 0.411477
+        },
+        "keystone_table": "outcome_analyses",
+        "cnmp_weights": {
+          "conditions": 2.4303,
+          "conditions_studies": 2.4302,
+          "designs": 1.3435,
+          "drop_withdrawals": 0.8543,
+          "eligibilities": 1.151,
+          "facilities": 2.4303,
+          "facilities_studies": 2.4303,
+          "interventions": 2.4303,
+          "interventions_studies": 2.4302,
+          "outcome_analyses": 0.3272,
+          "outcomes": 0.5205,
+          "reported_event_totals": 0.7453,
+          "sponsors": 2.4303,
+          "sponsors_studies": 0.3838,
+          "studies": 2.4303
+        },
+        "is_degenerate": true
+      }
+    },
+    "experiment_results": [
+      {
+        "database": "rel-f1",
+        "task": "driver-dnf",
+        "R0_rel": 0.0,
+        "regime": "subcritical",
+        "primary_metric": "roc_auc",
+        "baseline_best_val": 0.747991,
+        "cnmp_best_val": 0.756372,
+        "relative_delta_pct": 1.1205,
+        "cnmp_improved": true,
+        "meets_3pct_threshold": false,
+        "verdict": "PARTIAL"
+      },
+      {
+        "database": "rel-trial",
+        "task": "study-outcome",
+        "R0_rel": 0.0,
+        "regime": "subcritical",
+        "primary_metric": "roc_auc",
+        "baseline_best_val": 0.649377,
+        "cnmp_best_val": 0.659143,
+        "relative_delta_pct": 1.5039,
+        "cnmp_improved": true,
+        "meets_3pct_threshold": false,
+        "verdict": "PARTIAL"
+      }
+    ]
+  }
+}

@@ -1,0 +1,318 @@
+{
+  "metadata": {
+    "experiment": "Relational Propagation Criticality: RPM Construction & Hypothesis Testing",
+    "method_description": "Bidirectional entropy-weighted RPM: for each FK edge src\u2192dst with cardinality C, RPM[src,dst]=sqrt(C)*H_dst/H_src (forward) and RPM[dst,src]=sqrt(C)*H_src/H_dst (backward). Justification: RelGNN passes messages bidirectionally.",
+    "baseline_description": "Directed unweighted cardinality matrix: RPM_base[src,dst]=sqrt(C) (forward only, no entropy weighting). For DAG FK schemas, \u03c1(RPM_base)=0 (nilpotent).",
+    "n_databases_total": 10,
+    "n_databases_v1": 7,
+    "v1_databases": [
+      "rel-amazon",
+      "rel-f1",
+      "rel-stack",
+      "rel-trial",
+      "rel-hm",
+      "rel-avito",
+      "rel-event"
+    ],
+    "excluded_databases": [
+      "rel-mimic (BigQuery credentials required)"
+    ],
+    "rpm_analysis_summary": {
+      "r0_values": {
+        "rel-f1": 25.313473698961605,
+        "rel-stack": 6.724055659189418,
+        "rel-event": 6.298459181223223,
+        "rel-trial": 10.711397235587082,
+        "rel-ratebeer": 131.32739699244763,
+        "rel-arxiv": 54.620089905407575,
+        "rel-salt": 6.674718719687245,
+        "rel-amazon": 2.0309803051728497,
+        "rel-hm": 3.6992853363859366,
+        "rel-avito": 151.56511274837027
+      },
+      "r0_baseline_values": {
+        "rel-f1": 0.0,
+        "rel-stack": 1.1997478901836003,
+        "rel-event": 0.0,
+        "rel-trial": 0.0,
+        "rel-ratebeer": 0.0,
+        "rel-arxiv": 0.0,
+        "rel-salt": 0.0,
+        "rel-amazon": 0.0,
+        "rel-hm": 0.0,
+        "rel-avito": 0.0
+      },
+      "criticality_labels": {
+        "rel-f1": "supercritical",
+        "rel-stack": "supercritical",
+        "rel-event": "supercritical",
+        "rel-trial": "supercritical",
+        "rel-ratebeer": "supercritical",
+        "rel-arxiv": "supercritical",
+        "rel-salt": "supercritical",
+        "rel-amazon": "supercritical",
+        "rel-hm": "supercritical",
+        "rel-avito": "supercritical"
+      },
+      "subcritical_databases": [],
+      "supercritical_databases": [
+        "rel-f1",
+        "rel-stack",
+        "rel-event",
+        "rel-trial",
+        "rel-ratebeer",
+        "rel-arxiv",
+        "rel-salt",
+        "rel-amazon",
+        "rel-hm",
+        "rel-avito"
+      ],
+      "keystone_tables": {
+        "rel-f1": "constructors",
+        "rel-stack": "posts",
+        "rel-event": "event_attendees",
+        "rel-trial": "conditions",
+        "rel-ratebeer": "place_types",
+        "rel-arxiv": "categories",
+        "rel-salt": "salesdocumentitem",
+        "rel-amazon": "review",
+        "rel-hm": "article",
+        "rel-avito": "Category"
+      }
+    },
+    "correlation_analysis": {
+      "databases_ordered": [
+        "rel-amazon",
+        "rel-f1",
+        "rel-stack",
+        "rel-trial",
+        "rel-hm",
+        "rel-avito",
+        "rel-event"
+      ],
+      "r0_vector": [
+        2.0309803051728497,
+        25.313473698961605,
+        6.724055659189418,
+        10.711397235587082,
+        3.6992853363859366,
+        151.56511274837027,
+        6.298459181223223
+      ],
+      "r0_baseline_vector": [
+        0.0,
+        0.0,
+        1.1997478901836003,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normalized_perf_vector": [
+        -0.7611142672905267,
+        0.3492156688910944,
+        1.04452181253288,
+        0.1195154206462092,
+        -0.2949769672219491,
+        -0.618455274889657,
+        0.6062395665631438
+      ],
+      "max_join_depth_vector": [
+        1,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2
+      ],
+      "n_samples": 7,
+      "spearman_r0_vs_perf": {
+        "rho": 0.1785714285714286,
+        "p_value": 0.7016579425162727
+      },
+      "spearman_r0_baseline_vs_perf": {
+        "rho": 0.6123724356957946,
+        "p_value": 0.14381080871160382
+      },
+      "spearman_maxdepth_vs_perf": {
+        "rho": 0.6324555320336758,
+        "p_value": 0.12746400815811626
+      },
+      "significance_note": "n=7: |rho|>=0.786 required for p<0.05 two-tailed. |rho|>=0.5 treated as directional support (PARTIAL).",
+      "criterion_a_verdict": "DISCONFIRM",
+      "r0_advantage_over_baseline": -0.433801007124366
+    },
+    "depth_analysis": {
+      "subcritical_databases": [],
+      "predicted_effective_depth_map": {},
+      "max_join_depth_map": {},
+      "spearman_predicted_vs_maxdepth": {
+        "rho": null,
+        "p_value": null
+      },
+      "criterion_b_verdict": "CANNOT_EVALUATE",
+      "criterion_b_details": "No empirical GNN depth training results in dependency data. Structural analysis only: predicted effective depth 1/(1-rho) vs max_join_depth."
+    },
+    "relgnn_gain_analysis": {
+      "subcritical_group": {
+        "databases": [],
+        "mean_gain_pct": null,
+        "individual_gains": []
+      },
+      "supercritical_group": {
+        "databases": [
+          "rel-amazon",
+          "rel-f1",
+          "rel-stack",
+          "rel-trial",
+          "rel-hm",
+          "rel-avito",
+          "rel-event"
+        ],
+        "mean_gain_pct": 4.982993197278911,
+        "individual_gains": [
+          {
+            "rel-amazon": 3.7142857142857144
+          },
+          {
+            "rel-f1": 7.666666666666667
+          },
+          {
+            "rel-stack": 3.6
+          },
+          {
+            "rel-trial": 6.4
+          },
+          {
+            "rel-hm": 2.0
+          },
+          {
+            "rel-avito": 5.5
+          },
+          {
+            "rel-event": 6.0
+          }
+        ]
+      },
+      "baseline_subcritical_group": {
+        "databases": [
+          "rel-amazon",
+          "rel-f1",
+          "rel-trial",
+          "rel-hm",
+          "rel-avito",
+          "rel-event"
+        ],
+        "mean_gain_pct": 5.213492063492064
+      },
+      "baseline_supercritical_group": {
+        "databases": [
+          "rel-stack"
+        ],
+        "mean_gain_pct": 3.6
+      },
+      "direction_supercrit_higher": false,
+      "mann_whitney_u": {
+        "statistic": null,
+        "p_value": null
+      },
+      "spearman_fallback": {
+        "note": "Only one criticality class; using Spearman(R0^rel, gain_pct) instead.",
+        "rho": 0.5714285714285715,
+        "p_value": 0.18020198891152767
+      },
+      "criterion_c_verdict": "CANNOT_EVALUATE"
+    },
+    "overall_verdict": "DISCONFIRM",
+    "overall_verdict_details": "Criteria: (a) R0^rel-performance Spearman \u2192 DISCONFIRM (rho=0.179, p=0.702); (b) Depth prediction \u2192 CANNOT_EVALUATE (no empirical GNN depth data); (c) Subcrit/supercrit gain split \u2192 CANNOT_EVALUATE.",
+    "method_vs_baseline": {
+      "our_method_spearman_r0_perf": 0.1785714285714286,
+      "baseline_spearman_r0_perf": 0.6123724356957946,
+      "advantage": -0.433801007124366,
+      "interpretation": "Positive advantage means our entropy-weighted bidirectional R0^rel correlates better with RelGNN performance than the baseline."
+    }
+  },
+  "datasets": [
+    {
+      "dataset": "rel-f1",
+      "examples": [
+        {
+          "input": "{\"src_table\": \"circuits\", \"dst_table\": \"races\", \"src_entropy\": 0.858048, \"dst_entropy\": 0.804949, \"src_out_degree\": 1, \"src_in_degree\": 0, \"dst_out_degree\": 5, \"dst_in_degree\": 1, \"n_tables\": 9, \"n_fk_edges\": 13, \"log_avg_cardinality\": 2.727768}",
+          "output": "14.298701",
+          "predict_our_method": "3.547358",
+          "predict_baseline": "3.781362",
+          "metadata_row_index": 0,
+          "metadata_example_type": "fk_edge",
+          "metadata_src": "circuits",
+          "metadata_dst": "races",
+          "metadata_edge_index": 0,
+          "metadata_task_type": "regression",
+          "metadata_feature_names": [
+            "src_entropy",
+            "dst_entropy",
+            "src_out_degree",
+            "src_in_degree",
+            "dst_out_degree",
+            "dst_in_degree",
+            "n_tables",
+            "n_fk_edges",
+            "log_avg_cardinality"
+          ],
+          "metadata_n_tables": 9,
+          "metadata_n_fk_edges": 13
+        },
+        {
+          "input": "{\"src_table\": \"races\", \"dst_table\": \"constructor_standings\", \"src_entropy\": 0.804949, \"dst_entropy\": 0.504095, \"src_out_degree\": 5, \"src_in_degree\": 1, \"dst_out_degree\": 0, \"dst_in_degree\": 2, \"n_tables\": 9, \"n_fk_edges\": 13, \"log_avg_cardinality\": 2.617971}",
+          "output": "12.707887",
+          "predict_our_method": "2.232445",
+          "predict_baseline": "3.564812",
+          "metadata_row_index": 1,
+          "metadata_example_type": "fk_edge",
+          "metadata_src": "races",
+          "metadata_dst": "constructor_standings",
+          "metadata_edge_index": 1,
+          "metadata_task_type": "regression",
+          "metadata_feature_names": [
+            "src_entropy",
+            "dst_entropy",
+            "src_out_degree",
+            "src_in_degree",
+            "dst_out_degree",
+            "dst_in_degree",
+            "n_tables",
+            "n_fk_edges",
+            "log_avg_cardinality"
+          ],
+          "metadata_n_tables": 9,
+          "metadata_n_fk_edges": 13
+        },
+        {
+          "input": "{\"src_table\": \"constructors\", \"dst_table\": \"constructor_standings\", \"src_entropy\": 0.876649, \"dst_entropy\": 0.504095, \"src_out_degree\": 4, \"src_in_degree\": 0, \"dst_out_degree\": 0, \"dst_in_degree\": 2, \"n_tables\": 9, \"n_fk_edges\": 13, \"log_avg_cardinality\": 4.419825}",
+          "output": "82.081761",
+          "predict_our_method": "5.209667",
+          "predict_baseline": "9.059899",
+          "metadata_row_index": 2,
+          "metadata_example_type": "fk_edge",
+          "metadata_src": "constructors",
+          "metadata_dst": "constructor_standings",
+          "metadata_edge_index": 2,
+          "metadata_task_type": "regression",
+          "metadata_feature_names": [
+            "src_entropy",
+            "dst_entropy",
+            "src_out_degree",
+            "src_in_degree",
+            "dst_out_degree",
+            "dst_in_degree",
+            "n_tables",
+            "n_fk_edges",
+            "log_avg_cardinality"
+          ],
+          "metadata_n_tables": 9,
+          "metadata_n_fk_edges": 13
+        }
+      ]
+    }
+  ]
+}

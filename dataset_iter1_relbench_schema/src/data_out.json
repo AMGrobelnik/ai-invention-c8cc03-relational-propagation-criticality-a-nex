@@ -1,0 +1,731 @@
+{
+  "rel-f1": {
+    "tables": [
+      "races",
+      "drivers",
+      "constructor_standings",
+      "standings",
+      "constructors",
+      "constructor_results",
+      "circuits",
+      "qualifying",
+      "results"
+    ],
+    "fk_edges": [
+      {
+        "src": "circuits",
+        "dst": "races",
+        "avg_cardinality": 14.2987012987013
+      },
+      {
+        "src": "races",
+        "dst": "constructor_standings",
+        "avg_cardinality": 12.7078870496592
+      },
+      {
+        "src": "constructors",
+        "dst": "constructor_standings",
+        "avg_cardinality": 82.08176100628931
+      },
+      {
+        "src": "races",
+        "dst": "standings",
+        "avg_cardinality": 31.277726856095324
+      },
+      {
+        "src": "drivers",
+        "dst": "standings",
+        "avg_cardinality": 40.14588235294118
+      },
+      {
+        "src": "races",
+        "dst": "constructor_results",
+        "avg_cardinality": 11.955252918287938
+      },
+      {
+        "src": "constructors",
+        "dst": "constructor_results",
+        "avg_cardinality": 70.22857142857143
+      },
+      {
+        "src": "races",
+        "dst": "qualifying",
+        "avg_cardinality": 21.33695652173913
+      },
+      {
+        "src": "drivers",
+        "dst": "qualifying",
+        "avg_cardinality": 58.42261904761905
+      },
+      {
+        "src": "constructors",
+        "dst": "qualifying",
+        "avg_cardinality": 213.3695652173913
+      },
+      {
+        "src": "races",
+        "dst": "results",
+        "avg_cardinality": 23.904674610449128
+      },
+      {
+        "src": "drivers",
+        "dst": "results",
+        "avg_cardinality": 30.43173862310385
+      },
+      {
+        "src": "constructors",
+        "dst": "results",
+        "avg_cardinality": 124.19047619047619
+      }
+    ],
+    "table_entropy": {
+      "races": 0.8049489790556421,
+      "drivers": 0.8038037405979942,
+      "constructor_standings": 0.5040945184409492,
+      "standings": 0.389671413962019,
+      "constructors": 0.8766487173586764,
+      "constructor_results": 0.3907936806759308,
+      "circuits": 0.8580476609854065,
+      "qualifying": 0.8226748601772819,
+      "results": 0.7054657593333025
+    },
+    "metadata": {
+      "n_tables": 9,
+      "n_fk_edges": 13,
+      "entropy_sample_size": 50000,
+      "cardinality_sample_size": 500000
+    }
+  },
+  "rel-stack": {
+    "tables": [
+      "comments",
+      "badges",
+      "postLinks",
+      "postHistory",
+      "votes",
+      "users",
+      "posts"
+    ],
+    "fk_edges": [
+      {
+        "src": "users",
+        "dst": "comments",
+        "avg_cardinality": 8.841831874472025
+      },
+      {
+        "src": "posts",
+        "dst": "comments",
+        "avg_cardinality": 2.459407479550027
+      },
+      {
+        "src": "users",
+        "dst": "badges",
+        "avg_cardinality": 3.034238345490515
+      },
+      {
+        "src": "posts",
+        "dst": "postLinks",
+        "avg_cardinality": 2.405431764079256
+      },
+      {
+        "src": "posts",
+        "dst": "postHistory",
+        "avg_cardinality": 1.8314548711205207
+      },
+      {
+        "src": "users",
+        "dst": "postHistory",
+        "avg_cardinality": 5.657890608974745
+      },
+      {
+        "src": "posts",
+        "dst": "votes",
+        "avg_cardinality": 2.2699145808502186
+      },
+      {
+        "src": "users",
+        "dst": "votes",
+        "avg_cardinality": 1.503858024691358
+      },
+      {
+        "src": "users",
+        "dst": "posts",
+        "avg_cardinality": 3.8622349948176766
+      },
+      {
+        "src": "posts",
+        "dst": "posts",
+        "avg_cardinality": 1.4393949051352328
+      }
+    ],
+    "table_entropy": {
+      "comments": 0.8426804711795909,
+      "badges": 0.3562502028466014,
+      "postLinks": 0.0,
+      "postHistory": 0.7824850066312236,
+      "votes": 0.0,
+      "users": 0.7681003990492643,
+      "posts": 0.9240120158335096
+    },
+    "metadata": {
+      "n_tables": 7,
+      "n_fk_edges": 10,
+      "entropy_sample_size": 50000,
+      "cardinality_sample_size": 500000
+    }
+  },
+  "rel-event": {
+    "tables": [
+      "event_interest",
+      "user_friends",
+      "users",
+      "event_attendees",
+      "events"
+    ],
+    "fk_edges": [
+      {
+        "src": "events",
+        "dst": "event_interest",
+        "avg_cardinality": 1.740673750847841
+      },
+      {
+        "src": "users",
+        "dst": "event_interest",
+        "avg_cardinality": 7.570304818092429
+      },
+      {
+        "src": "users",
+        "dst": "user_friends",
+        "avg_cardinality": 7.911221863280513
+      },
+      {
+        "src": "events",
+        "dst": "event_attendees",
+        "avg_cardinality": 24.194539083033195
+      },
+      {
+        "src": "users",
+        "dst": "event_attendees",
+        "avg_cardinality": 1.8348680171884593
+      },
+      {
+        "src": "users",
+        "dst": "events",
+        "avg_cardinality": 1.3175675675675675
+      }
+    ],
+    "table_entropy": {
+      "event_interest": 0.4345266531326561,
+      "user_friends": 0.9999428603168747,
+      "users": 0.6325492539162056,
+      "event_attendees": 0.7225267223296845,
+      "events": 0.20268986680373519
+    },
+    "metadata": {
+      "n_tables": 5,
+      "n_fk_edges": 6,
+      "entropy_sample_size": 50000,
+      "cardinality_sample_size": 500000
+    }
+  },
+  "rel-trial": {
+    "tables": [
+      "designs",
+      "eligibilities",
+      "studies",
+      "drop_withdrawals",
+      "conditions_studies",
+      "sponsors",
+      "outcomes",
+      "reported_event_totals",
+      "facilities_studies",
+      "conditions",
+      "sponsors_studies",
+      "outcome_analyses",
+      "interventions_studies",
+      "facilities",
+      "interventions"
+    ],
+    "fk_edges": [
+      {
+        "src": "studies",
+        "dst": "designs",
+        "avg_cardinality": 1.0
+      },
+      {
+        "src": "studies",
+        "dst": "eligibilities",
+        "avg_cardinality": 1.0
+      },
+      {
+        "src": "studies",
+        "dst": "drop_withdrawals",
+        "avg_cardinality": 12.156038740652852
+      },
+      {
+        "src": "studies",
+        "dst": "conditions_studies",
+        "avg_cardinality": 1.994083965146543
+      },
+      {
+        "src": "conditions",
+        "dst": "conditions_studies",
+        "avg_cardinality": 110.88421847470426
+      },
+      {
+        "src": "studies",
+        "dst": "outcomes",
+        "avg_cardinality": 8.008835435808711
+      },
+      {
+        "src": "studies",
+        "dst": "reported_event_totals",
+        "avg_cardinality": 7.332440220413528
+      },
+      {
+        "src": "studies",
+        "dst": "facilities_studies",
+        "avg_cardinality": 4.738572931375987
+      },
+      {
+        "src": "facilities",
+        "dst": "facilities_studies",
+        "avg_cardinality": 3.0467926413864124
+      },
+      {
+        "src": "studies",
+        "dst": "sponsors_studies",
+        "avg_cardinality": 1.555915946697906
+      },
+      {
+        "src": "sponsors",
+        "dst": "sponsors_studies",
+        "avg_cardinality": 7.982832779249075
+      },
+      {
+        "src": "studies",
+        "dst": "outcome_analyses",
+        "avg_cardinality": 12.428313223584583
+      },
+      {
+        "src": "outcomes",
+        "dst": "outcome_analyses",
+        "avg_cardinality": 2.397226069668617
+      },
+      {
+        "src": "studies",
+        "dst": "interventions_studies",
+        "avg_cardinality": 1.8930948769801146
+      },
+      {
+        "src": "interventions",
+        "dst": "interventions_studies",
+        "avg_cardinality": 51.91738879260543
+      }
+    ],
+    "table_entropy": {
+      "designs": 0.4896686228920714,
+      "eligibilities": 0.6727151724113192,
+      "studies": 0.6053005762848573,
+      "drop_withdrawals": 0.32027029945447727,
+      "conditions_studies": 0.0,
+      "sponsors": 0.7828580559995624,
+      "outcomes": 0.7847464290974231,
+      "reported_event_totals": 0.5053539770096106,
+      "facilities_studies": 0.0,
+      "conditions": 0.9999999999999997,
+      "sponsors_studies": 0.9404699470127669,
+      "outcome_analyses": 0.42743794162828724,
+      "interventions_studies": 0.0,
+      "facilities": 0.8066781977855116,
+      "interventions": 1.0
+    },
+    "metadata": {
+      "n_tables": 15,
+      "n_fk_edges": 15,
+      "entropy_sample_size": 50000,
+      "cardinality_sample_size": 500000
+    }
+  },
+  "rel-ratebeer": {
+    "tables": [
+      "countries",
+      "states",
+      "availability",
+      "beer_upcs",
+      "place_types",
+      "place_ratings",
+      "brewers",
+      "favorites",
+      "users",
+      "beers",
+      "beer_ratings",
+      "beer_styles",
+      "places"
+    ],
+    "fk_edges": [
+      {
+        "src": "countries",
+        "dst": "states",
+        "avg_cardinality": 23.0
+      },
+      {
+        "src": "beers",
+        "dst": "availability",
+        "avg_cardinality": 1.5570377245905986
+      },
+      {
+        "src": "places",
+        "dst": "availability",
+        "avg_cardinality": 10.795235826584088
+      },
+      {
+        "src": "countries",
+        "dst": "availability",
+        "avg_cardinality": 1057.873873873874
+      },
+      {
+        "src": "users",
+        "dst": "availability",
+        "avg_cardinality": 114.41951219512195
+      },
+      {
+        "src": "beers",
+        "dst": "beer_upcs",
+        "avg_cardinality": 1.19847543620839
+      },
+      {
+        "src": "places",
+        "dst": "place_ratings",
+        "avg_cardinality": 5.560054802861927
+      },
+      {
+        "src": "users",
+        "dst": "place_ratings",
+        "avg_cardinality": 13.682405108194395
+      },
+      {
+        "src": "countries",
+        "dst": "brewers",
+        "avg_cardinality": 218.3930131004367
+      },
+      {
+        "src": "states",
+        "dst": "brewers",
+        "avg_cardinality": 81.72058823529412
+      },
+      {
+        "src": "place_types",
+        "dst": "brewers",
+        "avg_cardinality": 5495.625
+      },
+      {
+        "src": "users",
+        "dst": "favorites",
+        "avg_cardinality": 7.315722360077199
+      },
+      {
+        "src": "beers",
+        "dst": "favorites",
+        "avg_cardinality": 3.29034008122268
+      },
+      {
+        "src": "brewers",
+        "dst": "beers",
+        "avg_cardinality": 11.990120141003812
+      },
+      {
+        "src": "beer_styles",
+        "dst": "beers",
+        "avg_cardinality": 3401.360544217687
+      },
+      {
+        "src": "users",
+        "dst": "beer_ratings",
+        "avg_cardinality": 12.26001029840865
+      },
+      {
+        "src": "beers",
+        "dst": "beer_ratings",
+        "avg_cardinality": 2.521174773829815
+      },
+      {
+        "src": "availability",
+        "dst": "beer_ratings",
+        "avg_cardinality": 1.0
+      },
+      {
+        "src": "states",
+        "dst": "places",
+        "avg_cardinality": 147.61749571183535
+      },
+      {
+        "src": "place_types",
+        "dst": "places",
+        "avg_cardinality": 10757.0
+      },
+      {
+        "src": "countries",
+        "dst": "places",
+        "avg_cardinality": 419.8048780487805
+      }
+    ],
+    "table_entropy": {
+      "countries": 0.9028598653430837,
+      "states": 0.7002890234866942,
+      "availability": 0.43235171057959415,
+      "beer_upcs": 0.9974285287877594,
+      "place_types": 1.0,
+      "place_ratings": 0.8244351187202036,
+      "brewers": 0.7155542617034173,
+      "favorites": 0.0,
+      "users": 0.6258208584943711,
+      "beers": 0.5282341876166949,
+      "beer_ratings": 0.6584627026620946,
+      "beer_styles": 0.6782988626341047,
+      "places": 0.6399806497460833
+    },
+    "metadata": {
+      "n_tables": 13,
+      "n_fk_edges": 21,
+      "entropy_sample_size": 50000,
+      "cardinality_sample_size": 500000
+    }
+  },
+  "rel-arxiv": {
+    "tables": [
+      "paperAuthors",
+      "citations",
+      "categories",
+      "paperCategories",
+      "papers",
+      "authors"
+    ],
+    "fk_edges": [
+      {
+        "src": "papers",
+        "dst": "paperAuthors",
+        "avg_cardinality": 3.4860939711490864
+      },
+      {
+        "src": "authors",
+        "dst": "paperAuthors",
+        "avg_cardinality": 3.8271066308449484
+      },
+      {
+        "src": "papers",
+        "dst": "citations",
+        "avg_cardinality": 3.899123927562342
+      },
+      {
+        "src": "papers",
+        "dst": "paperCategories",
+        "avg_cardinality": 1.4084162912367388
+      },
+      {
+        "src": "categories",
+        "dst": "paperCategories",
+        "avg_cardinality": 2981.9423076923076
+      }
+    ],
+    "table_entropy": {
+      "paperAuthors": 0.0,
+      "citations": 0.0,
+      "categories": 0.9943423990192393,
+      "paperCategories": 0.0,
+      "papers": 0.9999998214912248,
+      "authors": 0.999100732676716
+    },
+    "metadata": {
+      "n_tables": 6,
+      "n_fk_edges": 5,
+      "entropy_sample_size": 50000,
+      "cardinality_sample_size": 500000
+    }
+  },
+  "rel-salt": {
+    "tables": [
+      "salesdocumentitem",
+      "customer",
+      "address",
+      "salesdocument"
+    ],
+    "fk_edges": [
+      {
+        "src": "salesdocument",
+        "dst": "salesdocumentitem",
+        "avg_cardinality": 2.3924360741080997
+      },
+      {
+        "src": "customer",
+        "dst": "salesdocumentitem",
+        "avg_cardinality": 41.21313415410533
+      },
+      {
+        "src": "address",
+        "dst": "customer",
+        "avg_cardinality": 1.0
+      }
+    ],
+    "table_entropy": {
+      "salesdocumentitem": 0.5695426782951368,
+      "customer": 0.0,
+      "address": 0.41588345323354453,
+      "salesdocument": 0.38636342082298464
+    },
+    "metadata": {
+      "n_tables": 4,
+      "n_fk_edges": 3,
+      "entropy_sample_size": 50000,
+      "cardinality_sample_size": 500000
+    }
+  },
+  "rel-amazon": {
+    "tables": [
+      "review",
+      "customer",
+      "product"
+    ],
+    "fk_edges": [
+      {
+        "src": "customer",
+        "dst": "review",
+        "avg_cardinality": 1.4045180536750619
+      },
+      {
+        "src": "product",
+        "dst": "review",
+        "avg_cardinality": 2.720363005239419
+      }
+    ],
+    "table_entropy": {
+      "review": 0.8569052420723576,
+      "customer": 0.9329224840512359,
+      "product": 0.6820265808945853
+    },
+    "metadata": {
+      "n_tables": 3,
+      "n_fk_edges": 2,
+      "entropy_sample_size": 50000,
+      "cardinality_sample_size": 500000
+    }
+  },
+  "rel-hm": {
+    "tables": [
+      "article",
+      "customer",
+      "transactions"
+    ],
+    "fk_edges": [
+      {
+        "src": "customer",
+        "dst": "transactions",
+        "avg_cardinality": 1.6327436951602212
+      },
+      {
+        "src": "article",
+        "dst": "transactions",
+        "avg_cardinality": 12.051968086388507
+      }
+    ],
+    "table_entropy": {
+      "article": 0.7731289650532406,
+      "customer": 0.42941291359697403,
+      "transactions": 0.40341515525954463
+    },
+    "metadata": {
+      "n_tables": 3,
+      "n_fk_edges": 2,
+      "entropy_sample_size": 50000,
+      "cardinality_sample_size": 500000
+    }
+  },
+  "rel-avito": {
+    "tables": [
+      "Category",
+      "PhoneRequestsStream",
+      "VisitStream",
+      "SearchStream",
+      "Location",
+      "UserInfo",
+      "SearchInfo",
+      "AdsInfo"
+    ],
+    "fk_edges": [
+      {
+        "src": "UserInfo",
+        "dst": "PhoneRequestsStream",
+        "avg_cardinality": 8.044498360306076
+      },
+      {
+        "src": "AdsInfo",
+        "dst": "PhoneRequestsStream",
+        "avg_cardinality": 1.1797302835730596
+      },
+      {
+        "src": "UserInfo",
+        "dst": "VisitStream",
+        "avg_cardinality": 9.27493246390312
+      },
+      {
+        "src": "AdsInfo",
+        "dst": "VisitStream",
+        "avg_cardinality": 1.0818425139466081
+      },
+      {
+        "src": "SearchInfo",
+        "dst": "SearchStream",
+        "avg_cardinality": 1.089946963074703
+      },
+      {
+        "src": "AdsInfo",
+        "dst": "SearchStream",
+        "avg_cardinality": 2.044939592484438
+      },
+      {
+        "src": "UserInfo",
+        "dst": "SearchInfo",
+        "avg_cardinality": 8.221064024644077
+      },
+      {
+        "src": "Location",
+        "dst": "SearchInfo",
+        "avg_cardinality": 325.94524119947846
+      },
+      {
+        "src": "Category",
+        "dst": "SearchInfo",
+        "avg_cardinality": 12820.51282051282
+      },
+      {
+        "src": "Location",
+        "dst": "AdsInfo",
+        "avg_cardinality": 202.51037006913378
+      },
+      {
+        "src": "Category",
+        "dst": "AdsInfo",
+        "avg_cardinality": 9615.346153846154
+      }
+    ],
+    "table_entropy": {
+      "Category": 0.7841602740260994,
+      "PhoneRequestsStream": 0.0,
+      "VisitStream": 0.0,
+      "SearchStream": 0.5094692058539616,
+      "Location": 0.10322287046122383,
+      "UserInfo": 0.5295473476772977,
+      "SearchInfo": 0.8936763066697158,
+      "AdsInfo": 0.3398057495472593
+    },
+    "metadata": {
+      "n_tables": 8,
+      "n_fk_edges": 11,
+      "entropy_sample_size": 50000,
+      "cardinality_sample_size": 500000
+    }
+  },
+  "rel-mimic": {
+    "error": "returncode=1"
+  }
+}

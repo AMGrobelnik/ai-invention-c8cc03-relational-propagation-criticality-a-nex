@@ -1,0 +1,231 @@
+{
+  "rel-f1": {
+    "tables": [
+      "races",
+      "drivers",
+      "constructor_standings",
+      "standings",
+      "constructors",
+      "constructor_results",
+      "circuits",
+      "qualifying",
+      "results"
+    ],
+    "fk_edges": [
+      {
+        "src": "circuits",
+        "dst": "races",
+        "avg_cardinality": 14.2987012987013
+      },
+      {
+        "src": "races",
+        "dst": "constructor_standings",
+        "avg_cardinality": 12.7078870496592
+      },
+      {
+        "src": "constructors",
+        "dst": "constructor_standings",
+        "avg_cardinality": 82.08176100628931
+      },
+      {
+        "src": "races",
+        "dst": "standings",
+        "avg_cardinality": 31.277726856095324
+      },
+      {
+        "src": "drivers",
+        "dst": "standings",
+        "avg_cardinality": 40.14588235294118
+      },
+      {
+        "src": "races",
+        "dst": "constructor_results",
+        "avg_cardinality": 11.955252918287938
+      },
+      {
+        "src": "constructors",
+        "dst": "constructor_results",
+        "avg_cardinality": 70.22857142857143
+      },
+      {
+        "src": "races",
+        "dst": "qualifying",
+        "avg_cardinality": 21.33695652173913
+      },
+      {
+        "src": "drivers",
+        "dst": "qualifying",
+        "avg_cardinality": 58.42261904761905
+      },
+      {
+        "src": "constructors",
+        "dst": "qualifying",
+        "avg_cardinality": 213.3695652173913
+      },
+      {
+        "src": "races",
+        "dst": "results",
+        "avg_cardinality": 23.904674610449128
+      },
+      {
+        "src": "drivers",
+        "dst": "results",
+        "avg_cardinality": 30.43173862310385
+      },
+      {
+        "src": "constructors",
+        "dst": "results",
+        "avg_cardinality": 124.19047619047619
+      }
+    ],
+    "table_entropy": {
+      "races": 0.8049489790556421,
+      "drivers": 0.8038037405979942,
+      "constructor_standings": 0.5040945184409492,
+      "standings": 0.389671413962019,
+      "constructors": 0.8766487173586764,
+      "constructor_results": 0.3907936806759308,
+      "circuits": 0.8580476609854065,
+      "qualifying": 0.8226748601772819,
+      "results": 0.7054657593333025
+    },
+    "metadata": {
+      "n_tables": 9,
+      "n_fk_edges": 13,
+      "entropy_sample_size": 50000,
+      "cardinality_sample_size": 500000
+    }
+  },
+  "rel-stack": {
+    "tables": [
+      "comments",
+      "badges",
+      "postLinks",
+      "postHistory",
+      "votes",
+      "users",
+      "posts"
+    ],
+    "fk_edges": [
+      {
+        "src": "users",
+        "dst": "comments",
+        "avg_cardinality": 8.841831874472025
+      },
+      {
+        "src": "posts",
+        "dst": "comments",
+        "avg_cardinality": 2.459407479550027
+      },
+      {
+        "src": "users",
+        "dst": "badges",
+        "avg_cardinality": 3.034238345490515
+      },
+      {
+        "src": "posts",
+        "dst": "postLinks",
+        "avg_cardinality": 2.405431764079256
+      },
+      {
+        "src": "posts",
+        "dst": "postHistory",
+        "avg_cardinality": 1.8314548711205207
+      },
+      {
+        "src": "users",
+        "dst": "postHistory",
+        "avg_cardinality": 5.657890608974745
+      },
+      {
+        "src": "posts",
+        "dst": "votes",
+        "avg_cardinality": 2.2699145808502186
+      },
+      {
+        "src": "users",
+        "dst": "votes",
+        "avg_cardinality": 1.503858024691358
+      },
+      {
+        "src": "users",
+        "dst": "posts",
+        "avg_cardinality": 3.8622349948176766
+      },
+      {
+        "src": "posts",
+        "dst": "posts",
+        "avg_cardinality": 1.4393949051352328
+      }
+    ],
+    "table_entropy": {
+      "comments": 0.8426804711795909,
+      "badges": 0.3562502028466014,
+      "postLinks": 0.0,
+      "postHistory": 0.7824850066312236,
+      "votes": 0.0,
+      "users": 0.7681003990492643,
+      "posts": 0.9240120158335096
+    },
+    "metadata": {
+      "n_tables": 7,
+      "n_fk_edges": 10,
+      "entropy_sample_size": 50000,
+      "cardinality_sample_size": 500000
+    }
+  },
+  "rel-event": {
+    "tables": [
+      "event_interest",
+      "user_friends",
+      "users",
+      "event_attendees",
+      "events"
+    ],
+    "fk_edges": [
+      {
+        "src": "events",
+        "dst": "event_interest",
+        "avg_cardinality": 1.740673750847841
+      },
+      {
+        "src": "users",
+        "dst": "event_interest",
+        "avg_cardinality": 7.570304818092429
+      },
+      {
+        "src": "users",
+        "dst": "user_friends",
+        "avg_cardinality": 7.911221863280513
+      },
+      {
+        "src": "events",
+        "dst": "event_attendees",
+        "avg_cardinality": 24.194539083033195
+      },
+      {
+        "src": "users",
+        "dst": "event_attendees",
+        "avg_cardinality": 1.8348680171884593
+      },
+      {
+        "src": "users",
+        "dst": "events",
+        "avg_cardinality": 1.3175675675675675
+      }
+    ],
+    "table_entropy": {
+      "event_interest": 0.4345266531326561,
+      "user_friends": 0.9999428603168747,
+      "users": 0.6325492539162056,
+      "event_attendees": 0.7225267223296845,
+      "events": 0.20268986680373519
+    },
+    "metadata": {
+      "n_tables": 5,
+      "n_fk_edges": 6,
+      "entropy_sample_size": 50000,
+      "cardinality_sample_size": 500000
+    }
+  }
+}

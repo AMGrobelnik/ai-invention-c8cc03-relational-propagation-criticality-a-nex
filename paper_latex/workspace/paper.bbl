@@ -1,0 +1,117 @@
+\begin{thebibliography}{15}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Alon and Yahav(2021)]{Alon2021}
+Uri Alon and Eran Yahav.
+\newblock On the bottleneck of graph neural networks and its practical
+  implications.
+\newblock In \emph{International Conference on Learning Representations}, 2021.
+
+\bibitem[Arroyo et~al.(2025)Arroyo, Gravina, Gutteridge, Barbero, Gallicchio,
+  Dong, Bronstein, and Vandergheynst]{Arroyo2025}
+Alvaro Arroyo, Alessio Gravina, Benjamin Gutteridge, Federico Barbero,
+  C.~Gallicchio, Xiaowen Dong, Michael~M. Bronstein, and Pierre Vandergheynst.
+\newblock On vanishing gradients, over-smoothing, and over-squashing in {GNNs}:
+  Bridging recurrent and graph learning.
+\newblock \emph{Advances in Neural Information Processing Systems}, 2025.
+\newblock \doi{10.48550/arXiv.2502.10818}.
+
+\bibitem[Chen et~al.(2025)Chen, Kanatsoulis, and Leskovec]{Chen2025}
+Tianlang Chen, Charilaos~I. Kanatsoulis, and J.~Leskovec.
+\newblock {RelGNN}: Composite message passing for relational deep learning.
+\newblock In \emph{International Conference on Machine Learning}, 2025.
+\newblock \doi{10.48550/arXiv.2502.06784}.
+
+\bibitem[Diekmann et~al.(1990)Diekmann, Heesterbeek, and Metz]{Diekmann1990}
+O.~Diekmann, J.~A.~P. Heesterbeek, and J.~A.~J. Metz.
+\newblock On the definition and the computation of the basic reproduction ratio
+  {$R_0$} in models for infectious diseases in heterogeneous populations.
+\newblock \emph{Journal of Mathematical Biology}, 28:\penalty0 365--382, 1990.
+\newblock \doi{10.1007/BF00178324}.
+
+\bibitem[Diekmann et~al.(2010)Diekmann, Heesterbeek, and Roberts]{Diekmann2010}
+O.~Diekmann, J.~A.~P. Heesterbeek, and M.~G. Roberts.
+\newblock The construction of next-generation matrices for compartmental
+  epidemic models.
+\newblock \emph{Journal of the Royal Society Interface}, 7:\penalty0 873--885,
+  2010.
+\newblock \doi{10.1098/rsif.2009.0386}.
+
+\bibitem[Fey et~al.(2024)Fey, Hu, Huang, Lenssen, Ranjan, Robinson, Ying, You,
+  and Leskovec]{Fey2023}
+Matthias Fey, Weihua Hu, Kexin Huang, J.~E. Lenssen, Rishabh Ranjan, Joshua
+  Robinson, Rex Ying, Jiaxuan You, and J.~Leskovec.
+\newblock Relational deep learning: Graph representation learning on relational
+  databases.
+\newblock In \emph{International Conference on Machine Learning}, 2024.
+\newblock \doi{10.48550/arXiv.2312.04615}.
+
+\bibitem[Giovanni et~al.(2023{\natexlab{a}})Giovanni, Giusti, Barbero, Luise,
+  Li{\`o}, and Bronstein]{DiGiovanni2023b}
+Francesco~Di Giovanni, Lorenzo Giusti, Federico Barbero, Giulia Luise, Pietro
+  Li{\`o}, and Michael~M. Bronstein.
+\newblock On over-squashing in message passing neural networks: The impact of
+  width, depth, and topology.
+\newblock In \emph{International Conference on Machine Learning},
+  2023{\natexlab{a}}.
+\newblock \doi{10.48550/arXiv.2302.02941}.
+
+\bibitem[Giovanni et~al.(2023{\natexlab{b}})Giovanni, Rusch, Bronstein, Deac,
+  Lackenby, Mishra, and Veli{\v{c}}kovi{\'c}]{DiGiovanni2023a}
+Francesco~Di Giovanni, T.~Konstantin Rusch, Michael~M. Bronstein, Andreea Deac,
+  Marc Lackenby, Siddhartha Mishra, and Petar Veli{\v{c}}kovi{\'c}.
+\newblock How does over-squashing affect the power of {GNNs}?
+\newblock \emph{Transactions on Machine Learning Research}, 2023{\natexlab{b}}.
+\newblock \doi{10.48550/arXiv.2306.03589}.
+
+\bibitem[Hamilton et~al.(2017)Hamilton, Ying, and Leskovec]{Hamilton2017}
+William~L. Hamilton, Zhitao Ying, and Jure Leskovec.
+\newblock Inductive representation learning on large graphs.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2017.
+
+\bibitem[Kipf and Welling(2017)]{Kipf2017}
+Thomas~N. Kipf and Max Welling.
+\newblock Semi-supervised classification with graph convolutional networks.
+\newblock In \emph{International Conference on Learning Representations}, 2017.
+
+\bibitem[Robinson et~al.(2024)Robinson, Ranjan, Hu, Huang, Han, Dobles, Fey,
+  Lenssen, Yuan, Zhang, He, and Leskovec]{Robinson2024}
+Joshua Robinson, Rishabh Ranjan, Weihua Hu, Kexin Huang, Jiaqi Han, Alejandro
+  Dobles, Matthias Fey, J.~E. Lenssen, Yiwen Yuan, Zecheng Zhang, Xinwei He,
+  and J.~Leskovec.
+\newblock {RelBench}: A benchmark for deep learning on relational databases.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2024.
+\newblock \doi{10.48550/arXiv.2407.20060}.
+
+\bibitem[Schlichtkrull et~al.(2018)Schlichtkrull, Kipf, Bloem, van~den Berg,
+  Titov, and Welling]{Schlichtkrull2018}
+Michael Schlichtkrull, Thomas~N. Kipf, Peter Bloem, Rianne van~den Berg, Ivan
+  Titov, and Max Welling.
+\newblock Modeling relational data with graph convolutional networks.
+\newblock In \emph{Extended Semantic Web Conference}, pages 593--607, 2018.
+\newblock \doi{10.1007/978-3-319-93417-4_38}.
+
+\bibitem[Topping et~al.(2022)Topping, Giovanni, Chamberlain, Dong, and
+  Bronstein]{Topping2022}
+Jake Topping, Francesco~Di Giovanni, Benjamin~P. Chamberlain, Xiaowen Dong, and
+  Michael~M. Bronstein.
+\newblock Understanding over-squashing and bottlenecks on graphs via curvature.
+\newblock In \emph{International Conference on Learning Representations}, 2022.
+
+\bibitem[Wang et~al.(2019)Wang, Ji, Shi, Wang, Cui, Yu, and Ye]{Wang2019}
+Xiao Wang, Houye Ji, Chuan Shi, Bai Wang, Peng Cui, Philip~S. Yu, and Yanfang
+  Ye.
+\newblock Heterogeneous graph attention network.
+\newblock In \emph{The World Wide Web Conference}, 2019.
+\newblock \doi{10.1145/3308558.3313562}.
+
+\bibitem[Wu et~al.(2020)Wu, Ren, Li, and Leskovec]{Wu2020}
+Tailin Wu, Hongyu Ren, Pan Li, and Jure Leskovec.
+\newblock Graph information bottleneck.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2020.
+
+\end{thebibliography}

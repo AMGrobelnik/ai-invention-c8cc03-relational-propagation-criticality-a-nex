@@ -1,0 +1,13 @@
+{
+  "id": "exp_id1_it2__claude-sonnet-4-6",
+  "type": "code",
+  "title": "Relational Propagation Criticality: RPM Construction, R\u2080^rel Computation & Hypothesis Testing",
+  "summary": "Demonstrates the Relational Propagation Criticality experiment across 10 RelBench databases. Loads mini_demo_data.json (rel-f1 FK edge examples + precomputed metadata for all 10 databases) via GitHub URL with local fallback. Shows the full pipeline: parsing FK edges from pre-computed examples, building bidirectional entropy-weighted Relational Propagation Matrices (RPM), computing spectral radius R\u2080^rel and keystone tables via dominant left eigenvector, running Spearman correlation analysis (\u03c1=0.179, DISCONFIRM), and generating all 5 original figures (R\u2080 bar chart, R\u2080-vs-performance scatter, RPM heatmaps, keystone eigenvector bars, gain-by-criticality). All 10 databases are supercritical (R\u2080 range: 2.0\u2013151.6). Baseline uses directed unweighted sqrt(cardinality) matrix.",
+  "original_path": "/ai-inventor/aii_pipeline/runs/run__20260306_000514/3_invention_loop/iter_2/gen_art/exp_id1_it2__claude-sonnet-4-6",
+  "demo_path": "/ai-inventor/aii_pipeline/runs/run__20260306_000514/4_gen_paper_repo/exp_id1_it2__claude-sonnet-4-6",
+  "out_expected_files": {
+    "notebook": "code_demo.ipynb",
+    "mini_data_file": "mini_demo_data.json"
+  },
+  "notebook_path": "/ai-inventor/aii_pipeline/runs/run__20260306_000514/4_gen_paper_repo/exp_id1_it2__claude-sonnet-4-6/method_code_demo.ipynb"
+}

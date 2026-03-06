@@ -1,0 +1,255 @@
+{
+  "metadata": {
+    "method": "CNMP (Criticality-Normalized Message Passing) vs HeteroGraphSAGE",
+    "description": "CNMP scales per-node-type embeddings by 1/v_j after each HeteroConv layer, where v_j is the j-th entry of the normalized left eigenvector of the RPM. For nilpotent RPMs (DAG structure, R0_rel=0), uses...",
+    "hyperparameters": {
+      "hidden_dim": 64,
+      "num_layers": 2,
+      "epochs": 20,
+      "lr": 0.001,
+      "batch_size": 512,
+      "num_neighbors": [
+        32,
+        32
+      ],
+      "seed": 42
+    },
+    "rpm_analysis": {
+      "all_databases_ranked": [
+        {
+          "database": "rel-f1",
+          "R0_rel": 0.0,
+          "regime": "subcritical",
+          "keystone_table": "qualifying"
+        },
+        {
+          "database": "rel-event",
+          "R0_rel": 0.0,
+          "regime": "subcritical",
+          "keystone_table": "event_attendees"
+        },
+        {
+          "database": "rel-trial",
+          "R0_rel": 0.0,
+          "regime": "subcritical",
+          "keystone_table": "outcome_analyses"
+        }
+      ],
+      "selected_databases": [
+        "rel-f1",
+        "rel-ratebeer",
+        "rel-trial"
+      ],
+      "note": "9/10 databases have R0_rel=0 (DAG FK structure → nilpotent RPM). CNMP weights derived from Leontief inverse column sums for these. rel-stack has R0_rel>0 due to FK cycles."
+    },
+    "per_database_rpm": {
+      "rel-f1": {
+        "R0_rel": 0.0,
+        "tables": [
+          "circuits",
+          "constructor_results",
+          "constructor_standings"
+        ],
+        "eigenvector": {
+          "circuits": 0.068726,
+          "constructor_results": 0.850086,
+          "constructor_standings": 1.124458,
+          "constructors": 0.068726,
+          "drivers": 0.068726,
+          "qualifying": 3.023849,
+          "races": 0.312523,
+          "results": 2.356963,
+          "standings": 1.125942
+        },
+        "keystone_table": "qualifying",
+        "cnmp_weights": {
+          "circuits": 14.5505,
+          "constructor_results": 1.1764,
+          "constructor_standings": 0.8893,
+          "constructors": 14.5505,
+          "drivers": 14.5505,
+          "qualifying": 0.3307,
+          "races": 3.1998,
+          "results": 0.4243,
+          "standings": 0.8881
+        },
+        "is_degenerate": true
+      },
+      "rel-ratebeer": {
+        "R0_rel": 0.0,
+        "tables": [
+          "availability",
+          "beer_ratings",
+          "beer_styles"
+        ],
+        "eigenvector": {
+          "availability": 2.144609,
+          "beer_ratings": 5.393955,
+          "beer_styles": 0.003274,
+          "beer_upcs": 2.209472,
+          "beers": 1.06727,
+          "brewers": 0.358063,
+          "countries": 0.003274,
+          "favorites": 0.003278,
+          "place_ratings": 1.35504,
+          "place_types": 0.003274,
+          "places": 0.43976,
+          "states": 0.015454,
+          "users": 0.003274
+        },
+        "keystone_table": "beer_ratings",
+        "cnmp_weights": {
+          "availability": 0.4663,
+          "beer_ratings": 0.1854,
+          "beer_styles": 20.0,
+          "beer_upcs": 0.4526,
+          "beers": 0.937,
+          "brewers": 2.7928,
+          "countries": 20.0,
+          "favorites": 20.0,
+          "place_ratings": 0.738,
+          "place_types": 20.0,
+          "places": 2.274,
+          "states": 20.0,
+          "users": 20.0
+        },
+        "is_degenerate": true
+      },
+      "rel-trial": {
+        "R0_rel": 0.0,
+        "tables": [
+          "conditions",
+          "conditions_studies",
+          "designs"
+        ],
+        "eigenvector": {
+          "conditions": 0.411477,
+          "conditions_studies": 0.411482,
+          "designs": 0.744348,
+          "drop_withdrawals": 1.170555,
+          "eligibilities": 0.868781,
+          "facilities": 0.411477,
+          "facilities_studies": 0.411479,
+          "interventions": 0.411477,
+          "interventions_studies": 0.411481,
+          "outcome_analyses": 3.05602,
+          "outcomes": 1.921167,
+          "reported_event_totals": 1.341715,
+          "sponsors": 0.411477,
+          "sponsors_studies": 2.605587,
+          "studies": 0.411477
+        },
+        "keystone_table": "outcome_analyses",
+        "cnmp_weights": {
+          "conditions": 2.4303,
+          "conditions_studies": 2.4302,
+          "designs": 1.3435,
+          "drop_withdrawals": 0.8543,
+          "eligibilities": 1.151,
+          "facilities": 2.4303,
+          "facilities_studies": 2.4303,
+          "interventions": 2.4303,
+          "interventions_studies": 2.4302,
+          "outcome_analyses": 0.3272,
+          "outcomes": 0.5205,
+          "reported_event_totals": 0.7453,
+          "sponsors": 2.4303,
+          "sponsors_studies": 0.3838,
+          "studies": 2.4303
+        },
+        "is_degenerate": true
+      }
+    },
+    "experiment_results": [
+      {
+        "database": "rel-f1",
+        "task": "driver-dnf",
+        "R0_rel": 0.0,
+        "regime": "subcritical",
+        "primary_metric": "roc_auc",
+        "baseline_best_val": 0.747991,
+        "cnmp_best_val": 0.756372,
+        "relative_delta_pct": 1.1205,
+        "cnmp_improved": true,
+        "meets_3pct_threshold": false,
+        "verdict": "PARTIAL"
+      },
+      {
+        "database": "rel-trial",
+        "task": "study-outcome",
+        "R0_rel": 0.0,
+        "regime": "subcritical",
+        "primary_metric": "roc_auc",
+        "baseline_best_val": 0.649377,
+        "cnmp_best_val": 0.659143,
+        "relative_delta_pct": 1.5039,
+        "cnmp_improved": true,
+        "meets_3pct_threshold": false,
+        "verdict": "PARTIAL"
+      }
+    ],
+    "summary": {
+      "n_databases_evaluated": 2,
+      "n_subcritical": 2,
+      "cnmp_improved_count": 2,
+      "cnmp_meets_3pct_count": 0,
+      "overall_verdict": "PARTIAL",
+      "elapsed_seconds": 774.8,
+      "notes": "CNMP weights = 1/v_j where v is normalized left eigenvector of RPM (or Leontief column sums for nilpotent RPMs). Weights clamped to [0.05, 20.0]. Zero extra parameters vs baseline."
+    }
+  },
+  "datasets": [
+    {
+      "dataset": "rel-f1",
+      "examples": [
+        {
+          "input": "{\"database\": \"rel-f1\", \"task\": \"driver-dnf\", \"R0_rel\": 0.0, \"regime\": \"subcritical\", \"is_degenerate_rpm\": true, \"node_types\": [\"races\", \"drivers\", \"constructor_standings\", \"standings\", \"constructors\",...",
+          "output": "PARTIAL",
+          "predict_baseline": "0.747991",
+          "predict_cnmp": "0.756372",
+          "metadata_database": "rel-f1",
+          "metadata_task": "driver-dnf",
+          "metadata_R0_rel": 0.0,
+          "metadata_regime": "subcritical",
+          "metadata_is_degenerate_rpm": true,
+          "metadata_metric_name": "roc_auc",
+          "metadata_baseline_best_val": 0.747991,
+          "metadata_cnmp_best_val": 0.756372,
+          "metadata_relative_delta_pct": 1.1205,
+          "metadata_cnmp_improved": true,
+          "metadata_meets_3pct_threshold": false,
+          "metadata_keystone_table": "qualifying",
+          "metadata_epochs": 20,
+          "metadata_hidden_dim": 64,
+          "metadata_num_layers": 2
+        }
+      ]
+    },
+    {
+      "dataset": "rel-trial",
+      "examples": [
+        {
+          "input": "{\"database\": \"rel-trial\", \"task\": \"study-outcome\", \"R0_rel\": 0.0, \"regime\": \"subcritical\", \"is_degenerate_rpm\": true, \"node_types\": [\"designs\", \"eligibilities\", \"studies\", \"drop_withdrawals\", \"conditi...",
+          "output": "PARTIAL",
+          "predict_baseline": "0.649377",
+          "predict_cnmp": "0.659143",
+          "metadata_database": "rel-trial",
+          "metadata_task": "study-outcome",
+          "metadata_R0_rel": 0.0,
+          "metadata_regime": "subcritical",
+          "metadata_is_degenerate_rpm": true,
+          "metadata_metric_name": "roc_auc",
+          "metadata_baseline_best_val": 0.649377,
+          "metadata_cnmp_best_val": 0.659143,
+          "metadata_relative_delta_pct": 1.5039,
+          "metadata_cnmp_improved": true,
+          "metadata_meets_3pct_threshold": false,
+          "metadata_keystone_table": "outcome_analyses",
+          "metadata_epochs": 20,
+          "metadata_hidden_dim": 64,
+          "metadata_num_layers": 2
+        }
+      ]
+    }
+  ]
+}

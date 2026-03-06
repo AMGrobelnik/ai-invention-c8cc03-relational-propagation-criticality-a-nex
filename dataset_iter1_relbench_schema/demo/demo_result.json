@@ -1,0 +1,13 @@
+{
+  "id": "data_id2_it1__claude-sonnet-4-6",
+  "type": "code",
+  "title": "RelBench Schema Metadata Extraction \u2014 RPM Input Dataset",
+  "summary": "Demonstrates the RelBench schema metadata extraction pipeline for building the Relational Propagation Matrix (RPM) input dataset. Loads 30 curated examples from 10 RelBench databases (rel-f1, rel-stack, rel-event, rel-trial, rel-ratebeer, rel-arxiv, rel-salt, rel-amazon, rel-hm, rel-avito) covering both FK edge examples (avg_cardinality regression target) and table entropy examples (Shannon H \u2208 [0,1] regression target). The notebook shows the original helper functions (_fmt, build_dataset_examples), parses structured feature vectors from input JSON strings, computes per-database statistics (n_examples, avg_cardinality, avg_entropy), and visualizes three key plots: table entropy distribution, FK edge cardinality distribution (log scale), and examples-per-database breakdown. Runs in ~67s on full 10-database data, well within the 300s budget.",
+  "original_path": "/ai-inventor/aii_pipeline/runs/run__20260306_000514/3_invention_loop/iter_1/gen_art/data_id2_it1__claude-sonnet-4-6",
+  "demo_path": "/ai-inventor/aii_pipeline/runs/run__20260306_000514/4_gen_paper_repo/data_id2_it1__claude-sonnet-4-6",
+  "out_expected_files": {
+    "notebook": "code_demo.ipynb",
+    "mini_data_file": "mini_demo_data.json"
+  },
+  "notebook_path": "/ai-inventor/aii_pipeline/runs/run__20260306_000514/4_gen_paper_repo/data_id2_it1__claude-sonnet-4-6/data_code_demo.ipynb"
+}

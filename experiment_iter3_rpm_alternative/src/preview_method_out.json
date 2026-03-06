@@ -1,0 +1,1124 @@
+{
+  "metadata": {
+    "experiment_id": "experiment_iter3_dir1",
+    "n_databases_with_schema": 10,
+    "n_databases_with_perf": 7,
+    "correlation_databases": [
+      "rel-amazon",
+      "rel-f1",
+      "rel-stack"
+    ],
+    "schema_only_databases": [
+      "rel-ratebeer",
+      "rel-arxiv",
+      "rel-salt"
+    ],
+    "valid_correlation_databases": [
+      "rel-amazon",
+      "rel-f1",
+      "rel-stack"
+    ],
+    "per_database": {
+      "rel-f1": {
+        "directed_RPM": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "table_names": [
+          "circuits",
+          "constructor_results",
+          "constructor_standings"
+        ],
+        "n_tables": 9,
+        "n_fk_edges": 13,
+        "sigma1": 20.89945544066301,
+        "sigma1_strategy_a": 20.89945544066301,
+        "sigma1_strategy_c": 20.89945544066301,
+        "frobenius_norm": 21.722413267413973,
+        "max_path_product": 16.746777484835597,
+        "leontief_sum": {
+          "max_col_sum": 43.99844073910781,
+          "l2_col_sum": 61.84478970189055,
+          "col_sums_vector": [
+            1.0,
+            12.369162137157733,
+            16.361393152989923
+          ]
+        },
+        "relgnn_gain": 0.0756087715078708,
+        "relgnn_gain_max": 0.1343658988615302,
+        "task_details": [
+          {
+            "name": "driver-dnf",
+            "metric": "AUROC",
+            "higher_is_better": true,
+            "hetero_score": 72.62,
+            "relgnn_score": 75.29,
+            "rel_gain": 0.036766730928118996
+          },
+          {
+            "name": "driver-top3",
+            "metric": "AUROC",
+            "higher_is_better": true,
+            "hetero_score": 75.54,
+            "relgnn_score": 85.69,
+            "rel_gain": 0.1343658988615302
+          },
+          {
+            "name": "driver-position",
+            "metric": "MAE",
+            "higher_is_better": false,
+            "hetero_score": 4.022,
+            "relgnn_score": 3.798,
+            "rel_gain": 0.05569368473396325
+          }
+        ],
+        "keystone_table_singular": "constructors",
+        "keystone_table_right_sv": "qualifying",
+        "singular_vector_left": [
+          0.0,
+          0.0,
+          1.1102230246251565e-16
+        ],
+        "singular_vector_right": [
+          0.0,
+          0.17657352579221755,
+          0.2444728590498737
+        ],
+        "table_entropies": {
+          "circuits": 0.858048,
+          "races": 0.804949,
+          "constructor_standings": 0.504095,
+          "constructors": 0.876649,
+          "standings": 0.389671,
+          "drivers": 0.803804,
+          "constructor_results": 0.390794,
+          "qualifying": 0.822675,
+          "results": 0.705466
+        },
+        "hub_nodes_relgnn": [
+          "results",
+          "qualifying"
+        ],
+        "bridge_nodes_relgnn": [
+          "standings",
+          "constructor_results",
+          "constructor_standings"
+        ],
+        "keystone_vs_relgnn_match": "NO_MATCH",
+        "is_zero_rpm": false,
+        "has_selfloop": false,
+        "baseline_edge_density": 1.4444444444444444,
+        "baseline_mean_sqrt_cardinality": 6.8147954221031775,
+        "baseline_max_cardinality": 213.369565
+      },
+      "rel-stack": {
+        "directed_RPM": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "table_names": [
+          "badges",
+          "comments",
+          "postHistory"
+        ],
+        "n_tables": 7,
+        "n_fk_edges": 10,
+        "sigma1": 5.236950217854692,
+        "sigma1_strategy_a": 5.236950217854692,
+        "sigma1_strategy_c": 5.236950217854692,
+        "frobenius_norm": 5.249221896619655,
+        "max_path_product": 3.381267042747913,
+        "leontief_sum": {
+          "max_col_sum": 43.604682361961615,
+          "l2_col_sum": 66.72018146251423,
+          "col_sums_vector": [
+            1.807908038765007,
+            43.604682361961615,
+            34.948358439240394
+          ]
+        },
+        "relgnn_gain": 0.03607690698112892,
+        "relgnn_gain_max": 0.10062893081761001,
+        "task_details": [
+          {
+            "name": "user-engagement",
+            "metric": "AUROC",
+            "higher_is_better": true,
+            "hetero_score": 90.59,
+            "relgnn_score": 90.75,
+            "rel_gain": 0.0017661993597526944
+          },
+          {
+            "name": "user-badge",
+            "metric": "AUROC",
+            "higher_is_better": true,
+            "hetero_score": 88.86,
+            "relgnn_score": 88.98,
+            "rel_gain": 0.0013504388926401593
+          },
+          {
+            "name": "post-votes",
+            "metric": "MAE",
+            "higher_is_better": false,
+            "hetero_score": 0.065,
+            "relgnn_score": 0.065,
+            "rel_gain": 0.0
+          }
+        ],
+        "keystone_table_singular": "users",
+        "keystone_table_right_sv": "comments",
+        "singular_vector_left": [
+          2.220446049250313e-16,
+          0.0,
+          0.0
+        ],
+        "singular_vector_right": [
+          0.1404569531376425,
+          0.6801040648659843,
+          0.5117870584887585
+        ],
+        "table_entropies": {
+          "users": 0.7681,
+          "comments": 0.84268,
+          "posts": 0.924012,
+          "badges": 0.35625,
+          "postLinks": 0.0,
+          "postHistory": 0.782485,
+          "votes": 0.0
+        },
+        "hub_nodes_relgnn": [],
+        "bridge_nodes_relgnn": [
+          "comments",
+          "votes",
+          "postHistory"
+        ],
+        "keystone_vs_relgnn_match": "NO_MATCH",
+        "is_zero_rpm": false,
+        "has_selfloop": true,
+        "baseline_edge_density": 1.4285714285714286,
+        "baseline_mean_sqrt_cardinality": 1.7464515657786017,
+        "baseline_max_cardinality": 8.841832
+      },
+      "rel-event": {
+        "directed_RPM": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            17.533977054749744,
+            2.82841522090822,
+            0.0
+          ]
+        ],
+        "table_names": [
+          "event_attendees",
+          "event_interest",
+          "events"
+        ],
+        "n_tables": 5,
+        "n_fk_edges": 6,
+        "sigma1": 17.861628023352246,
+        "sigma1_strategy_a": 17.861628023352246,
+        "sigma1_strategy_c": 17.861628023352246,
+        "frobenius_norm": 18.474628972608745,
+        "max_path_product": 17.533977054749744,
+        "leontief_sum": {
+          "max_col_sum": 26.53042253889408,
+          "l2_col_sum": 27.9656651261443,
+          "col_sums_vector": [
+            26.53042253889408,
+            6.758813408188722,
+            1.3678109619301568
+          ]
+        },
+        "relgnn_gain": 0.056254416942694146,
+        "relgnn_gain_max": 0.07751937984496131,
+        "task_details": [
+          {
+            "name": "user-repeat",
+            "metric": "AUROC",
+            "higher_is_better": true,
+            "hetero_score": 76.89,
+            "relgnn_score": 79.61,
+            "rel_gain": 0.03537521134087656
+          },
+          {
+            "name": "user-ignore",
+            "metric": "AUROC",
+            "higher_is_better": true,
+            "hetero_score": 81.62,
+            "relgnn_score": 86.18,
+            "rel_gain": 0.05586865964224457
+          },
+          {
+            "name": "user-attendance",
+            "metric": "MAE",
+            "higher_is_better": false,
+            "hetero_score": 0.258,
+            "relgnn_score": 0.238,
+            "rel_gain": 0.07751937984496131
+          }
+        ],
+        "keystone_table_singular": "events",
+        "keystone_table_right_sv": "event_attendees",
+        "singular_vector_left": [
+          1.1102230246251565e-16,
+          0.0,
+          0.9939203448181121
+        ],
+        "singular_vector_right": [
+          0.9852255245656896,
+          0.16903944617474304,
+          0.0022672374372264313
+        ],
+        "table_entropies": {
+          "events": 0.20269,
+          "event_interest": 0.434527,
+          "users": 0.632549,
+          "user_friends": 0.999943,
+          "event_attendees": 0.722527
+        },
+        "hub_nodes_relgnn": [],
+        "bridge_nodes_relgnn": [
+          "event_attendees",
+          "event_interest",
+          "user_friends"
+        ],
+        "keystone_vs_relgnn_match": "NO_MATCH",
+        "is_zero_rpm": false,
+        "has_selfloop": false,
+        "baseline_edge_density": 1.2,
+        "baseline_mean_sqrt_cardinality": 2.38411255769177,
+        "baseline_max_cardinality": 24.194539
+      },
+      "rel-trial": {
+        "directed_RPM": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "table_names": [
+          "conditions",
+          "conditions_studies",
+          "designs"
+        ],
+        "n_tables": 15,
+        "n_fk_edges": 15,
+        "sigma1": 5.977591901504598,
+        "sigma1_strategy_a": 5.977591901504598,
+        "sigma1_strategy_c": 5.977591901504598,
+        "frobenius_norm": 6.786043030040861,
+        "max_path_product": 3.6689550618304083,
+        "leontief_sum": {
+          "max_col_sum": 7.426953900573754,
+          "l2_col_sum": 12.309015800300875,
+          "col_sums_vector": [
+            1.0,
+            1.0,
+            1.8089677697542215
+          ]
+        },
+        "relgnn_gain": 0.06206951296325426,
+        "relgnn_gain_max": 0.24750000000000008,
+        "task_details": [
+          {
+            "name": "study-outcome",
+            "metric": "AUROC",
+            "higher_is_better": true,
+            "hetero_score": 68.6,
+            "relgnn_score": 71.24,
+            "rel_gain": 0.03848396501457727
+          },
+          {
+            "name": "study-adverse",
+            "metric": "MAE",
+            "higher_is_better": false,
+            "hetero_score": 44.473,
+            "relgnn_score": 44.461,
+            "rel_gain": 0.00026982663638613213
+          },
+          {
+            "name": "site-success",
+            "metric": "MAE",
+            "higher_is_better": false,
+            "hetero_score": 0.4,
+            "relgnn_score": 0.301,
+            "rel_gain": 0.24750000000000008
+          }
+        ],
+        "keystone_table_singular": "studies",
+        "keystone_table_right_sv": "outcomes",
+        "singular_vector_left": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "singular_vector_right": [
+          0.0,
+          0.0,
+          0.1303805995965265
+        ],
+        "table_entropies": {
+          "studies": 0.605301,
+          "designs": 0.489669,
+          "eligibilities": 0.672715,
+          "drop_withdrawals": 0.32027,
+          "conditions_studies": 0.0,
+          "conditions": 1.0,
+          "outcomes": 0.784746,
+          "reported_event_totals": 0.505354,
+          "facilities_studies": 0.0,
+          "facilities": 0.806678,
+          "sponsors_studies": 0.94047,
+          "sponsors": 0.782858,
+          "outcome_analyses": 0.427438,
+          "interventions_studies": 0.0,
+          "interventions": 1.0
+        },
+        "hub_nodes_relgnn": [],
+        "bridge_nodes_relgnn": [
+          "interventions_studies",
+          "conditions_studies",
+          "facilities_studies"
+        ],
+        "keystone_vs_relgnn_match": "NO_MATCH",
+        "is_zero_rpm": false,
+        "has_selfloop": false,
+        "baseline_edge_density": 1.0,
+        "baseline_mean_sqrt_cardinality": 2.97444679255345,
+        "baseline_max_cardinality": 110.884218
+      },
+      "rel-ratebeer": {
+        "directed_RPM": [
+          [
+            0.0,
+            1.5229789615868552,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "table_names": [
+          "availability",
+          "beer_ratings",
+          "beer_styles"
+        ],
+        "n_tables": 13,
+        "n_fk_edges": 21,
+        "sigma1": 88.25100112792703,
+        "sigma1_strategy_a": 88.25100112792703,
+        "sigma1_strategy_c": 88.25100112792703,
+        "frobenius_norm": 101.09303117381734,
+        "max_path_product": 280.2959293722546,
+        "leontief_sum": {
+          "max_col_sum": 1647.3529570221913,
+          "l2_col_sum": 1976.2694859210249,
+          "col_sums_vector": [
+            654.97922055287,
+            1647.3529570221913,
+            1.0
+          ]
+        },
+        "relgnn_gain": null,
+        "relgnn_gain_max": null,
+        "task_details": [],
+        "keystone_table_singular": "place_types",
+        "keystone_table_right_sv": "places",
+        "singular_vector_left": [
+          2.533728661852086e-06,
+          1.1102230246251565e-16,
+          0.0
+        ],
+        "singular_vector_right": [
+          0.038865410011556134,
+          0.00014682021001698601,
+          0.0
+        ],
+        "table_entropies": {
+          "countries": 0.90286,
+          "states": 0.700289,
+          "beers": 0.528234,
+          "availability": 0.432352,
+          "places": 0.639981,
+          "users": 0.625821,
+          "beer_upcs": 0.997429,
+          "place_ratings": 0.824435,
+          "brewers": 0.715554,
+          "place_types": 1.0,
+          "favorites": 0.0,
+          "beer_styles": 0.678299,
+          "beer_ratings": 0.658463
+        },
+        "hub_nodes_relgnn": [
+          "beer_ratings",
+          "availability",
+          "brewers"
+        ],
+        "bridge_nodes_relgnn": [
+          "favorites",
+          "place_ratings",
+          "beer_upcs"
+        ],
+        "keystone_vs_relgnn_match": "NO_MATCH",
+        "is_zero_rpm": false,
+        "has_selfloop": false,
+        "baseline_edge_density": 1.6153846153846154,
+        "baseline_mean_sqrt_cardinality": 17.447613225738948,
+        "baseline_max_cardinality": 10757.0
+      },
+      "rel-arxiv": {
+        "directed_RPM": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "table_names": [
+          "authors",
+          "categories",
+          "citations"
+        ],
+        "n_tables": 6,
+        "n_fk_edges": 5,
+        "sigma1": 0.0,
+        "sigma1_strategy_a": 0.0,
+        "sigma1_strategy_c": 0.0,
+        "frobenius_norm": 0.0,
+        "max_path_product": 0.0,
+        "leontief_sum": {
+          "max_col_sum": 0.0,
+          "l2_col_sum": 0.0,
+          "col_sums_vector": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "relgnn_gain": null,
+        "relgnn_gain_max": null,
+        "task_details": [],
+        "keystone_table_singular": null,
+        "keystone_table_right_sv": null,
+        "singular_vector_left": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "singular_vector_right": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "table_entropies": {
+          "papers": 1.0,
+          "paperAuthors": 0.0,
+          "authors": 0.999101,
+          "citations": 0.0,
+          "paperCategories": 0.0,
+          "categories": 0.994342
+        },
+        "hub_nodes_relgnn": [],
+        "bridge_nodes_relgnn": [
+          "citations",
+          "paperCategories",
+          "paperAuthors"
+        ],
+        "keystone_vs_relgnn_match": "N/A",
+        "is_zero_rpm": true,
+        "has_selfloop": false,
+        "baseline_edge_density": 0.8333333333333334,
+        "baseline_mean_sqrt_cardinality": 12.318391659047625,
+        "baseline_max_cardinality": 2981.942308
+      },
+      "rel-salt": {
+        "directed_RPM": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "table_names": [
+          "address",
+          "customer",
+          "salesdocument"
+        ],
+        "n_tables": 4,
+        "n_fk_edges": 3,
+        "sigma1": 365.6392279885806,
+        "sigma1_strategy_a": 3656321.1873925547,
+        "sigma1_strategy_c": 36.6342360766164,
+        "frobenius_norm": 365.6392279885806,
+        "max_path_product": 365.63211873918436,
+        "leontief_sum": {
+          "max_col_sum": 368.91220434727296,
+          "l2_col_sum": 368.9162703329362,
+          "col_sums_vector": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "relgnn_gain": null,
+        "relgnn_gain_max": null,
+        "task_details": [],
+        "keystone_table_singular": "customer",
+        "keystone_table_right_sv": "salesdocumentitem",
+        "singular_vector_left": [
+          0.0,
+          0.9999805566557085,
+          0.006235888913319279
+        ],
+        "singular_vector_right": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "table_entropies": {
+          "salesdocument": 0.386363,
+          "salesdocumentitem": 0.569543,
+          "customer": 0.0,
+          "address": 0.415883
+        },
+        "hub_nodes_relgnn": [
+          "salesdocumentitem"
+        ],
+        "bridge_nodes_relgnn": [],
+        "keystone_vs_relgnn_match": "NO_MATCH",
+        "is_zero_rpm": false,
+        "has_selfloop": false,
+        "baseline_edge_density": 0.75,
+        "baseline_mean_sqrt_cardinality": 2.9888319250052433,
+        "baseline_max_cardinality": 41.213134
+      },
+      "rel-amazon": {
+        "directed_RPM": [
+          [
+            0.0,
+            0.0,
+            1.0885565540513864
+          ],
+          [
+            0.0,
+            0.0,
+            2.0722614063075384
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "table_names": [
+          "customer",
+          "product",
+          "review"
+        ],
+        "n_tables": 3,
+        "n_fk_edges": 2,
+        "sigma1": 2.340773954793569,
+        "sigma1_strategy_a": 2.340773954793569,
+        "sigma1_strategy_c": 2.340773954793569,
+        "frobenius_norm": 2.340773954793569,
+        "max_path_product": 2.0722614063075384,
+        "leontief_sum": {
+          "max_col_sum": 4.160817960358925,
+          "l2_col_sum": 4.394588274144166,
+          "col_sums_vector": [
+            1.0,
+            1.0,
+            4.160817960358925
+          ]
+        },
+        "relgnn_gain": 0.03456112465527359,
+        "relgnn_gain_max": 0.10638297872340435,
+        "task_details": [
+          {
+            "name": "user-churn",
+            "metric": "AUROC",
+            "higher_is_better": true,
+            "hetero_score": 70.42,
+            "relgnn_score": 70.99,
+            "rel_gain": 0.008094291394490104
+          },
+          {
+            "name": "item-churn",
+            "metric": "AUROC",
+            "higher_is_better": true,
+            "hetero_score": 82.81,
+            "relgnn_score": 82.64,
+            "rel_gain": -0.002052892162782293
+          },
+          {
+            "name": "user-ltv",
+            "metric": "MAE",
+            "higher_is_better": false,
+            "hetero_score": 14.313,
+            "relgnn_score": 14.23,
+            "rel_gain": 0.005798924055054858
+          }
+        ],
+        "keystone_table_singular": "product",
+        "keystone_table_right_sv": "review",
+        "singular_vector_left": [
+          0.46504129620127516,
+          0.8852889883125384,
+          0.0
+        ],
+        "singular_vector_right": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "table_entropies": {
+          "customer": 0.932922,
+          "review": 0.856905,
+          "product": 0.682027
+        },
+        "hub_nodes_relgnn": [],
+        "bridge_nodes_relgnn": [
+          "review"
+        ],
+        "keystone_vs_relgnn_match": "NO_MATCH",
+        "is_zero_rpm": false,
+        "has_selfloop": false,
+        "baseline_edge_density": 0.6666666666666666,
+        "baseline_mean_sqrt_cardinality": 1.4172379596795672,
+        "baseline_max_cardinality": 2.720363
+      },
+      "rel-hm": {
+        "directed_RPM": [
+          [
+            0.0,
+            0.0,
+            1.8114613131553199
+          ],
+          [
+            0.0,
+            0.0,
+            1.2004274077242596
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "table_names": [
+          "article",
+          "customer",
+          "transactions"
+        ],
+        "n_tables": 3,
+        "n_fk_edges": 2,
+        "sigma1": 2.17311252591162,
+        "sigma1_strategy_a": 2.17311252591162,
+        "sigma1_strategy_c": 2.17311252591162,
+        "frobenius_norm": 2.17311252591162,
+        "max_path_product": 1.8114613131553199,
+        "leontief_sum": {
+          "max_col_sum": 4.011888720879579,
+          "l2_col_sum": 4.25385132658874,
+          "col_sums_vector": [
+            1.0,
+            1.0,
+            4.011888720879579
+          ]
+        },
+        "relgnn_gain": 0.01691334805244371,
+        "relgnn_gain_max": 0.03571428571428575,
+        "task_details": [
+          {
+            "name": "user-churn",
+            "metric": "AUROC",
+            "higher_is_better": true,
+            "hetero_score": 69.88,
+            "relgnn_score": 70.93,
+            "rel_gain": 0.015025758443045384
+          },
+          {
+            "name": "item-sales",
+            "metric": "MAE",
+            "higher_is_better": false,
+            "hetero_score": 0.056,
+            "relgnn_score": 0.054,
+            "rel_gain": 0.03571428571428575
+          },
+          {
+            "name": "user-item-purchase",
+            "metric": "MAP",
+            "higher_is_better": true,
+            "hetero_score": 2.81,
+            "relgnn_score": 2.81,
+            "rel_gain": 0.0
+          }
+        ],
+        "keystone_table_singular": "article",
+        "keystone_table_right_sv": "transactions",
+        "singular_vector_left": [
+          0.8335791596412672,
+          0.5524000222771164,
+          0.0
+        ],
+        "singular_vector_right": [
+          0.0,
+          0.0,
+          0.9999999999999999
+        ],
+        "table_entropies": {
+          "customer": 0.429413,
+          "transactions": 0.403415,
+          "article": 0.773129
+        },
+        "hub_nodes_relgnn": [],
+        "bridge_nodes_relgnn": [
+          "transactions"
+        ],
+        "keystone_vs_relgnn_match": "NO_MATCH",
+        "is_zero_rpm": false,
+        "has_selfloop": false,
+        "baseline_edge_density": 0.6666666666666666,
+        "baseline_mean_sqrt_cardinality": 2.3746915806446918,
+        "baseline_max_cardinality": 12.051968
+      },
+      "rel-avito": {
+        "directed_RPM": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            42.492161124188165,
+            0.0,
+            0.0
+          ],
+          [
+            46.84661328747113,
+            0.0,
+            0.0
+          ]
+        ],
+        "table_names": [
+          "AdsInfo",
+          "Category",
+          "Location"
+        ],
+        "n_tables": 8,
+        "n_fk_edges": 11,
+        "sigma1": 212.36016643116375,
+        "sigma1_strategy_a": 212.36016643116375,
+        "sigma1_strategy_c": 212.36016643116375,
+        "frobenius_norm": 212.39529651373363,
+        "max_path_product": 156.3061047204361,
+        "leontief_sum": {
+          "max_col_sum": 367.99225194089934,
+          "l2_col_sum": 477.8846120960297,
+          "col_sums_vector": [
+            90.3387744116593,
+            1.0,
+            1.0
+          ]
+        },
+        "relgnn_gain": 0.052279548489259586,
+        "relgnn_gain_max": 0.09756097560975618,
+        "task_details": [
+          {
+            "name": "user-visits",
+            "metric": "AUROC",
+            "higher_is_better": true,
+            "hetero_score": 66.2,
+            "relgnn_score": 66.18,
+            "rel_gain": -0.0003021148036253175
+          },
+          {
+            "name": "user-clicks",
+            "metric": "AUROC",
+            "higher_is_better": true,
+            "hetero_score": 65.9,
+            "relgnn_score": 68.23,
+            "rel_gain": 0.03535660091047038
+          },
+          {
+            "name": "ad-ctr",
+            "metric": "MAE",
+            "higher_is_better": false,
+            "hetero_score": 0.041,
+            "relgnn_score": 0.037,
+            "rel_gain": 0.09756097560975618
+          }
+        ],
+        "keystone_table_singular": "Location",
+        "keystone_table_right_sv": "SearchInfo",
+        "singular_vector_left": [
+          0.0,
+          0.6396668789537892,
+          0.7683443468035023
+        ],
+        "singular_vector_right": [
+          0.29749062469824056,
+          0.0,
+          0.0
+        ],
+        "table_entropies": {
+          "UserInfo": 0.529547,
+          "PhoneRequestsStream": 0.0,
+          "AdsInfo": 0.339806,
+          "VisitStream": 0.0,
+          "SearchInfo": 0.893676,
+          "SearchStream": 0.509469,
+          "Location": 0.103223,
+          "Category": 0.78416
+        },
+        "hub_nodes_relgnn": [
+          "SearchInfo"
+        ],
+        "bridge_nodes_relgnn": [
+          "AdsInfo",
+          "PhoneRequestsStream",
+          "VisitStream"
+        ],
+        "keystone_vs_relgnn_match": "NO_MATCH",
+        "is_zero_rpm": false,
+        "has_selfloop": false,
+        "baseline_edge_density": 1.375,
+        "baseline_mean_sqrt_cardinality": 23.356311969756742,
+        "baseline_max_cardinality": 12820.512821
+      }
+    },
+    "spearman_per_metric": {
+      "sigma1": {
+        "rho": 0.7500000000000002,
+        "p_two_tailed": 0.0521814004570578,
+        "p_one_tailed": 0.0260907002285289
+      },
+      "frobenius_norm": {
+        "rho": 0.7500000000000002,
+        "p_two_tailed": 0.0521814004570578,
+        "p_one_tailed": 0.0260907002285289
+      },
+      "max_path_product": {
+        "rho": 0.6785714285714287,
+        "p_two_tailed": 0.09375025395983135,
+        "p_one_tailed": 0.04687512697991567
+      },
+      "leontief_max_col_sum": {
+        "rho": 0.5714285714285715,
+        "p_two_tailed": 0.18020198891152767,
+        "p_one_tailed": 0.09010099445576383
+      },
+      "baseline_edge_density": {
+        "rho": 0.6306562238868914,
+        "p_two_tailed": 0.12888769568495795,
+        "p_one_tailed": 0.06444384784247897
+      },
+      "baseline_mean_sqrt_cardinality": {
+        "rho": 0.6785714285714287,
+        "p_two_tailed": 0.09375025395983135,
+        "p_one_tailed": 0.04687512697991567
+      },
+      "baseline_max_cardinality": {
+        "rho": 0.6785714285714287,
+        "p_two_tailed": 0.09375025395983135,
+        "p_one_tailed": 0.04687512697991567
+      }
+    },
+    "kendall_per_metric": {
+      "sigma1": {
+        "tau": 0.6190476190476191,
+        "p_k_two_tailed": 0.06904761904761905,
+        "p_k_one_tailed": 0.034523809523809526
+      },
+      "frobenius_norm": {
+        "tau": 0.6190476190476191,
+        "p_k_two_tailed": 0.06904761904761905,
+        "p_k_one_tailed": 0.034523809523809526
+      },
+      "max_path_product": {
+        "tau": 0.5238095238095238,
+        "p_k_two_tailed": 0.1361111111111111,
+        "p_k_one_tailed": 0.06805555555555555
+      },
+      "leontief_max_col_sum": {
+        "tau": 0.4285714285714286,
+        "p_k_two_tailed": 0.2388888888888889,
+        "p_k_one_tailed": 0.11944444444444445
+      },
+      "baseline_edge_density": {
+        "tau": 0.39036002917941326,
+        "p_k_two_tailed": 0.22425655667185918,
+        "p_k_one_tailed": 0.11212827833592959
+      },
+      "baseline_mean_sqrt_cardinality": {
+        "tau": 0.5238095238095238,
+        "p_k_two_tailed": 0.1361111111111111,
+        "p_k_one_tailed": 0.06805555555555555
+      },
+      "baseline_max_cardinality": {
+        "tau": 0.5238095238095238,
+        "p_k_two_tailed": 0.1361111111111111,
+        "p_k_one_tailed": 0.06805555555555555
+      }
+    },
+    "best_metric_name": "sigma1",
+    "best_metric_rho": 0.7500000000000002,
+    "criterion_a_verdict": "CONFIRMED",
+    "criterion_a_explanation": "Primary metric: σ₁(RPM) (Strategy B, entropy_cap=0.01). Spearman ρ=0.750, p(one-tailed)=0.026, n=7. Critical ρ for p<0.05 two-tailed at n=7 ≈ 0.714. Best RPM metric overall: sigma1 (ρ=0.750). Verdict:...",
+    "strategy_b_entropy_cap": 0.01,
+    "strategy_a_epsilon": 1e-06,
+    "strategy_c_entropy_cap": 0.1,
+    "notes": {
+      "nilpotency_explanation": "DAG-structured FK schemas => nilpotent RPM => spectral radius=0 for all DAG DBs. sigma1(RPM) (largest singular value) is NOT zero even for nilpotent matrices, breaking the degeneracy that afflicted th...",
+      "rel_arxiv_zero_matrix": "All FK destinations in rel-arxiv (paperAuthors, citations) have H=0.0 => RPM=0 matrix => all metrics=0. This database cannot distinguish schema complexity.",
+      "rel_stack_selfloop": "Only non-nilpotent database: posts->posts diagonal entry != 0 due to ParentId self-loop. This creates a non-zero diagonal, breaking nilpotency.",
+      "n7_statistical_power": "n=7 limits statistical power. Critical Spearman rho for p<0.05 two-tailed at n=7 ≈ 0.714. Critical rho for p<0.05 one-tailed at n=7 ≈ 0.643. Results should be interpreted cautiously.",
+      "baseline_comparison": "Three baselines computed: edge_density (n_edges/n_tables), mean_sqrt_cardinality, max_cardinality. These ignore entropy weighting, serving as ablation baselines. Comparison shows whether entropy-weigh..."
+    },
+    "runtime_seconds": 6.887483358383179
+  },
+  "datasets": [
+    {
+      "dataset": "rpm_metrics_correlation",
+      "examples": [
+        {
+          "input": "{\"database\": \"rel-f1\", \"n_tables\": 9, \"n_fk_edges\": 13, \"sigma1\": 20.89945544066301, \"frobenius_norm\": 21.722413267413973, \"max_path_product\": 16.746777484835597, \"leontief_max_col_sum\": 43.9984407391...",
+          "output": "0.0756087715078708",
+          "predict_sigma1": "20.89945544066301",
+          "predict_frobenius": "21.722413267413973",
+          "predict_max_path": "16.746777484835597",
+          "predict_leontief": "43.99844073910781",
+          "predict_baseline_edge_density": "1.4444444444444444",
+          "metadata_database": "rel-f1",
+          "metadata_has_perf_scores": true,
+          "metadata_sigma1": 20.89945544066301,
+          "metadata_frobenius": 21.722413267413973,
+          "metadata_max_path": 16.746777484835597,
+          "metadata_leontief": 43.99844073910781,
+          "metadata_relgnn_gain": 0.0756087715078708,
+          "metadata_n_tables": 9,
+          "metadata_n_fk_edges": 13,
+          "metadata_is_correlation_db": true,
+          "metadata_keystone": "constructors",
+          "metadata_keystone_match": "NO_MATCH"
+        },
+        {
+          "input": "{\"database\": \"rel-stack\", \"n_tables\": 7, \"n_fk_edges\": 10, \"sigma1\": 5.236950217854692, \"frobenius_norm\": 5.249221896619655, \"max_path_product\": 3.381267042747913, \"leontief_max_col_sum\": 43.604682361...",
+          "output": "0.03607690698112892",
+          "predict_sigma1": "5.236950217854692",
+          "predict_frobenius": "5.249221896619655",
+          "predict_max_path": "3.381267042747913",
+          "predict_leontief": "43.604682361961615",
+          "predict_baseline_edge_density": "1.4285714285714286",
+          "metadata_database": "rel-stack",
+          "metadata_has_perf_scores": true,
+          "metadata_sigma1": 5.236950217854692,
+          "metadata_frobenius": 5.249221896619655,
+          "metadata_max_path": 3.381267042747913,
+          "metadata_leontief": 43.604682361961615,
+          "metadata_relgnn_gain": 0.03607690698112892,
+          "metadata_n_tables": 7,
+          "metadata_n_fk_edges": 10,
+          "metadata_is_correlation_db": true,
+          "metadata_keystone": "users",
+          "metadata_keystone_match": "NO_MATCH"
+        },
+        {
+          "input": "{\"database\": \"rel-event\", \"n_tables\": 5, \"n_fk_edges\": 6, \"sigma1\": 17.861628023352246, \"frobenius_norm\": 18.474628972608745, \"max_path_product\": 17.533977054749744, \"leontief_max_col_sum\": 26.5304225...",
+          "output": "0.056254416942694146",
+          "predict_sigma1": "17.861628023352246",
+          "predict_frobenius": "18.474628972608745",
+          "predict_max_path": "17.533977054749744",
+          "predict_leontief": "26.53042253889408",
+          "predict_baseline_edge_density": "1.2",
+          "metadata_database": "rel-event",
+          "metadata_has_perf_scores": true,
+          "metadata_sigma1": 17.861628023352246,
+          "metadata_frobenius": 18.474628972608745,
+          "metadata_max_path": 17.533977054749744,
+          "metadata_leontief": 26.53042253889408,
+          "metadata_relgnn_gain": 0.056254416942694146,
+          "metadata_n_tables": 5,
+          "metadata_n_fk_edges": 6,
+          "metadata_is_correlation_db": true,
+          "metadata_keystone": "events",
+          "metadata_keystone_match": "NO_MATCH"
+        }
+      ]
+    }
+  ]
+}

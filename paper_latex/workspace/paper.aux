@@ -1,0 +1,107 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyperFirstAtBeginDocument{\AtBeginDocument}
+\HyperFirstAtBeginDocument{\ifx\hyper@anchor\@undefined
+\global\let\oldnewlabel\newlabel
+\gdef\newlabel#1#2{\newlabelxx{#1}#2}
+\gdef\newlabelxx#1#2#3#4#5#6{\oldnewlabel{#1}{{#2}{#3}}}
+\AtEndDocument{\ifx\hyper@anchor\@undefined
+\let\newlabel\oldnewlabel
+\fi}
+\fi}
+\global\let\hyper@last\relax 
+\gdef\HyperFirstAtBeginDocument#1{#1}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{Fey2023}
+\citation{Fey2023,Robinson2024}
+\citation{Chen2025}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\newlabel{sec:introduction}{{1}{1}{Introduction}{section.1}{}}
+\citation{Alon2021,Topping2022,DiGiovanni2023b,DiGiovanni2023a}
+\citation{Arroyo2025}
+\citation{Chen2025}
+\citation{Diekmann1990,Diekmann2010}
+\citation{Fey2023}
+\citation{Robinson2024}
+\citation{Chen2025}
+\citation{Alon2021}
+\citation{Kipf2017}
+\citation{Topping2022}
+\citation{DiGiovanni2023b}
+\citation{DiGiovanni2023a}
+\citation{Arroyo2025}
+\@writefile{toc}{\contentsline {paragraph}{Summary of Contributions.}{2}{section*.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {2}Related Work}{2}{section.2}\protected@file@percent }
+\newlabel{sec:related}{{2}{2}{Related Work}{section.2}{}}
+\@writefile{toc}{\contentsline {paragraph}{Relational deep learning.}{2}{section*.2}\protected@file@percent }
+\citation{Schlichtkrull2018}
+\citation{Wang2019}
+\citation{Hamilton2017}
+\citation{Diekmann1990}
+\citation{Diekmann2010}
+\citation{Wu2020}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Overview of the Relational Propagation Matrix (RPM) framework. Starting from a relational database schema, per-table column entropy $H(T_k)$ and per-FK average cardinality $\bar  {C}_{i\to j}$ are extracted from metadata. These are assembled into the $K\times K$ Relational Propagation Matrix. The largest singular value $\sigma _1(\text  {RPM})$ serves as a pre-training diagnostic for architecture improvement potential, while the dominant right singular vector identifies the keystone table. Criticality-Normalized Message Passing (CNMP) weights are derived from Leontief column sums and applied as a zero-parameter normalization after each heterogeneous graph convolution layer.}}{3}{figure.1}\protected@file@percent }
+\newlabel{fig:pipeline}{{1}{3}{Overview of the Relational Propagation Matrix (RPM) framework. Starting from a relational database schema, per-table column entropy $H(T_k)$ and per-FK average cardinality $\bar {C}_{i\to j}$ are extracted from metadata. These are assembled into the $K\times K$ Relational Propagation Matrix. The largest singular value $\sigma _1(\text {RPM})$ serves as a pre-training diagnostic for architecture improvement potential, while the dominant right singular vector identifies the keystone table. Criticality-Normalized Message Passing (CNMP) weights are derived from Leontief column sums and applied as a zero-parameter normalization after each heterogeneous graph convolution layer}{figure.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{GNN failure modes: over-squashing and bottlenecks.}{3}{section*.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Heterogeneous GNNs.}{3}{section*.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Epidemic Next Generation Matrix.}{3}{section*.5}\protected@file@percent }
+\citation{Diekmann1990}
+\@writefile{toc}{\contentsline {paragraph}{Graph information bottleneck.}{4}{section*.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}The Relational Propagation Matrix}{4}{section.3}\protected@file@percent }
+\newlabel{sec:rpm}{{3}{4}{The Relational Propagation Matrix}{section.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Preliminaries}{4}{subsection.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}RPM Definition}{4}{subsection.3.2}\protected@file@percent }
+\newlabel{def:rpm}{{1}{4}{Relational Propagation Matrix}{definition.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}The DAG Discovery and the Role of $\sigma _1$}{4}{subsection.3.3}\protected@file@percent }
+\newlabel{sec:dag}{{3.3}{4}{The DAG Discovery and the Role of $\sigma _1$}{subsection.3.3}{}}
+\newlabel{def:rac}{{2}{5}{Relational Amplification Capacity}{definition.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Largest singular value $\sigma _1(\text  {RPM})$ for all 10 RelBench databases evaluated in this study (rel-mimic excluded). Databases with RelGNN performance data available for correlation analysis (7 v1 databases) are shown in dark blue; schema-only databases (no performance leaderboard) are shown in light gray. Note the logarithmic x-axis spanning three orders of magnitude. The zero value for rel-arxiv reflects a zero-entropy degeneracy: all FK destination tables consist entirely of identifier columns.}}{5}{figure.2}\protected@file@percent }
+\newlabel{fig:sigma1_bars}{{2}{5}{Largest singular value $\sigma _1(\text {RPM})$ for all 10 RelBench databases evaluated in this study (rel-mimic excluded). Databases with RelGNN performance data available for correlation analysis (7 v1 databases) are shown in dark blue; schema-only databases (no performance leaderboard) are shown in light gray. Note the logarithmic x-axis spanning three orders of magnitude. The zero value for rel-arxiv reflects a zero-entropy degeneracy: all FK destination tables consist entirely of identifier columns}{figure.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Keystone Table Identification}{5}{subsection.3.4}\protected@file@percent }
+\citation{Robinson2024}
+\citation{Chen2025}
+\citation{Hamilton2017}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Criticality-Normalized Message Passing}{6}{section.4}\protected@file@percent }
+\newlabel{sec:cnmp}{{4}{6}{Criticality-Normalized Message Passing}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Algorithm}{6}{subsection.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Motivation}{6}{subsection.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}Experiments}{6}{section.5}\protected@file@percent }
+\newlabel{sec:experiments}{{5}{6}{Experiments}{section.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Setup}{6}{subsection.5.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Correlation Study: $\sigma _1(\mathrm  {RPM})$ Predicts Architecture Gain}{7}{subsection.5.2}\protected@file@percent }
+\newlabel{sec:correlation}{{5.2}{7}{Correlation Study: $\sigma _1(\mathrm {RPM})$ Predicts Architecture Gain}{subsection.5.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Relational Amplification Capacity ($\sigma _1(\mathrm  {RPM})$), keystone tables, and mean RelGNN gain over HeteroGNN for 7 RelBench v1 databases. Databases are sorted by $\sigma _1$.}}{7}{table.1}\protected@file@percent }
+\newlabel{tab:results}{{1}{7}{Relational Amplification Capacity ($\sigma _1(\mathrm {RPM})$), keystone tables, and mean RelGNN gain over HeteroGNN for 7 RelBench v1 databases. Databases are sorted by $\sigma _1$}{table.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}CNMP Evaluation}{7}{subsection.5.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Scatter plot of $\sigma _1(\text  {RPM})$ versus mean RelGNN-over-HeteroGNN relative gain across 7 RelBench v1 databases. Each point represents one database, labeled by name. The x-axis uses a logarithmic scale. Spearman $\rho = 0.750$, $p = 0.026$ (one-tailed, $n = 7$). The dashed orange line shows the Spearman monotone trend (non-parametric fit). Databases with higher relational amplification capacity ($\sigma _1$) tend to benefit more from join-aware architectures. rel-avito is a partial outlier due to its star topology, which inflates $\sigma _1$ without proportionally increasing join complexity.}}{8}{figure.3}\protected@file@percent }
+\newlabel{fig:scatter}{{3}{8}{Scatter plot of $\sigma _1(\text {RPM})$ versus mean RelGNN-over-HeteroGNN relative gain across 7 RelBench v1 databases. Each point represents one database, labeled by name. The x-axis uses a logarithmic scale. Spearman $\rho = 0.750$, $p = 0.026$ (one-tailed, $n = 7$). The dashed orange line shows the Spearman monotone trend (non-parametric fit). Databases with higher relational amplification capacity ($\sigma _1$) tend to benefit more from join-aware architectures. rel-avito is a partial outlier due to its star topology, which inflates $\sigma _1$ without proportionally increasing join complexity}{figure.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces AUROC comparison of HeteroGraphSAGE baseline versus Criticality-Normalized Message Passing (CNMP) on two RelBench databases (20 training epochs, 2-layer GNN, hidden dim 64). CNMP improves over the baseline on both databases: +1.12\% relative on rel-f1/driver-dnf and +1.50\% relative on rel-trial/study-outcome. Both improvements are directionally consistent with the hypothesis but fall below the pre-specified 3\% significance threshold at 20 epochs.}}{9}{figure.4}\protected@file@percent }
+\newlabel{fig:cnmp}{{4}{9}{AUROC comparison of HeteroGraphSAGE baseline versus Criticality-Normalized Message Passing (CNMP) on two RelBench databases (20 training epochs, 2-layer GNN, hidden dim 64). CNMP improves over the baseline on both databases: +1.12\% relative on rel-f1/driver-dnf and +1.50\% relative on rel-trial/study-outcome. Both improvements are directionally consistent with the hypothesis but fall below the pre-specified 3\% significance threshold at 20 epochs}{figure.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Baselines and Ablations}{10}{subsection.5.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6}Discussion}{10}{section.6}\protected@file@percent }
+\newlabel{sec:discussion}{{6}{10}{Discussion}{section.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}What the Results Establish}{10}{subsection.6.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Limitations}{10}{subsection.6.2}\protected@file@percent }
+\citation{Diekmann1990,Diekmann2010}
+\bibstyle{plainnat}
+\bibdata{references}
+\bibcite{Alon2021}{{1}{2021}{{Alon and Yahav}}{{}}}
+\bibcite{Arroyo2025}{{2}{2025}{{Arroyo et~al.}}{{Arroyo, Gravina, Gutteridge, Barbero, Gallicchio, Dong, Bronstein, and Vandergheynst}}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.3}Future Work}{11}{subsection.6.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {7}Conclusion}{11}{section.7}\protected@file@percent }
+\newlabel{sec:conclusion}{{7}{11}{Conclusion}{section.7}{}}
+\bibcite{Chen2025}{{3}{2025}{{Chen et~al.}}{{Chen, Kanatsoulis, and Leskovec}}}
+\bibcite{Diekmann1990}{{4}{1990}{{Diekmann et~al.}}{{Diekmann, Heesterbeek, and Metz}}}
+\bibcite{Diekmann2010}{{5}{2010}{{Diekmann et~al.}}{{Diekmann, Heesterbeek, and Roberts}}}
+\bibcite{Fey2023}{{6}{2024}{{Fey et~al.}}{{Fey, Hu, Huang, Lenssen, Ranjan, Robinson, Ying, You, and Leskovec}}}
+\bibcite{DiGiovanni2023b}{{7}{2023{}}{{Giovanni et~al.}}{{Giovanni, Giusti, Barbero, Luise, Li{\`o}, and Bronstein}}}
+\bibcite{DiGiovanni2023a}{{8}{2023{}}{{Giovanni et~al.}}{{Giovanni, Rusch, Bronstein, Deac, Lackenby, Mishra, and Veli{\v {c}}kovi{\'c}}}}
+\bibcite{Hamilton2017}{{9}{2017}{{Hamilton et~al.}}{{Hamilton, Ying, and Leskovec}}}
+\bibcite{Kipf2017}{{10}{2017}{{Kipf and Welling}}{{}}}
+\bibcite{Robinson2024}{{11}{2024}{{Robinson et~al.}}{{Robinson, Ranjan, Hu, Huang, Han, Dobles, Fey, Lenssen, Yuan, Zhang, He, and Leskovec}}}
+\bibcite{Schlichtkrull2018}{{12}{2018}{{Schlichtkrull et~al.}}{{Schlichtkrull, Kipf, Bloem, van~den Berg, Titov, and Welling}}}
+\bibcite{Topping2022}{{13}{2022}{{Topping et~al.}}{{Topping, Giovanni, Chamberlain, Dong, and Bronstein}}}
+\bibcite{Wang2019}{{14}{2019}{{Wang et~al.}}{{Wang, Ji, Shi, Wang, Cui, Yu, and Ye}}}
+\bibcite{Wu2020}{{15}{2020}{{Wu et~al.}}{{Wu, Ren, Li, and Leskovec}}}
+\gdef \@abspage@last{13}
